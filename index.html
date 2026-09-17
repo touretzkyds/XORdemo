@@ -1,4 +1,5 @@
 <!doctype html>
+
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -310,6 +311,7 @@
         line-height: 1;
         display: inline-block;
         color: var(--err);
+        transform: translateY(-0.08em);
       }
 
       .control-group {
@@ -1474,18 +1476,13 @@
 
         <div class="legend">
           <span class="lg">
+            <span class="dot" style="background: var(--struct)"></span>
+            training data
+          </span>
+
+          <span class="lg">
             <span class="dot" style="background: var(--fwd)"></span>
             weights
-          </span>
-
-          <span class="lg">
-            <span class="back-arrow">←</span>
-            error flowing back
-          </span>
-
-          <span class="lg">
-            <span class="dot" style="background: var(--err)"></span>
-            error for each neuron
           </span>
 
           <span class="lg">
@@ -1494,8 +1491,13 @@
           </span>
 
           <span class="lg">
-            <span class="dot" style="background: var(--struct)"></span>
-            training data
+            <span class="dot" style="background: var(--err)"></span>
+            error
+          </span>
+
+          <span class="lg">
+            <span class="back-arrow">←</span>
+            error flowing back
           </span>
 
           <span class="lg">
@@ -2003,29 +2005,26 @@
         const nx = -uy;
         const ny = ux;
 
-        // Arrow in the middle of the connection, pointing backward
         const nearOutputT = 0.76;
         const nearHiddenT = 0.3;
+
         const tail = {
           x: A.x + dx * nearOutputT + nx * inwardOffset,
           y: A.y + dy * nearOutputT + ny * inwardOffset,
         };
+
         const tip = {
           x: A.x + dx * nearHiddenT + nx * inwardOffset,
           y: A.y + dy * nearHiddenT + ny * inwardOffset,
         };
 
         if (outputMaps) {
-          const halfSize = 26;
-          const vx = tail.x - A.x;
-          const vy = tail.y - A.y;
-          const scale = Math.max(
-            Math.abs(vx) / halfSize,
-            Math.abs(vy) / halfSize,
-            1,
-          );
-          tip.x = A.x + vx / scale;
-          tip.y = A.y + vy / scale;
+          const halfSize = 36;
+          const along = (halfSize - nx * inwardOffset) / ux;
+          const shortenBy = L * 0.12;
+
+          tip.x = A.x + ux * (along + shortenBy) + nx * inwardOffset;
+          tip.y = A.y + uy * (along + shortenBy) + ny * inwardOffset;
         }
 
         const bdx = tip.x - tail.x;
@@ -2039,6 +2038,7 @@
         const shaftHalf = 4.2;
         const headHalf = 10.5;
         const headLength = 18;
+
         const headBase = {
           x: tip.x - bux * headLength,
           y: tip.y - buy * headLength,
@@ -2587,7 +2587,7 @@
 
         drawDWList(
           452,
-          164,
+          185,
           cases.w[0][1],
           shownDW.w[0][1],
           WP.w01.x,
@@ -2596,7 +2596,7 @@
             gap: 9.2,
             anchor: "middle",
             triangleX: 420,
-            triangleY: 235,
+            triangleY: 230,
             triangleDir: "left",
             triangleSize: 5.5,
           },
@@ -2604,7 +2604,7 @@
 
         drawDWList(
           320,
-          230,
+          248,
           cases.w[1][0],
           shownDW.w[1][0],
           WP.w10.x,
@@ -2613,7 +2613,7 @@
             gap: 9.2,
             anchor: "middle",
             triangleX: 348,
-            triangleY: 297,
+            triangleY: 293,
             triangleDir: "right",
             triangleSize: 5.5,
           },
@@ -2657,7 +2657,7 @@
         drawDWList(642, 233, cases.bh[0], shownDW.bh[0], WP.bh0.x, WP.bh0.y, {
           gap: 8.9,
           anchor: "middle",
-          triangleX: 648,
+          triangleX: 642,
           triangleY: 213,
           triangleDir: "up",
         });
