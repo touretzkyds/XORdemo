@@ -4,6 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>About XORdemo</title>
+    <script>
+      if (new URLSearchParams(location.search).get("from") === "index-light.html") {
+        document.documentElement.classList.add("light");
+      }
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
         --primary-color: #0056b3;
@@ -110,6 +119,49 @@
         color: var(--primary-color);
       }
 
+      html.light body {
+        background-color: #faf6ef;
+        color: #1c1a17;
+        font-family: "Space Grotesk", system-ui, sans-serif;
+      }
+
+      html.light .page {
+        background-color: #fffdf8;
+        border: 1px solid #e2d9ca;
+        box-shadow: 0 4px 12px rgba(40, 25, 10, 0.06);
+      }
+
+      html.light h1,
+      html.light h2 {
+        color: #1c1a17;
+      }
+
+      html.light h2 {
+        border-bottom-color: #e2d9ca;
+      }
+
+      html.light a {
+        color: #d26f22;
+      }
+
+      html.light .back-link {
+        background-color: transparent;
+        color: #1c1a17;
+        border: 1px solid #1c1a17;
+        border-radius: 999px;
+        font-weight: 600;
+        padding: 8px 20px;
+      }
+
+      html.light .back-link:hover {
+        background-color: #1c1a17;
+        color: #faf6ef;
+      }
+
+      html.light .back-link:focus-visible {
+        outline-color: #d26f22;
+      }
+
       @media (max-width: 600px) {
         .page {
           padding: 25px;
@@ -164,5 +216,11 @@
     <nav class="nav bottom-nav" aria-label="Back to demo">
       <a class="back-link" href="index.html">← Back to demo</a>
     </nav>
+    <script>
+      const from = new URLSearchParams(location.search).get("from");
+      if (from && /^[\w-]+\.html$/.test(from)) {
+        document.querySelectorAll(".back-link").forEach((a) => { a.href = from; });
+      }
+    </script>
   </body>
 </html>
