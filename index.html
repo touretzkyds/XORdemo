@@ -633,13 +633,6 @@
         margin: 0;
       }
       @media (max-width: 780px) {
-        .network-wrap {
-          overflow-x: auto;
-          padding-right: 0;
-        }
-        .network-wrap > svg#net {
-          min-width: 1160px;
-        }
         .network-loss {
           position: relative;
           top: auto;
@@ -879,13 +872,6 @@
         margin-bottom: 2px;
       }
 
-      .epoch-readout-spacer {
-        margin-left: auto;
-        min-width: 92px;
-        height: 47px;
-        flex: 0 0 92px;
-      }
-
       .about-topbar {
         display: none;
       }
@@ -1118,7 +1104,6 @@
           width: 100%;
           max-width: 100%;
           flex: 0 0 auto;
-          overflow-x: auto;
           border-bottom: 1px solid #a5a5a5;
         }
 
@@ -1168,25 +1153,6 @@
         .legend {
           margin-left: 0;
           justify-content: center;
-        }
-      }
-
-      /* Phone/tablet */
-      @media (max-width: 780px) {
-        .network-wrap {
-          overflow-x: auto;
-          overflow-y: hidden;
-          -webkit-overflow-scrolling: touch;
-          aspect-ratio: auto;
-          touch-action: pan-x pan-y;
-        }
-
-        .network-wrap > svg#net {
-          width: max(100%, 720px);
-          min-width: 720px;
-          height: auto;
-          aspect-ratio: 1160 / 520;
-          flex: 0 0 auto;
         }
       }
 
@@ -1302,12 +1268,6 @@
 
         .epoch-readout .num {
           font-size: clamp(23px, 1.6vw, 38px);
-        }
-
-        .epoch-readout-spacer {
-          min-width: clamp(92px, 7vw, 170px);
-          flex-basis: clamp(92px, 7vw, 170px);
-          height: clamp(47px, 3.3vw, 78px);
         }
 
         .legend {
@@ -1572,16 +1532,51 @@
         background: var(--panel);
       }
 
-      .wflash {
-        animation: wflash 1.6s ease-out 1;
+      .wpulse,
+      .tpulse {
+        transform-box: fill-box;
+        transform-origin: center;
       }
 
-      @keyframes wflash {
-        0% {
+      .tpulse {
+        animation: tpulse 1.8s ease-in-out var(--pulse-delay, 0s) infinite;
+      }
+
+      .wpulse {
+        animation: wpulse 1.8s ease-in-out var(--pulse-delay, 0s) infinite;
+      }
+
+      @keyframes tpulse {
+        0%,
+        45%,
+        100% {
+          transform: scale(1);
+          fill: #f6d6b8;
+        }
+        20% {
+          transform: scale(1.4);
           fill: #d26f22;
         }
+      }
+
+      @keyframes wpulse {
+        0%,
+        20%,
+        80%,
         100% {
+          transform: scale(1);
           fill: #2c4f86;
+        }
+        45% {
+          transform: scale(1.2);
+          fill: #d26f22;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .wpulse,
+        .tpulse {
+          animation: none;
         }
       }
 
@@ -1590,9 +1585,6 @@
         gap: clamp(14px, 1.5vw, 26px);
         align-items: stretch;
         margin-top: clamp(12px, 1.2vw, 22px);
-        margin-left: calc(
-          clamp(126px, 12vw, 172px) + clamp(12px, 1.65vw, 24px)
-        );
       }
 
       .eq-card,
@@ -1606,13 +1598,45 @@
       }
 
       .eq-card {
-        flex: 1.55 1 0;
+        flex: 1 1 0;
+      }
+
+      .land-wrap {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+
+      .land-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(12px, 1.2vw, 22px);
       }
 
       .land-card {
-        flex: 1 1 0;
         display: flex;
         flex-direction: column;
+      }
+
+      .land-card .card-head {
+        align-items: center;
+        flex-wrap: nowrap;
+        margin-bottom: 4px;
+      }
+
+      .land-card .card-title {
+        font-size: clamp(17px, 1.35vw, 28px);
+        white-space: nowrap;
+      }
+
+      .land-note {
+        margin: 10px 0 0;
+        text-align: center;
+        font-size: clamp(13px, 0.95vw, 18px);
+        color: var(--ink-soft);
+      }
+
+      .land-note b {
+        font-weight: 700;
       }
 
       .card-head {
@@ -1680,9 +1704,22 @@
 
       .eq-body {
         display: grid;
-        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-        gap: clamp(14px, 1.4vw, 28px);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(18px, 2.4vw, 48px);
         align-items: start;
+      }
+
+      .eq-body {
+        --plot-h: clamp(150px, 11vw, 250px);
+        min-height: calc(2 * var(--plot-h) + 128px);
+      }
+
+      .eq-body.no-plot {
+        grid-template-columns: 1fr;
+      }
+
+      .eq-body.no-plot .eq-text {
+        font-size: clamp(16px, 1.25vw, 25px);
       }
 
       .eq-text {
@@ -1695,6 +1732,11 @@
         font-size: 1.15em;
         line-height: 1.45;
         margin-bottom: 2px;
+      }
+
+      .eq-text sub {
+        font-size: 0.72em;
+        line-height: 0;
       }
 
       .eq-text .f i {
@@ -1777,10 +1819,18 @@
         margin-bottom: 4px;
       }
 
-      #eqCanvas {
+      .eq-plot canvas {
         width: 100%;
-        height: clamp(160px, 12vw, 260px);
+        height: calc(2 * var(--plot-h) + 66px);
         display: block;
+      }
+
+      .eq-plots.two .eq-plot canvas {
+        height: var(--plot-h);
+      }
+
+      .eq-plot + .eq-plot {
+        margin-top: 14px;
       }
 
       .eq-plot-read {
@@ -1794,6 +1844,9 @@
       }
 
       .land-card select {
+        min-width: 0;
+        max-width: 100%;
+        flex: 0 1 auto;
         font-family: inherit;
         font-size: clamp(12px, 0.85vw, 16px);
         padding: 5px 10px;
@@ -1803,48 +1856,162 @@
         color: var(--ink);
       }
 
-      #landCanvas {
+      .land-card canvas {
         width: 100%;
-        flex: 1 1 auto;
-        height: clamp(220px, 16vw, 360px);
-        min-height: 220px;
+        height: clamp(260px, 22vw, 470px);
         display: block;
         cursor: grab;
         touch-action: none;
       }
 
-      #landCanvas:active {
+      .land-card canvas:active {
         cursor: grabbing;
       }
 
       .land-read {
         text-align: center;
-        font-size: clamp(12.5px, 0.9vw, 17px);
+        font-size: clamp(12.5px, 0.95vw, 18px);
         color: var(--ink-soft);
-        margin-top: 6px;
+        margin-top: 4px;
       }
 
       .land-read b {
         font-family: inherit;
         font-style: normal;
         font-weight: 700;
-        color: var(--accent);
+        color: var(--err);
       }
 
-      @media (min-width: 781px) and (max-width: 1100px) {
-        .insight-row {
-          margin-left: calc(
-            clamp(126px, 14vw, 154px) + clamp(12px, 1.65vw, 24px)
-          );
-          flex-direction: column;
+      .main-flex {
+        flex: 1 0 auto;
+      }
+
+      .view-slider {
+        display: inline-flex;
+        align-items: center;
+        gap: clamp(8px, 0.7vw, 14px);
+        height: clamp(44px, 3.05vw, 72px);
+        padding: 0 clamp(14px, 1.1vw, 28px);
+        border: 1px solid #bfb19a;
+        border-radius: 999px;
+        background: #fffdf8;
+        box-shadow: 0 1px 0 rgba(28, 26, 23, 0.1), 0 3px 8px -3px rgba(70, 45, 20, 0.28);
+        user-select: none;
+      }
+
+      .view-label {
+        font-size: clamp(12.5px, 0.9vw, 21px);
+        font-weight: 600;
+        line-height: 1.1;
+        color: var(--ink-soft);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .view-label:first-child {
+        text-align: right;
+      }
+
+      .view-label.on {
+        color: #b85c15;
+      }
+
+      #viewSlider {
+        -webkit-appearance: none;
+        appearance: none;
+        width: clamp(84px, 6.6vw, 150px);
+        height: 24px;
+        margin: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      #viewSlider::-webkit-slider-runnable-track {
+        height: 10px;
+        border-radius: 999px;
+        background:
+          radial-gradient(circle at 11px 50%, #8a8174 2.5px, transparent 3px),
+          radial-gradient(circle at 50% 50%, #8a8174 2.5px, transparent 3px),
+          radial-gradient(circle at calc(100% - 11px) 50%, #8a8174 2.5px, transparent 3px),
+          #e2d9ca;
+      }
+
+      #viewSlider::-moz-range-track {
+        height: 10px;
+        border-radius: 999px;
+        background:
+          radial-gradient(circle at 11px 50%, #8a8174 2.5px, transparent 3px),
+          radial-gradient(circle at 50% 50%, #8a8174 2.5px, transparent 3px),
+          radial-gradient(circle at calc(100% - 11px) 50%, #8a8174 2.5px, transparent 3px),
+          #e2d9ca;
+      }
+
+      #viewSlider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 22px;
+        height: 22px;
+        margin-top: -6px;
+        border-radius: 50%;
+        border: 2px solid #fffdf8;
+        background: var(--accent);
+        box-shadow: 0 1px 4px rgba(70, 45, 20, 0.45);
+      }
+
+      #viewSlider::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 2px solid #fffdf8;
+        background: var(--accent);
+        box-shadow: 0 1px 4px rgba(70, 45, 20, 0.45);
+      }
+
+      #viewSlider:focus-visible {
+        outline: 2px solid var(--fwd);
+        outline-offset: 3px;
+        border-radius: 999px;
+      }
+
+      .graph-buttons.bottom-buttons {
+        z-index: 15;
+        margin: clamp(12px, 1.2vw, 22px) 0 0;
+        padding-block: 10px;
+        background: var(--paper);
+        border-top: 1px dashed #cdbfa9;
+      }
+
+      @media (min-width: 1101px) and (max-width: 1439px) {
+        .graph-buttons {
+          column-gap: 10px;
+          padding-inline: 0;
+        }
+
+        .graph-buttons button,
+        .output-maps-toggle {
+          font-size: 14px;
+          padding-inline: 15px;
+        }
+
+        button.step {
+          font-size: 15px;
+          padding-inline: 18px;
         }
       }
 
-      @media (min-width: 1101px) {
-        .insight-row {
-          margin-left: calc(
-            clamp(172px, 12vw, 300px) + clamp(24px, 1.65vw, 42px)
-          );
+      @media (max-width: 900px) {
+        .land-row {
+          grid-template-columns: 1fr;
+        }
+
+        .land-card canvas {
+          height: clamp(260px, 44vw, 460px);
+        }
+      }
+
+      @media (max-width: 780px), (max-height: 560px) {
+        .graph-buttons.bottom-buttons {
+          position: static;
         }
       }
 
@@ -1915,24 +2082,721 @@
       }
 
       @media (max-width: 780px) {
-        .insight-row {
-          margin-left: 0;
-          flex-direction: column;
+        .view-slider {
+          flex: 1 1 100%;
+          justify-content: center;
         }
 
         .eq-body {
           grid-template-columns: 1fr;
         }
       }
+
+      /* Keep the controls in the viewport. The network and plots share the remaining height. */
+      body {
+        --pad: clamp(6px, 1vh, 16px);
+        --space: clamp(5px, .85vh, 14px);
+        --control-h: clamp(34px, 4.8vh, 56px);
+        --screen-height: 100vh;
+        height: var(--screen-height);
+        min-height: 0;
+        gap: 0;
+        padding: var(--pad) clamp(8px, 1.7vw, 38px);
+      }
+      @supports (height: 100dvh) { body { --screen-height: 100dvh; } }
+      .main-flex, .panel.center { min-height: 0; min-width: 0; padding: 0; }
+      .main-flex { flex: 1 1 0; }
+      .top-links { top: var(--pad); right: 1.7vw; }
+      .kicker { margin: 0; font-size: clamp(10px, 1.35vh, 15px); }
+      .page-step-title {
+        font-size: clamp(22px, min(2.35vw, 3.7vh), 48px);
+        margin: 0 0 var(--space);
+        padding: 0;
+      }
+      .graph-buttons, .graph-buttons.bottom-buttons {
+        flex: none;
+        position: static;
+        flex-wrap: nowrap;
+        padding: 0;
+        margin: 0;
+        gap: clamp(6px, .8vw, 18px);
+      }
+      .graph-buttons.top-buttons { margin-bottom: var(--space); }
+      .graph-buttons.bottom-buttons {
+        margin-top: var(--space);
+        padding-top: var(--space);
+      }
+      .return-network, .panel-tabs { display: none; }
+      .training-actions, .step-nav-group {
+        display: flex;
+        align-items: center;
+        gap: inherit;
+      }
+      .training-actions { gap: clamp(6px, .8vw, 18px); }
+      .graph-buttons button, .graph-buttons .output-maps-toggle, .view-slider {
+        height: var(--control-h);
+        min-height: 0;
+        padding: 0 clamp(8px, 1.14vw, 27px);
+        font-size: clamp(12px, 1.06vw, 22px);
+        width: auto;
+        flex: none;
+      }
+      .view-label { font-size: clamp(11px, min(.98vw, 1.57vh), 19px); }
+      #viewSlider { width: clamp(72px, 6vw, 136px); }
+      .stage-layout {
+        flex: 1 1 0;
+        align-items: stretch;
+        min-height: 0;
+        gap: 1vw;
+      }
+      .step-sidebar {
+        flex: 0 0 clamp(148px, 14vw, 310px);
+        width: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-self: center;
+      }
+      .step-item {
+        padding: clamp(3px, .7vh, 12px) .6vw;
+        font-size: clamp(12px, min(1.15vw, 1.85vh), 24px);
+        line-height: 1.2;
+      }
+      body[data-mode="none"] .step-item { padding-block: clamp(6px, 1.2vh, 19px); }
+      .loss-link-arrow { top: 0; left: 0; }
+      .viz-area {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(134px, 14vw, 305px);
+        grid-template-rows: auto minmax(0, 1fr);
+        align-content: center;
+        column-gap: 1vw;
+        min-height: 0;
+      }
+      .viz-area .network-wrap {
+        grid-area: 1 / 1 / 3 / 2;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        aspect-ratio: auto;
+        overflow: visible;
+      }
+      .viz-area .network-wrap > svg#net {
+        flex: none;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        aspect-ratio: auto;
+        overflow: visible;
+      }
+      .epoch-readout, .network-loss {
+        grid-column: 2;
+        position: static;
+        width: 100%;
+      }
+      .epoch-readout {
+        font-size: clamp(13px, min(1.35vw, 2vh), 25px);
+        padding-block: .45vh .75vh;
+      }
+      .epoch-readout .num {
+        display: inline;
+        font-size: 1.25em;
+        margin: 0 .1em 0 0;
+      }
+      .network-loss {
+        align-self: start;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        max-height: 100%;
+        min-height: 0;
+        padding: clamp(6px, 1.2vh, 22px) .75vw;
+      }
+      .lossbox .loss-title { font-size: clamp(20px, min(2.1vw, 3.15vh), 44px); }
+      .lossbox .loss-subtitle { font-size: clamp(11px, min(1.15vw, 1.8vh), 24px); margin-top: .45vh; }
+      .lossbox .val { font-size: clamp(22px, min(2.6vw, 3.8vh), 52px); margin: 1vh 0; }
+      .network-loss #lossCanvas {
+        min-height: 0;
+        height: min(11vw, 17vh);
+        flex: 0 1 auto;
+        object-fit: contain;
+      }
+      .legend {
+        align-items: center;
+        justify-content: center;
+        margin: .35vh 0 0;
+        gap: 3px 1.15vw;
+        font-size: clamp(11px, min(1vw, 1.6vh), 19px);
+      }
+      .lg .back-arrow { font-size: 1.55em; }
+      .insight-row {
+        flex: 0 0 36%;
+        min-width: 0;
+        min-height: 0;
+        margin: var(--space) 0 0;
+      }
+      .land-wrap, .eq-card { display: flex; flex-direction: column; }
+      .land-row {
+        grid-template-columns: repeat(3, minmax(0,1fr));
+        grid-template-rows: minmax(0,1fr);
+        flex: 1 1 0;
+        gap: 1vw;
+        min-height: 0;
+      }
+      .land-card, .eq-card {
+        padding: clamp(6px, .9vh, 14px) clamp(8px, 1vw, 20px);
+        min-height: 0;
+        border-radius: clamp(12px, 1.1vw, 18px);
+      }
+      .land-card .card-head, .eq-card .card-head {
+        gap: 5px;
+        padding-bottom: .45vh;
+        margin: 0 0 .45vh;
+        align-items: center;
+      }
+      .land-card .card-title { font-size: clamp(14px, 1.3vw, 26px); }
+      .land-card select { padding: 3px 5px; font-size: clamp(11px, .94vw, 18px); }
+      .land-card canvas { flex: 1 1 0; height: 0; min-height: 0; width: 100%; }
+      .land-read, .land-note {
+        font-size: clamp(11px, min(1vw, 1.55vh), 17px);
+        line-height: 1.2;
+        margin-top: .4vh;
+      }
+      .land-note br { display: none; }
+      .eq-card .card-title { font-size: clamp(17px, min(1.7vw, 2.5vh), 32px); }
+      .eq-body {
+        min-height: 0;
+        flex: 1 1 0;
+        gap: 1.5vw;
+        grid-template-rows: minmax(0, 1fr);
+        align-items: stretch;
+      }
+      .eq-text {
+        font-size: clamp(13px, min(1.1vw, 1.75vh), 22px);
+        line-height: 1.3;
+        align-self: center;
+        overflow-wrap: anywhere;
+      }
+      .eq-text .f { line-height: 1.25; }
+      .eq-text .sub, .eq-text .note { margin: .65vh 0 .25vh; }
+      .eq-body.no-plot .eq-text { font-size: clamp(14px, min(1.2vw, 1.88vh), 24px); }
+      .eq-text td, .eq-text th { padding-block: .2vh; }
+      .eq-plots {
+        display: grid;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: .65vh;
+        min-width: 0;
+        min-height: 0;
+      }
+      .eq-plot {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        min-width: 0;
+        min-height: 0;
+      }
+      .eq-plot + .eq-plot { margin: 0; }
+      .plot-area { position: relative; min-height: 0; min-width: 0; }
+      .eq-plot canvas, .eq-plots.two .eq-plot canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+      }
+      .eq-plot figcaption, .eq-plot-read {
+        font-size: clamp(12px, min(1.05vw, 1.65vh), 20px);
+        line-height: 1.2;
+        min-height: 0;
+        margin: 0;
+      }
+      .two .eq-plot {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto minmax(0,1fr);
+      }
+      .two .plot-area { grid-area: 2 / 1 / 3 / 3; }
+      .two .eq-plot-read { grid-area: 1 / 2; }
+      .two figcaption { text-align: left; padding-left: 29px; }
+
+      @media (max-width: 1160px), (max-height: 800px) {
+        .page-step-title, .kicker { text-align: left; }
+        .page-step-title { font-size: clamp(20px, 2.25vw, 28px); }
+        .top-links .about-btn { font-size: 12px; height: 30px; padding: 0 11px; }
+        .top-links { position: absolute; margin: 0; }
+        .graph-buttons button, .output-maps-toggle, .view-slider { padding-inline: .8vw; }
+        .land-card .card-head { flex-wrap: wrap; }
+        .land-card .card-title { display: none; }
+        .land-card select { width: 100%; }
+      }
+      @media (max-height: 800px) {
+        .kicker { display: none; }
+        .top-links .about-btn { height: 26px; }
+      }
+      @media (max-width: 1020px) {
+        .graph-buttons button, .graph-buttons .output-maps-toggle, .view-slider {
+          padding-inline: 6px;
+          font-size: 12px;
+        }
+        .view-slider, .top-buttons, .training-actions, .step-nav-group { gap: 5px; }
+        .output-maps-toggle { gap: 4px; }
+      }
+      /* Give both panels the same space. Resize the diagram only when
+         entering or leaving the network-only view. */
+      .panel-space { display: contents; }
+      @media (min-width: 940px) and (min-height: 700px) {
+        .panel-space {
+          --panel-height: calc((var(--screen-height) - 2 * var(--pad)) * .36);
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+          flex: 0 0 calc(var(--panel-height) + var(--control-h) + 3 * var(--space) + 1px);
+          overflow: hidden;
+          overflow: clip;
+          min-height: 0;
+        }
+        .insight-row { flex-basis: var(--panel-height); }
+        body[data-mode="none"] .panel-space { flex-basis: 0px; }
+        body[data-mode="none"] .bottom-buttons { display: none; }
+      }
+      @media (min-width: 940px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+        .panel-space { transition: flex-basis 190ms ease-out; }
+        .step-item { transition: padding 190ms ease-out, background .2s; }
+      }
+
+      /* On compact screens keep the slider at the top and training controls
+         at the bottom in every mode. The two view-specific buttons share a slot. */
+      @media (max-width: 939px), (max-height: 699px) {
+        body:not([data-mode="none"]) .stage-layout,
+        body:not([data-mode="none"]) .legend,
+        .top-buttons .training-actions { display: none; }
+        .graph-buttons.top-buttons {
+          display: grid;
+          grid-template-columns: max-content max-content;
+          justify-content: center;
+        }
+        .top-buttons .output-maps-toggle, .top-buttons .return-network {
+          grid-area: 1 / 1;
+          justify-self: stretch;
+        }
+        .top-buttons .return-network {
+          display: inline-flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 0;
+          line-height: 1.08;
+        }
+        body[data-mode="none"] .return-network,
+        body:not([data-mode="none"]) .output-maps-toggle { visibility: hidden; }
+        #compactEpoch { color: var(--ink-soft); font-size: 11px; font-weight: 500; }
+        .insight-row { flex: 1 1 0; margin: 0; }
+        .land-card select { font-size: 12px; }
+        .eq-text { font-size: clamp(13px, min(1.6vw, 2.2vh), 18px); }
+        .eq-card .card-title { font-size: clamp(17px, 2.25vw, 24px); }
+      }
+      @media (max-width: 939px) {
+        .graph-buttons .control-group { flex: none; }
+        .step-sidebar { flex-basis: 128px; }
+        .graph-buttons .step-nav-group { flex: none; min-width: 0; }
+        .graph-buttons .output-maps-toggle, .view-slider { padding-inline: 10px; }
+        .view-slider { flex: none; }
+        .legend { font-size: 10px; }
+      }
+      @media (max-width: 780px), (max-height: 510px) {
+        .top-links { position: static; justify-content: flex-end; margin-bottom: 3px; }
+        .top-links .about-btn { font-size: 11px; height: 24px; }
+        .page-step-title { text-align: center; font-size: clamp(min(4.75vw, 17px), 3.2vw, 23px); }
+        .kicker { display: none; }
+        .stage-layout { flex-direction: column; gap: 4px; }
+        .step-sidebar {
+          display: grid;
+          grid-template-columns: repeat(7, minmax(0, 1fr));
+          grid-auto-flow: row;
+          width: 100%;
+          flex: none;
+          overflow: visible;
+          border-bottom: 1px dashed #cdbfa9;
+        }
+        .step-sidebar .step-item, body[data-mode="none"] .step-item {
+          min-height: 0;
+          font-size: 0;
+          padding: 3px;
+          border: 0;
+          display: flex;
+          justify-content: center;
+        }
+        .step-item .step-key { font-size: 14px; }
+        .viz-area { grid-template-columns: minmax(0, 1fr) 120px; }
+        .eq-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+        .eq-body.no-plot { grid-template-columns: minmax(0, 1fr); }
+        .graph-buttons .output-maps-toggle { width: auto; }
+        .land-card .card-head { justify-content: flex-end; }
+        .land-note { font-size: 11px; }
+        .legend { gap: 3px 9px; }
+        .lg { gap: 3px; }
+      }
+      @media (max-width: 679px) {
+        body { --control-h: 36px; }
+        .bottom-buttons .training-actions {
+          width: 100%;
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr;
+          gap: 5px;
+        }
+        .graph-buttons .step-nav-group { display: contents; }
+        .graph-buttons .control-group { min-width: 0; }
+        .graph-buttons .control-group button {
+          width: 100%;
+          padding-inline: 1px;
+          font-size: clamp(10px, 3.1vw, 14px);
+        }
+        .graph-buttons .output-maps-toggle, .graph-buttons .return-network {
+          font-size: clamp(10px, 3vw, 13px);
+          padding-inline: 5px;
+        }
+        .view-label { font-size: clamp(10px, 2.8vw, 12px); }
+        .view-slider { padding-inline: 5px; gap: 4px; }
+        #viewSlider { width: clamp(56px, 17vw, 82px); }
+        .viz-area {
+          grid-template-columns: auto minmax(0, 1fr);
+          grid-template-rows: minmax(0, 1fr) auto;
+          align-items: center;
+          gap: 3px 8px;
+        }
+        .viz-area .network-wrap { grid-area: 1 / 1 / 2 / 3; }
+        .epoch-readout { grid-area: 2 / 1; margin: 0; }
+        .epoch-readout .num { display: block; }
+        .network-loss {
+          grid-area: 2 / 2;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: auto auto;
+          align-items: center;
+          padding: 3px 6px;
+        }
+        .network-loss #lossCanvas { grid-area: 1 / 2 / 3 / 3; height: clamp(55px, 11vh, 108px); }
+        .lossbox .loss-title, .lossbox .val { font-size: 18px; margin: 0; }
+        .lossbox .loss-subtitle { font-size: 10px; margin-top: 2px; }
+        .panel-tabs { display: flex; justify-content: center; gap: 6px; margin: 0 0 6px; }
+        .panel-tabs button {
+          border-radius: 8px;
+          font-size: 13px;
+          padding: 5px 12px;
+        }
+        .panel-tabs button[aria-pressed="true"] {
+          background: var(--ink);
+          color: var(--paper);
+          border-color: var(--ink);
+        }
+        .land-row, .eq-body { grid-template-columns: minmax(0, 1fr); }
+        .land-card:not(.selected-plot) { display: none; }
+        .land-card select { font-size: 13px; }
+        .land-read, .land-note { font-size: 12px; }
+        .eq-card .card-head { justify-content: center; flex-wrap: wrap; }
+        .eq-body:not(.no-plot) { grid-template-rows: auto minmax(0,1fr); }
+        .eq-text { font-size: clamp(13px, min(3.45vw, 1.85vh), 16px); }
+        .two figcaption { padding: 0; }
+        .two .eq-plot { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto; }
+        .two .eq-plot-read { grid-area: 3 / 1; }
+        .two .plot-area { grid-area: 2 / 1; }
+        .two figcaption { text-align: center; }
+      }
+      .eq-tabs { display: none; }
+      @media (max-width: 679px) and (max-height: 939px) {
+        .eq-tabs { display: flex; }
+        .eq-body:not(.no-plot) { grid-template-rows: minmax(0,1fr); }
+        .eq-body:not(.no-plot):not(.show-graphs) .eq-plots,
+        .eq-body.show-graphs:not(.no-plot) .eq-text { display: none; }
+      }
+      @media (max-height: 510px) {
+        body { --pad: 4px; --space: 4px; --control-h: 28px; }
+        .top-links { position: absolute; margin: 0; }
+        .page-step-title { font-size: 16px; text-align: left; }
+        .top-links .about-btn { height: 21px; padding: 0 6px; font-size: 10px; }
+        .view-label, #compactEpoch { font-size: 10px; }
+        .graph-buttons button { font-size: 12px; }
+        .step-sidebar { display: none; }
+        .eq-card, .land-card { padding-block: 3px; }
+        .eq-card .card-head { margin-bottom: 2px; padding-bottom: 2px; }
+        .pat-label { height: 21px; width: 21px; }
+        .eq-text, .eq-body.no-plot .eq-text { font-size: 12px; line-height: 1.16; }
+        .eq-text .f { font-size: 1.05em; line-height: 1.16; }
+        .eq-text .sub, .eq-text .note { margin-block: 2px; }
+        .eq-text td, .eq-text th { padding-block: 0; }
+        .eq-plot-read, .eq-plot figcaption, .land-read, .land-note { font-size: 10px; }
+        .lossbox .loss-subtitle { display: none; }
+        .network-loss { padding-block: 3px; }
+        .lossbox .val { margin: 1px; }
+        .legend { font-size: 10px; }
+      }
+      @media (max-height: 510px) and (max-width: 519px) {
+        .top-links { position: static; }
+      }
+      /* A landscape phone has room for one line of buttons and a side loss plot. */
+      @media (min-width: 520px) and (max-width: 679px) and (max-height: 510px) {
+        .bottom-buttons .training-actions {
+          grid-template-columns: .7fr .95fr .95fr 1.1fr 1.2fr 1fr;
+          gap: 4px;
+        }
+        .graph-buttons .control-group button { font-size: clamp(10px, 1.9vw, 12px); }
+        .viz-area { grid-template-columns: minmax(0, 1fr) 110px; grid-template-rows: auto minmax(0, 1fr); }
+        .viz-area .network-wrap { grid-area: 1 / 1 / 3 / 2; }
+        .epoch-readout { grid-area: 1 / 2; padding-block: 0; }
+        .epoch-readout .num { display: inline; }
+        .network-loss { display: flex; }
+        .network-loss #lossCanvas { height: 72px; }
+        .panel-tabs button { font-size: 11px; padding-block: 3px; }
+        .panel-tabs { margin-bottom: 3px; }
+        .eq-card .card-head { justify-content: space-between; }
+        .eq-card .card-title { font-size: 15px; }
+        .pat-wrap { font-size: 11px; }
+        .two .eq-plot { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0,1fr); }
+        .two .plot-area { grid-area: 2 / 1 / 3 / 3; }
+        .two .eq-plot-read { grid-area: 1 / 2; }
+      }
+      @media (max-height: 359px) {
+        body { --pad: 2px; --space: 2px; }
+        .eq-text, .eq-body.no-plot .eq-text { font-size: 11px; }
+        .eq-text .note { margin-top: 1px; }
+        .eq-card .card-head { padding-bottom: 0; }
+        .land-card select { padding-block: 1px; }
+      }
+      @media (max-width: 679px) and (min-height: 550px) {
+        .viz-area .network-wrap { overflow: hidden; }
+        .network-tabs { margin: 2px 0; }
+      }
+      @media (max-height: 549px) {
+        .network-tabs { display: none; }
+      }
+
+      /* The guide shares the header with the one-neuron explainer. */
+      .top-links { gap:0; }
+      .top-links > * + * { margin-left:8px; }
+      #btnGuide svg, #tgPrint svg { margin-right:6px; }
+      @media (min-width:1161px) and (max-width:1850px) {
+        .page-step-title,.kicker { text-align:left; }
+      }
+      @media (max-width:880px), (max-height:510px) {
+        .top-links > * + * { margin-left:4px; }
+        .top-links .about-btn { padding-inline:7px; }
+        #btnGuide svg { display:none; }
+      }
+      @media (max-width:395px), (max-height:510px) and (max-width:620px) {
+        .tg-long { display:none; }
+        .top-links .about-btn { padding-inline:6px; }
+      }
+      #teacherGuide {
+        position:fixed; top:0; right:0; bottom:0; left:0; z-index:2200;
+        display:flex; align-items:center; justify-content:center; padding:clamp(5px,2vh,22px);
+        background:rgba(28,26,23,.43); color:var(--ink); text-align:left;
+        font:400 16px/1.43 "Space Grotesk",system-ui,sans-serif;
+        --tg-border:#dbcfbc; --tg-orange:#a3480d;
+      }
+      .tg-card {
+        width:min(952px,100%); min-width:0; height:min(624px,100%);
+        background:#fffdf8; border:1px solid var(--tg-border); border-radius:20px;
+        box-shadow:0 28px 72px -26px rgba(29,21,10,.5);
+        padding:20px 28px 16px; display:grid;
+        grid-template-rows:auto auto minmax(0,1fr) auto;
+      }
+      .tg-head,.tg-foot { display:grid; align-items:center; gap:9px; grid-template-columns:1fr auto auto; }
+      .tg-head h2,.tg-card h3 { margin:0; font:500 32px/1.2 "Playfair Display",Georgia,serif; }
+      .tg-head em { font-weight:400; color:#b95812; }
+      .tg-card button { font:600 14px/1.3 "Space Grotesk",system-ui,sans-serif; padding:8px 14px; }
+      .tg-card button:focus-visible,.tg-card section:focus-visible { outline:2px solid #315186; outline-offset:-2px; }
+      #tgPrint { display:flex; align-items:center; white-space:nowrap; }
+      #tgTabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:18px 0 0; }
+      #tgTabs button { border-radius:8px 8px 0 0; border:none; border-bottom:2px solid #dfd6c8; color:#605749; font-size:16px; }
+      #tgTabs button:hover { background:#f8f2e8; }
+      #tgTabs [aria-selected="true"] { color:var(--tg-orange); border-color:#ca6119; background:#fcf0df; }
+      .tg-pages { min-height:0; overflow:auto; overscroll-behavior:contain; }
+      .tg-pages section { padding:20px 3px 14px; }
+      .tg-label { font-size:12px; line-height:1.3; font-weight:700; letter-spacing:.09em; color:#45653d; text-transform:uppercase; }
+      .tg-card h3 { font-size:26px; margin:6px 0 17px; }
+      .tg-card h4 { font:600 17px/1.28 "Space Grotesk",system-ui,sans-serif; margin:0; color:#2b4670; }
+      .tg-card p { margin:7px 0 0; }
+      .tg-card p:first-child { margin-top:0; }
+      .tg-card strong,.tg-card b { font-weight:700; }
+      .tg-cols,.tg-questions { display:grid; grid-template-columns:1.13fr 1fr; gap:16px 30px; }
+      .tg-questions { grid-template-columns:1fr 1fr; font-size:15px; }
+      .tg-card blockquote { margin:14px 0 0; padding:10px 14px; border-left:3px solid #cb681e; background:#fcf3e6; color:#69310b; font-weight:500; line-height:1.37; }
+      .tg-key { margin-top:10px; color:#355b2e; }
+      .tg-card .tg-hint { margin-top:16px; color:#5d5448; font-size:14px; line-height:1.45; }
+      .tg-card table { border-collapse:collapse; table-layout:fixed; width:100%; text-align:center; font-size:15px; }
+      .tg-card th,.tg-card td { padding:6px 2px; border-bottom:1px solid #e6ddcc; font-variant-numeric:tabular-nums; }
+      .tg-card th { font-weight:600; }
+      .tg-card thead { background:#f3ede2; color:#504635; font-size:14px; }
+      .tg-card td:last-child { font-weight:700; color:#345783; }
+      #tgTarget { background:#fff1d9; color:#93450e; }
+      #tgReveal,#tgRecord { margin-top:12px; color:#87400e; border-color:#c2793e; }
+      #tgReveal { display:block; margin-left:auto; margin-right:auto; }
+      #tgReveal:hover,#tgRecord:hover { background:#f6ebdc; }
+      #tgLetters { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; margin:0 0 16px; }
+      #tgLetters button { font-size:17px; padding:5px; }
+      #tgLetters button[aria-pressed="true"] { background:#aa4a0f; border-color:#aa4a0f; color:white; }
+      #tgNotes h4 { font-size:20px; }
+      #tgNotes blockquote { font-size:18px; margin:14px 0; }
+      .tg-list { padding-left:22px; margin:0; }
+      .tg-list li { padding-left:4px; }
+      .tg-list li + li { margin-top:10px; }
+      .tg-list li::marker { font-weight:700; color:var(--tg-orange); }
+      .tg-small,#tgStatus { font-size:13px; color:#584d41; line-height:1.35; }
+      .tg-capture { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:12px; margin-top:12px; }
+      .tg-capture #tgRecord { margin:0; }
+      .tg-foot { border-top:1px dashed #cdbfa9; padding-top:12px; grid-template-columns:1fr auto; color:#595045; font-size:14px; }
+      #tgReturn { background:#27231e; color:white; border-color:#27231e; }
+      #tgReturn:hover { background:#4e4135; }
+      .tg-paper { display:none; }
+      @media (max-width:929px), (max-height:665px) {
+        #teacherGuide { padding:5px; font-size:15px; line-height:1.34; }
+        .tg-card { padding:10px 16px; border-radius:14px; }
+        .tg-head h2 { font-size:25px; }
+        .tg-card h3 { font-size:22px; margin:4px 0 12px; }
+        .tg-card h4 { font-size:16px; }
+        .tg-card button { padding:6px 10px; font-size:13px; }
+        #tgTabs { margin-top:9px; }
+        #tgTabs button { font-size:14px; padding-inline:2px; }
+        .tg-pages section { padding:12px 2px; }
+        .tg-questions { font-size:14px; gap:12px 15px; }
+        .tg-cols { gap:12px 18px; }
+        .tg-card th,.tg-card td { padding:4px 0; }
+        .tg-card blockquote { margin-top:9px; padding:7px 10px; }
+        .tg-card .tg-hint { font-size:13px; margin-top:10px; }
+        .tg-foot { padding-top:7px; font-size:13px; }
+      }
+      @media (max-width:670px) and (min-height:520px) {
+        .tg-card { height:100%; padding:12px; }
+        .tg-cols,.tg-questions { grid-template-columns:minmax(0,1fr); }
+        .tg-head { gap:5px; }
+        .tg-card button { font-size:12px; padding:7px 9px; }
+        .tg-head h2 { font-size:clamp(17px,5.3vw,24px); }
+        #tgTabs button { font-size:clamp(11px,3.4vw,14px); padding:9px 0; }
+        .tg-card h3 { font-size:21px; }
+        .tg-card .tg-label { font-size:11px; }
+        #tgLetters { gap:4px; }
+        #tgLetters button { font-size:16px; }
+        #tgNotes h4 { font-size:18px; }
+        #tgNotes blockquote { font-size:16px; }
+        .tg-foot { font-size:12px; }
+        #tgPrint svg,#tgPrint .tg-long { display:none; }
+      }
+      @media (max-height:519px) {
+        #teacherGuide { font-size:13px; }
+        .tg-card { padding:5px 10px; }
+        .tg-head h2 { font-size:19px; }
+        .tg-card button,#tgTabs button,#tgLetters button { padding:4px 6px; font-size:12px; }
+        .tg-card h3 { font-size:18px; margin-bottom:6px; }
+        .tg-card h4,#tgNotes h4,#tgNotes blockquote { font-size:14px; }
+        .tg-pages section { padding:6px 2px; }
+        .tg-card .tg-label,.tg-card .tg-hint,.tg-foot,.tg-small,#tgStatus { font-size:11px; }
+        .tg-card .tg-questions,.tg-card table,.tg-card thead { font-size:12px; }
+        #tgLetters,#tgNotes blockquote,#tgTabs { margin:4px 0; }
+        .tg-foot { padding-top:4px; }
+        .tg-card th,.tg-card td { padding:2px 0; }
+        #tgPrint svg { display:none; }
+      }
+      .tg-foot { grid-template-columns:1fr auto auto; }
+      .tg-foot .tg-actions { grid-column:3; display:flex; gap:9px; align-items:center; }
+      #tgFull,#tgManual,#tgVideo { font:600 14px/1.3 "Space Grotesk",system-ui,sans-serif; padding:8px 14px; border:1px solid #c2793e; border-radius:999px; color:#87400e; text-decoration:none; white-space:nowrap; }
+      #tgManual { background:#fcf0df; }
+      #tgFull:hover,#tgManual:hover,#tgVideo:hover { background:#f6ebdc; }
+      #tgFull:focus-visible,#tgManual:focus-visible,#tgVideo:focus-visible { outline:2px solid #315186; outline-offset:2px; }
+      #tgMore { color:#8b430c; padding-inline:10px; }
+      @media screen and (max-width:560px) {
+        #tgPosition { display:none; }
+        .tg-foot { grid-template-columns:auto 1fr; }
+        .tg-foot .tg-actions { grid-column:2; gap:5px; justify-content:flex-end; }
+        #tgFull,#tgManual,#tgReturn { font-size:12px; padding:7px 8px; white-space:nowrap; }
+        #tgMore { padding-inline:4px; }
+      }
+      @media screen and (max-width:670px) { #tgVideo { display:none; } }
+      @media screen and (max-height:735px) and (max-width:670px) {
+        #teacherGuide { font-size:13px; line-height:1.28; }
+        .tg-card { padding:8px; }
+        .tg-head h2 { font-size:18px; }
+        .tg-head button,.tg-foot button { padding:5px 7px; }
+        #tgTabs { margin-top:5px; }
+        #tgTabs button { padding:6px 1px; }
+        .tg-pages section { padding:7px 2px; }
+        .tg-label,.tg-foot,.tg-small,#tgStatus { font-size:11px; }
+        .tg-foot { gap:4px; }
+        .tg-card .tg-hint { font-size:12px; }
+        .tg-card h3 { font-size:18px; margin-bottom:6px; }
+        .tg-card h4,#tgNotes h4,#tgNotes blockquote { font-size:14px; }
+        .tg-card .tg-questions { font-size:13px; gap:8px; }
+        .tg-cols,.tg-capture { gap:6px; }
+        .tg-card table,.tg-card thead { font-size:12px; }
+        .tg-card th,.tg-card td { padding:3px 0; }
+        .tg-card p,.tg-list li + li,.tg-key,.tg-capture,#tgReveal { margin-top:6px; }
+        #tgLetters,#tgNotes blockquote { margin-bottom:8px; }
+      }
+      @media screen and (max-height:710px), screen and (max-width:930px) {
+        .tg-more-key { display:none; }
+      }
+      @media screen and (min-width:931px) and (min-height:711px) {
+        .tg-key { font-size:14px; }
+      }
+      .tg-pages { scrollbar-width:none; }
+      .tg-pages::-webkit-scrollbar { display:none; }
+      @media print {
+        @page { margin:12mm; }
+        html,body.tg-open { display:block; height:auto; min-height:0; background:white; padding:0; margin:0; overflow:visible; }
+        body.tg-open > :not(#teacherGuide) { display:none !important; }
+        body.tg-open #teacherGuide, .tg-open .tg-card,.tg-open .tg-pages,.tg-open .tg-head {
+          position:static; display:block; height:auto; max-height:none; width:100%; overflow:visible;
+          margin:0; padding:0; border:none; box-shadow:none; background:white; color:#201f1c;
+        }
+        body.tg-open #teacherGuide { font-size:10pt; line-height:1.25; }
+        #teacherGuide button,#tgTabs,#tgLetters,.tg-foot,.tg-screen,.tg-capture { display:none !important; }
+        .tg-paper { display:inline; }
+        .tg-pages section[hidden],#tgNotes article[hidden],#tgKey[hidden] { display:block !important; }
+        .tg-head h2 { font-size:19pt; border-bottom:1px solid #b69a74; padding-bottom:6pt; }
+        .tg-pages section { padding:10pt 0 0; }
+        .tg-label { font-size:8pt; }
+        .tg-card h3 { font-size:15pt; margin:2pt 0 6pt; }
+        .tg-card h4 { font-size:10.5pt; }
+        .tg-card p,.tg-card .tg-hint,.tg-key { font-size:10pt; margin:4pt 0 0; }
+        .tg-card .tg-hint { font-size:9.5pt; border-bottom:1px solid #d3c4ad; padding:3pt 0 6pt; }
+        .tg-cols,.tg-questions { display:grid; grid-template-columns:1.15fr 1fr; gap:8pt 15pt; }
+        .tg-questions { grid-template-columns:1fr 1fr; }
+        .tg-card blockquote,#tgNotes blockquote { margin:5pt 0 0; padding:1pt 0 1pt 6pt; font-size:10pt; }
+        .tg-card table,.tg-card thead { font-size:9pt; }
+        .tg-card th,.tg-card td { padding:3pt 0; }
+        #tgTarget { font-size:0; }
+        #tgTarget::after { content:"−1"; font-size:9pt; }
+        .tg-list li+li { margin-top:4pt; }
+        #tgActivity td { font-size:0; height:23pt; }
+        #tgCurrent th { font-size:0; }
+        #tgCurrent th::after { content:"After 10"; font-size:9pt; }
+        .tg-card .tg-small { font-size:9pt; }
+        #teacherGuide .tg-questions { line-height:1.25; }
+        #teacherGuide * { font-variant-numeric: normal; font-variant-ligatures:none; }
+        .tg-list { padding-left:15pt; }
+        .tg-card .tg-label { font-size:8.3pt; }
+        #tgSteps { break-before:page; page-break-before:always; padding:0; }
+        #tgNotes article { break-inside:avoid; padding:5pt 0; border-top:1px solid #d2c7b7; }
+        #tgNotes h4 { font-size:11pt; }
+        #tgNotes p { margin-top:3pt; }
+      }
     </style>
   </head>
 
-  <body>
+  <body data-mode="none">
     <div id="mathTip" class="math-tip"></div>
 
     <div class="top-links">
       <button class="about-btn nx-open" id="btnNeuron" type="button">
         How one neuron works
+      </button>
+      <button class="about-btn" id="btnGuide" type="button" aria-haspopup="dialog"
+              aria-label="Teacher’s Guide" aria-controls="teacherGuide" aria-expanded="false">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1ZM12 6v14"/>
+        </svg>
+        <span><span class="tg-long">Teacher’s </span>Guide</span>
       </button>
       <a class="about-btn" href="about.html?from=index.html">About</a>
     </div>
@@ -1944,42 +2808,43 @@
           Step a: Start of epoch
         </h1>
 
-        <div class="graph-buttons">
-          <div class="control-group">
-            <button class="reset-inline" id="btnReset">Reset</button>
-          </div>
-
-          <div class="step-nav-group">
+        <div class="graph-buttons top-buttons">
+          <div class="training-actions">
             <div class="control-group">
-              <button class="prev-btn" id="btnPrev">Prev Step</button>
+              <button class="reset-inline" id="btnReset">Reset</button>
             </div>
 
-            <div class="control-group step-control">
-              <div class="tip" id="tip">
-                <div class="now" id="tipNow"></div>
-                <div class="nxt" id="tipNext"></div>
+            <div class="step-nav-group">
+              <div class="control-group">
+                <button class="prev-btn" id="btnPrev">Prev Step</button>
               </div>
 
-              <span class="current-step-label" id="currentStepLabel">
-                step <b>a</b>
-              </span>
+              <div class="control-group step-control">
+                <div class="tip" id="tip">
+                  <div class="now" id="tipNow"></div>
+                  <div class="nxt" id="tipNext"></div>
+                </div>
 
-              <button class="step" id="btnNext">Next Step</button>
+                <span class="current-step-label" id="currentStepLabel">
+                  step <b>a</b>
+                </span>
+
+                <button class="step" id="btnNext">Next Step</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <button class="train" id="btnEpoch1">Train 1 Epoch</button>
+            </div>
+
+            <div class="control-group">
+              <button class="train" id="btnEpoch10">Train 10 Epochs</button>
+            </div>
+
+            <div class="control-group">
+              <button id="btnRun">▶ Auto-train</button>
             </div>
           </div>
-
-          <div class="control-group">
-            <button class="train" id="btnEpoch1">Train 1 Epoch</button>
-          </div>
-
-          <div class="control-group">
-            <button class="train" id="btnEpoch10">Train 10 Epochs</button>
-          </div>
-
-          <div class="control-group">
-            <button id="btnRun">▶ Auto-train</button>
-          </div>
-
           <label
             class="output-maps-toggle"
             title="Replace neuron circles with their output plots"
@@ -1988,20 +2853,40 @@
             <span>Output Maps</span>
           </label>
 
-          <label
-            class="output-maps-toggle"
-            title="Show the loss as a 3D surface over two weights"
+          <button type="button" id="returnNetwork" class="return-network">
+            ← Network <span id="compactEpoch"></span>
+          </button>
+          <div
+            class="view-slider"
+            title="Choose the network, loss landscape, or computation details"
           >
-            <input type="checkbox" id="landToggle" checked />
-            <span>Loss Landscape</span>
-          </label>
-
-          <div class="epoch-readout-spacer" aria-hidden="true"></div>
+            <span class="view-label" data-view="landscape"
+              >Loss<br />Landscape</span
+            >
+            <input
+              type="range"
+              id="viewSlider"
+              min="0"
+              max="2"
+              step="1"
+              value="1"
+              autocomplete="off"
+              aria-label="Demo view"
+            />
+            <span class="view-label" data-view="details"
+              >Computation<br />Details</span
+            >
+          </div>
         </div>
 
         <div class="stage-layout">
           <div class="step-sidebar" id="stepSidebar"></div>
 
+          <div class="panel-tabs network-tabs" id="networkTabs" role="group" aria-label="Network zoom">
+            <button type="button" aria-pressed="true">Full network</button>
+            <button type="button" aria-pressed="false">Inputs</button>
+            <button type="button" aria-pressed="false">Output</button>
+          </div>
           <div class="viz-area">
             <div class="epoch-readout">
               <span id="epochCount" class="num">0</span>
@@ -2024,7 +2909,7 @@
             <div class="network-wrap">
               <svg
                 id="net"
-                viewBox="200 0 1160 520"
+                viewBox="164 -14 948 538"
                 preserveAspectRatio="xMidYMid meet"
                 xmlns="http://www.w3.org/2000/svg"
               ></svg>
@@ -2096,37 +2981,82 @@
           </span>
         </div>
 
-        <div class="insight-row">
-          <section class="eq-card">
-            <div class="card-head">
-              <h3 class="card-title" id="eqTitle"></h3>
-              <span class="pat-wrap">
-                example pattern
-                <span class="pat-sel" id="patSel"></span>
-              </span>
-            </div>
-            <div class="eq-body">
-              <div class="eq-text" id="eqText"></div>
-              <figure class="eq-plot">
-                <figcaption id="eqPlotTitle"></figcaption>
-                <canvas id="eqCanvas"></canvas>
-                <div class="eq-plot-read" id="eqPlotRead"></div>
-              </figure>
-            </div>
-          </section>
+        <div class="panel-space">
+          <div class="insight-row" id="insightRow" hidden>
+            <section class="eq-card" id="eqCard" hidden>
+              <div class="card-head">
+                <h3 class="card-title" id="eqTitle"></h3>
+                <span class="pat-wrap">
+                  example pattern
+                  <span class="pat-sel" id="patSel"></span>
+                </span>
+              </div>
+              <div class="panel-tabs eq-tabs" id="eqTabs" role="group" aria-label="Computation display">
+                <button type="button" aria-pressed="true">Calculations</button>
+                <button type="button" aria-pressed="false">Graphs</button>
+              </div>
+              <div class="eq-body" id="eqBody">
+                <div class="eq-text" id="eqText"></div>
+                <div class="eq-plots" id="eqPlots">
+                  <figure class="eq-plot">
+                    <figcaption></figcaption>
+                    <div class="plot-area"><canvas></canvas></div>
+                    <div class="eq-plot-read"></div>
+                  </figure>
+                  <figure class="eq-plot">
+                    <figcaption></figcaption>
+                    <div class="plot-area"><canvas></canvas></div>
+                    <div class="eq-plot-read"></div>
+                  </figure>
+                </div>
+              </div>
+            </section>
 
-          <section class="land-card" id="landCard">
-            <div class="card-head">
-              <h3 class="card-title">Loss <em>landscape.</em></h3>
-              <select id="landPair" aria-label="Weights on the two flat axes">
-                <option value="v">v₁ &amp; v₂ (hidden → output)</option>
-                <option value="h1">w₁₁ &amp; w₂₁ (into top hidden)</option>
-                <option value="h2">w₁₂ &amp; w₂₂ (into bottom hidden)</option>
-              </select>
+            <div class="land-wrap" id="landWrap" hidden>
+              <div class="panel-tabs" id="plotTabs" role="group" aria-label="Loss landscape panel">
+                <button type="button" aria-pressed="true">Plot 1</button>
+                <button type="button" aria-pressed="false">Plot 2</button>
+                <button type="button" aria-pressed="false">Plot 3</button>
+              </div>
+              <div class="land-row" id="landRow"></div>
+              <p class="land-note">
+                Surface: pale pink = low error, <b style="color: var(--err)">red</b> = high error.
+                Axis bands: <b style="color: var(--grad)">orange</b> = negative,
+                <b style="color: var(--fwd)">blue</b> = positive.<br />
+                In each plot the other 7 weights stay fixed at their current values. Drag a plot to turn it.
+              </p>
             </div>
-            <canvas id="landCanvas"></canvas>
-            <div class="land-read" id="landRead"></div>
-          </section>
+          </div>
+
+          <div class="graph-buttons bottom-buttons" aria-label="Training controls">
+            <div class="training-actions">
+              <div class="control-group">
+                <button class="reset-inline" id="btnReset2">Reset</button>
+              </div>
+
+              <div class="step-nav-group">
+                <div class="control-group">
+                  <button class="prev-btn" id="btnPrev2">Prev Step</button>
+                </div>
+
+                <div class="control-group">
+                  <button class="step" id="btnNext2">Next Step</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <button class="train" id="btnEpoch1b">Train 1 Epoch</button>
+              </div>
+
+              <div class="control-group">
+                <button class="train" id="btnEpoch10b">Train 10 Epochs</button>
+              </div>
+
+              <div class="control-group">
+                <button id="btnRun2">▶ Auto-train</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -2571,6 +3501,18 @@
         },
       };
 
+      const DW_TRI = {
+        w00: { x: 427, y: 117 },
+        w01: { x: 420, y: 230 },
+        w10: { x: 348, y: 293 },
+        w11: { x: 427, y: 394 },
+        v0: { x: 824, y: 160 },
+        v1: { x: 820, y: 354 },
+        bh0: { x: 642, y: 213 },
+        bh1: { x: 582, y: 423 },
+        bo: { x: 939, y: 317 },
+      };
+
       const RIN = 18;
       const RH = 24;
       const RO = 24;
@@ -2932,6 +3874,7 @@
             opacity: 1,
           }),
         );
+        pulseLast("tpulse");
       }
 
       function drawDWList(x, y, values, total, targetX, targetY, options = {}) {
@@ -3203,8 +4146,8 @@
           {
             gap: 9.2,
             anchor: "middle",
-            triangleX: 427,
-            triangleY: 117,
+            triangleX: DW_TRI.w00.x,
+            triangleY: DW_TRI.w00.y,
             triangleDir: "down",
             triangleSize: 5.5,
           },
@@ -3220,8 +4163,8 @@
           {
             gap: 9.2,
             anchor: "middle",
-            triangleX: 420,
-            triangleY: 230,
+            triangleX: DW_TRI.w01.x,
+            triangleY: DW_TRI.w01.y,
             triangleDir: "left",
             triangleSize: 5.5,
           },
@@ -3237,8 +4180,8 @@
           {
             gap: 9.2,
             anchor: "middle",
-            triangleX: 348,
-            triangleY: 293,
+            triangleX: DW_TRI.w10.x,
+            triangleY: DW_TRI.w10.y,
             triangleDir: "right",
             triangleSize: 5.5,
           },
@@ -3254,8 +4197,8 @@
           {
             gap: 9.2,
             anchor: "middle",
-            triangleX: 427,
-            triangleY: 394,
+            triangleX: DW_TRI.w11.x,
+            triangleY: DW_TRI.w11.y,
             triangleDir: "up",
             triangleSize: 5.5,
           },
@@ -3264,16 +4207,16 @@
         drawDWList(824, 80, cases.v[0], shownDW.v[0], WP.v0.x, WP.v0.y, {
           gap: 9.2,
           anchor: "middle",
-          triangleX: 824,
-          triangleY: 160,
+          triangleX: DW_TRI.v0.x,
+          triangleY: DW_TRI.v0.y,
           triangleDir: "down",
         });
 
         drawDWList(820, 372, cases.v[1], shownDW.v[1], WP.v1.x, WP.v1.y, {
           gap: 9.2,
           anchor: "middle",
-          triangleX: 820,
-          triangleY: 354,
+          triangleX: DW_TRI.v1.x,
+          triangleY: DW_TRI.v1.y,
           triangleDir: "up",
         });
 
@@ -3282,24 +4225,24 @@
         drawDWList(642, 233, cases.bh[0], shownDW.bh[0], WP.bh0.x, WP.bh0.y, {
           gap: 8.9,
           anchor: "middle",
-          triangleX: 642,
-          triangleY: 213,
+          triangleX: DW_TRI.bh0.x,
+          triangleY: DW_TRI.bh0.y,
           triangleDir: "up",
         });
 
-        drawDWList(545, 423, cases.bh[1], shownDW.bh[1], WP.bh1.x, WP.bh1.y, {
+        drawDWList(582, 441, cases.bh[1], shownDW.bh[1], WP.bh1.x, WP.bh1.y, {
           gap: 8.9,
           anchor: "middle",
-          triangleX: 545,
-          triangleY: 405,
+          triangleX: DW_TRI.bh1.x,
+          triangleY: DW_TRI.bh1.y,
           triangleDir: "up",
         });
 
-        drawDWList(945, 337, cases.bo, shownDW.bo, WP.bo.x, WP.bo.y, {
+        drawDWList(939, 337, cases.bo, shownDW.bo, WP.bo.x, WP.bo.y, {
           gap: 8.9,
           anchor: "middle",
-          triangleX: 945,
-          triangleY: 317,
+          triangleX: DW_TRI.bo.x,
+          triangleY: DW_TRI.bo.y,
           triangleDir: "up",
           triangleSize: 5.5,
         });
@@ -3518,12 +4461,24 @@
         netSvg.appendChild(g);
       }
 
+      let pulseStart = null;
+
       function drawNet() {
         const c = currentComputed();
         const rev = PHASES[phase].reveal;
         netSvg.innerHTML = "";
         bpArrowId = 0;
         flows = [];
+
+        // Auto-train replaces the SVG elements every epoch. Keep one pulse
+        // clock for as long as step g stays on screen.
+        if (phase === 6) {
+          const now = performance.now();
+          if (pulseStart === null) pulseStart = now;
+          netSvg.style.setProperty("--pulse-delay", (pulseStart - now) + "ms");
+        } else {
+          pulseStart = null;
+        }
 
         const defs = el("defs", {});
         const marker = el("marker", {
@@ -3626,19 +4581,22 @@
                 ? "url(#cleanForwardArrowHead)"
                 : "url(#forwardArrowHead)",
             );
-            addFlow(edge, "inHid", true);
             const key = `w${i}${j}`,
               q = WP[key];
+            addFlow(edge, "inHid", true, DW_TRI[key]);
             listText(
               q.x,
               q.y,
               fmt(net.w[i][j], 3),
               COLOR.fwd,
-              phase === 6 ? 14 : 12,
+              12,
               phase === 6 ? 800 : 700,
               "middle",
             );
-            flashLastText();
+            pulseLast("wpulse");
+            if (i !== j) {
+              netSvg.lastChild.style.transformOrigin = i ? "left" : "right";
+            }
           }
         }
 
@@ -3657,18 +4615,18 @@
             phase === 2 ? 2.3 : 1.15,
             "url(#cleanForwardArrowHead)",
           );
-          addFlow(edge, "hidOut", true);
+          addFlow(edge, "hidOut", true, DW_TRI[`v${j}`]);
           const q = WP[`v${j}`];
           listText(
             q.x,
             q.y,
             fmt(net.v[j], 3),
             COLOR.fwd,
-            phase === 6 ? 14 : 12,
+            12,
             phase === 6 ? 800 : 700,
             "middle",
           );
-          flashLastText();
+          pulseLast("wpulse");
         }
 
         // Red backpropagation arrows: hollow,
@@ -3811,34 +4769,34 @@
           // Bottom hidden neuron
         } else if (x === POS.hid[1].x && neuronY === POS.hid[1].y) {
           cfg = {
-            plusX: x - 96,
-            plusY: neuronY + 82,
+            plusX: x - 136,
+            plusY: neuronY + 84,
 
-            stemX: x - 96,
-            stemTopY: neuronY + 40,
+            stemX: x - 136,
+            stemTopY: neuronY + 42,
 
             // Arrowhead touches the neuron boundary
             tx: x - r + 2,
             ty: neuronY + 10,
 
             // Place the lower hidden bias weight label just above the ΔW block
-            weightX: x - 110,
-            weightY: neuronY + 32,
+            weightX: x - 93,
+            weightY: neuronY + 50,
           };
 
           // Output neuron
         } else {
           cfg = {
-            plusX: x - 58,
+            plusX: x - 64,
             plusY: neuronY + 78,
 
-            stemX: x - 58,
+            stemX: x - 64,
             stemTopY: neuronY + 38,
 
             tx: x - r + 2,
             ty: neuronY + 10,
 
-            weightX: x - 20,
+            weightX: x - 26,
             weightY: neuronY + 48,
           };
         }
@@ -3847,7 +4805,7 @@
           x === POS.hid[0].x && neuronY === POS.hid[0].y
             ? neuronY + 79
             : x === POS.hid[1].x && neuronY === POS.hid[1].y
-              ? neuronY + 64
+              ? neuronY + 66
               : neuronY + 60;
 
         const biasTarget = outputMaps
@@ -3881,7 +4839,16 @@
             "marker-end": "url(#forwardArrowHead)",
           }),
         );
-        addFlow(biasPath, x === POS.out.x ? "biasO" : "biasH", false);
+        addFlow(
+          biasPath,
+          x === POS.out.x ? "biasO" : "biasH",
+          false,
+          x === POS.out.x
+            ? DW_TRI.bo
+            : neuronY === POS.hid[0].y
+              ? DW_TRI.bh0
+              : DW_TRI.bh1,
+        );
 
         // +1 bias input
         listText(cfg.plusX, cfg.plusY, "+1", COLOR.struct, 13.2, 800, "middle");
@@ -3892,11 +4859,11 @@
           cfg.weightY,
           fmt(val, 3),
           COLOR.fwd,
-          phase === 6 ? 14.5 : 12.5,
+          12.5,
           phase === 6 ? 800 : 700,
           "middle",
         );
-        flashLastText();
+        pulseLast("wpulse");
       }
 
       function updateLossLinkArrow() {
@@ -3907,7 +4874,7 @@
         if (!overlay || !path || !lossBox) return;
 
         const showDelta = epoch > 0 || phase >= 3;
-        if (!showDelta || !displayState.E || window.innerWidth <= 780) {
+        if (!showDelta || !displayState.E || window.innerWidth <= 780 || !netSvg.clientWidth) {
           overlay.style.display = "none";
           return;
         }
@@ -3929,7 +4896,7 @@
         const sx = s.x;
         const sy = s.y;
         const tx = r.left - 3.15;
-        const ty = r.top + 52;
+        const ty = r.top + Math.min(52, r.height * 0.22);
 
         overlay.setAttribute(
           "viewBox",
@@ -3943,6 +4910,10 @@
         overlay.style.display = "block";
       }
 
+      // Keep the arrow attached while the network changes height.
+      if (window.ResizeObserver) {
+        new ResizeObserver(updateLossLinkArrow).observe(netSvg.parentElement);
+      }
       window.addEventListener("resize", () =>
         requestAnimationFrame(updateLossLinkArrow),
       );
@@ -3953,12 +4924,11 @@
       );
 
       function drawResults() {
-        const showLoss = epoch > 0 || phase >= 3;
-
+        // The landscapes show the current loss even before the first step d.
+        const loss =
+          displayState.loss ?? (viewMode === "landscape" ? lossOf(net) : null);
         document.getElementById("lossVal").textContent =
-          !showLoss || displayState.loss == null
-            ? "—"
-            : displayState.loss.toFixed(2);
+          loss == null ? "—" : loss.toFixed(2);
 
         drawLossCurve();
         requestAnimationFrame(updateLossLinkArrow);
@@ -4226,8 +5196,27 @@
         return g;
       }
 
-      function addFlow(path, kind, jitter) {
-        flows.push({ path, kind, jitter, g: makeFlowGroup(path) });
+      function addFlow(path, kind, jitter, tri) {
+        flows.push({ path, kind, jitter, tri, g: makeFlowGroup(path) });
+      }
+
+      function flowTurn(f, len) {
+        if (f.turn) return f.turn;
+        let run = 0;
+        let pt = f.path.getPointAtLength(len);
+        let best = Math.abs(pt.x - f.tri.x);
+        for (let k = 1; k <= 300; k++) {
+          const p = f.path.getPointAtLength(len * (1 - k / 300));
+          const d = Math.abs(p.x - f.tri.x);
+          if (d < best - 0.01) {
+            best = d;
+            pt = p;
+            run = (len * k) / 300;
+          }
+        }
+        const leg = Math.hypot(f.tri.x - pt.x, f.tri.y - pt.y);
+        f.turn = { run, leg, x: pt.x, y: pt.y };
+        return f.turn;
       }
 
       function flowStyle(kind) {
@@ -4247,6 +5236,7 @@
           speed: 90,
           op: 1,
           back: true,
+          toTriangle: true,
         };
         const idle = { color: COLOR.strand, n: 2, r: 2.3, speed: 40, op: 0.8 };
 
@@ -4292,27 +5282,43 @@
 
           f.g.removeAttribute("display");
           const dots = f.g.children;
+          const turn = st.toTriangle && f.tri ? flowTurn(f, len) : null;
+          const total = turn ? turn.run + turn.leg : len;
+          const n = turn
+            ? Math.max(2, Math.min(st.n, Math.round(total / 45)))
+            : st.n;
 
           for (let k = 0; k < dots.length; k++) {
             const dot = dots[k];
-            if (k >= st.n) {
+            if (k >= n) {
               dot.setAttribute("display", "none");
               continue;
             }
 
-            const t = (((ts / 1000) * st.speed) / len + k / st.n) % 1;
-            const u = st.back ? 1 - t : t;
+            const t = (((ts / 1000) * st.speed) / total + k / n) % 1;
+            const leg = turn ? (t * total - turn.run) / turn.leg : -1;
+            const u = turn
+              ? 1 - Math.min(t * total, turn.run) / len
+              : st.back
+                ? 1 - t
+                : t;
             const p = f.path.getPointAtLength(u * len);
             let x = p.x;
             let y = p.y;
 
-            if (f.jitter) {
+            if (leg > 0) {
+              x = turn.x + (f.tri.x - turn.x) * leg;
+              y = turn.y + (f.tri.y - turn.y) * leg;
+            } else if (f.jitter) {
               const q = f.path.getPointAtLength(Math.min(len, u * len + 1));
               const p0 = u * len + 1 > len ? f.path.getPointAtLength(len - 1) : p;
               const tx = q.x - p0.x;
               const ty = q.y - p0.y;
               const tl = Math.hypot(tx, ty) || 1;
-              const off = ((k % 3) - 1) * 3.2;
+              const taper = turn
+                ? Math.min(1, (turn.run - t * total) / 20)
+                : 1;
+              const off = ((k % 3) - 1) * 3.2 * taper;
               x += (-ty / tl) * off;
               y += (tx / tl) * off;
             }
@@ -4322,16 +5328,19 @@
             dot.setAttribute("cy", y);
             dot.setAttribute("r", st.r);
             dot.setAttribute("fill", st.color);
-            dot.setAttribute("opacity", st.op * Math.sin(Math.PI * t));
+            dot.setAttribute(
+              "opacity",
+              turn ? Math.min(1, t * 10) : st.op * Math.sin(Math.PI * t),
+            );
           }
         }
 
         requestAnimationFrame(stepFlows);
       }
 
-      function flashLastText() {
-        if (phase === 6 && !running && netSvg.lastChild) {
-          netSvg.lastChild.classList.add("wflash");
+      function pulseLast(name) {
+        if (phase === 6 && netSvg.lastChild) {
+          netSvg.lastChild.classList.add(name);
         }
       }
 
@@ -4348,7 +5357,7 @@
         return { zh, h, zo, o: tanh(zo) };
       }
 
-      const DW_NAMES = ["w₁₁", "w₂₁", "b₁", "w₁₂", "w₂₂", "b₂", "v₁", "v₂", "b"];
+      const DW_NAMES = ["w₁₁", "w₂₁", "w₀₁", "w₁₂", "w₂₂", "w₀₂", "v₁", "v₂", "v₀"];
 
       const dwList = (P) => [
         P.w[0][0],
@@ -4374,8 +5383,16 @@
           ", <i>x</i>₂ = " +
           pm(p.x[1]) +
           "</span>)</div>";
-        const others = (fn) =>
-          PATTERNS.map((q, i) => (i === selPat ? null : fn(q))).filter(Boolean);
+        const casePts = (fn) =>
+          PATTERNS.map((q, i) => ({
+            ...fn(preact(net, q.x)),
+            label: q.name,
+            sel: i === selPat,
+          }));
+        const zLimit = (pts) =>
+          Math.max(4, 2 * Math.ceil(Math.max(...pts.map((q) => Math.abs(q.z))) / 2));
+
+        const outPts = casePts((r) => ({ z: r.zo, y: r.o }));
 
         if (phase === 0) {
           const rows = PATTERNS.map(
@@ -4393,16 +5410,14 @@
               "</td></tr>",
           ).join("");
           return {
-            title: "Training <em>data.</em>",
+            title: "Training <em>data</em>",
             html:
               '<div class="f">XOR: <i>d</i> = +1 when <i>x</i>₁ ≠ <i>x</i>₂, otherwise −1</div>' +
               "<table><tr><th>pattern</th><th><i>x</i>₁</th><th><i>x</i>₂</th><th><i>d</i></th></tr>" +
               rows +
               "</table>" +
               '<div class="note">Each epoch sends all four patterns through the network, adds up their weight adjustments, and changes the weights once, at step g.</div>',
-            plotTitle: "Activation curve",
-            plot: { kind: "tanh", pts: [] },
-            read: "y = tanh(z) stays between −1 and +1",
+            plots: [],
           };
         }
 
@@ -4411,7 +5426,9 @@
             '<div class="w" style="margin-top:6px"><b>' +
             label +
             "</b></div>" +
-            '<div class="w"><i>z</i> = ' +
+            '<div class="w"><i>z</i>' +
+            "₁₂"[j] +
+            " = " +
             par(net.w[0][j], 3) +
             "·" +
             par(p.x[0], 0) +
@@ -4424,41 +5441,38 @@
             " = <b>" +
             sgn(z.zh[j]) +
             "</b></div>" +
-            '<div class="w">→ <i>y</i> = tanh(' +
+            '<div class="w">→ <i>y</i>' +
+            "₁₂"[j] +
+            " = tanh(" +
             sgn(z.zh[j]) +
             ") = <b>" +
             sgn(z.h[j]) +
             "</b></div>";
+          const hidPts = [0, 1].map((j) =>
+            casePts((r) => ({ z: r.zh[j], y: r.h[j] })),
+          );
+          const hidLim = zLimit(hidPts.flat());
           return {
-            title: "Hidden unit <em>values.</em>",
+            title: "Hidden unit <em>values</em>",
             html:
-              '<div class="f"><i>z</i> = <i>w</i>₁ <i>x</i>₁ + <i>w</i>₂ <i>x</i>₂ + <i>b</i></div>' +
-              '<div class="f"><i>y</i> = tanh(<i>z</i>)</div>' +
+              '<div class="f"><i>z</i><sub>j</sub> = <i>w</i><sub>1j</sub> <i>x</i>₁ + <i>w</i><sub>2j</sub> <i>x</i>₂ + <i>w</i><sub>0j</sub></div>' +
+              '<div class="f"><i>y</i><sub>j</sub> = tanh(<i>z</i><sub>j</sub>)</div>' +
               patLine +
-              line(0, "Top hidden") +
-              line(1, "Bottom hidden"),
-            plotTitle: "Activation curve",
-            plot: {
-              kind: "tanh",
-              faint: others((q) => preact(net, q.x)).flatMap((r) => [
-                { z: r.zh[0], y: r.h[0] },
-                { z: r.zh[1], y: r.h[1] },
-              ]),
-              pts: [
-                { z: z.zh[0], y: z.h[0], label: "top" },
-                { z: z.zh[1], y: z.h[1], label: "bottom" },
-              ],
-            },
-            read:
-              "top: y = " + sgn(z.h[0]) + " · bottom: y = " + sgn(z.h[1]),
+              line(0, "Top hidden unit (j = 1)") +
+              line(1, "Bottom hidden unit (j = 2)"),
+            plots: [0, 1].map((j) => ({
+              title: ["Top", "Bottom"][j] + " hidden unit: activation curve",
+              plot: { kind: "tanh", lim: hidLim, pts: hidPts[j] },
+              read: "z = " + sgn(z.zh[j]) + ", y = " + sgn(z.h[j]),
+            })),
           };
         }
 
         if (phase === 2) {
           return {
-            title: "Output unit <em>value.</em>",
+            title: "Output unit <em>value</em>",
             html:
-              '<div class="f"><i>z</i> = <i>v</i>₁ <i>h</i>₁ + <i>v</i>₂ <i>h</i>₂ + <i>b</i></div>' +
+              '<div class="f"><i>z</i> = <i>v</i>₁ <i>h</i>₁ + <i>v</i>₂ <i>h</i>₂ + <i>v</i>₀</div>' +
               '<div class="f"><i>y</i> = tanh(<i>z</i>)</div>' +
               patLine +
               '<div class="w"><i>z</i> = ' +
@@ -4480,16 +5494,13 @@
               sgn(z.o) +
               "</b></div>" +
               '<div class="note"><i>h</i>₁ and <i>h</i>₂ are the hidden unit values from step b.</div>',
-            plotTitle: "Activation curve",
-            plot: {
-              kind: "tanh",
-              faint: others((q) => preact(net, q.x)).map((r) => ({
-                z: r.zo,
-                y: r.o,
-              })),
-              pts: [{ z: z.zo, y: z.o, label: p.name }],
-            },
-            read: "z = " + sgn(z.zo) + "   y = " + sgn(z.o),
+            plots: [
+              {
+                title: "Output unit: activation curve",
+                plot: { kind: "tanh", lim: zLimit(outPts), pts: outPts },
+                read: "z = " + sgn(z.zo) + ", y = " + sgn(z.o),
+              },
+            ],
           };
         }
 
@@ -4497,7 +5508,7 @@
           const c = currentComputed();
           const squares = c.res.map((r) => par(r.E) + "²").join(" + ");
           return {
-            title: "Output <em>error.</em>",
+            title: "Output <em>error</em>",
             html:
               '<div class="f">error = <i>y</i> − <i>d</i></div>' +
               '<div class="f"><i>E</i> = Σ (<i>y</i> − <i>d</i>)² &nbsp;over A–D</div>' +
@@ -4515,19 +5526,27 @@
               ' = <b class="c-err">' +
               c.loss.toFixed(2) +
               "</b></div>",
-            plotTitle: "Output vs. target",
-            plot: {
-              kind: "tanh",
-              faint: [],
-              pts: [{ z: z.zo, y: z.o, label: p.name }],
-              target: { z: z.zo, d: p.d },
-            },
-            read: "y − d = " + sgn(t.E),
+            plots: [
+              {
+                title: "Output vs. target",
+                plot: {
+                  kind: "tanh",
+                  lim: zLimit(outPts),
+                  pts: outPts,
+                  target: { z: z.zo, d: p.d },
+                },
+                read: "y − d = " + sgn(t.E),
+              },
+            ],
           };
         }
 
         if (phase === 4) {
-          const slopeO = 1 - t.o * t.o + FLAT_SPOT;
+          const maxDelta = Math.max(
+            ...currentComputed().res.flatMap((r) =>
+              [r.dOut, ...r.dHid].map(Math.abs),
+            ),
+          );
           const line = (j, label, sub) =>
             '<div class="w">' +
             label +
@@ -4544,7 +5563,7 @@
             sgn(t.dHid[j]) +
             "</b></div>";
           return {
-            title: "Error flows <em>back.</em>",
+            title: "Error flows <em>back</em>",
             html:
               '<div class="f">δ<sub>o</sub> = (<i>y</i> − <i>d</i>) · (1 − <i>y</i>² + 0.1)</div>' +
               '<div class="f">δ<sub>j</sub> = δ<sub>o</sub> · <i>v<sub>j</sub></i> · (1 − <i>h<sub>j</sub></i>² + 0.1)</div>' +
@@ -4559,16 +5578,27 @@
               line(0, "Top hidden", "₁") +
               line(1, "Bottom hidden", "₂") +
               '<div class="note">1 − <i>y</i>² is the slope of tanh at that point. The extra 0.1 keeps learning going where the curve is almost flat.</div>',
-            plotTitle: "Slope of tanh (+0.1)",
-            plot: {
-              kind: "slope",
-              faint: [
-                { z: z.zh[0], y: 1 - z.h[0] * z.h[0] + FLAT_SPOT },
-                { z: z.zh[1], y: 1 - z.h[1] * z.h[1] + FLAT_SPOT },
-              ],
-              pts: [{ z: z.zo, y: slopeO, label: "output" }],
-            },
-            read: "slope at the output = " + slopeO.toFixed(2),
+            plots: [
+              {
+                title: "δ for each unit, pattern " + p.name,
+                plot: {
+                  kind: "delta",
+                  lim: maxDelta <= 1.5 ? 1.5 : 3 * Math.ceil(maxDelta / 3),
+                  bars: [
+                    { name: "δ₁", unit: "top hidden", v: t.dHid[0] },
+                    { name: "δ₂", unit: "bottom hidden", v: t.dHid[1] },
+                    { name: "δₒ", unit: "output", v: t.dOut, hi: true },
+                  ],
+                },
+                read:
+                  "δ₁ = " +
+                  sgn(t.dHid[0]) +
+                  " · δ₂ = " +
+                  sgn(t.dHid[1]) +
+                  " · δₒ = " +
+                  sgn(t.dOut),
+              },
+            ],
           };
         }
 
@@ -4580,7 +5610,7 @@
           const P = computePending(net, c.g);
           const r = c.res[selPat];
           return {
-            title: "Weight <em>adjustments.</em>",
+            title: "Weight <em>adjustments</em>",
             html:
               '<div class="f">Δ<i>W</i> = −η · δ · (input to that weight)</div>' +
               '<div class="f">&nbsp;&nbsp;&nbsp;&nbsp;summed over A–D, + α · (last Δ<i>W</i>)</div>' +
@@ -4619,16 +5649,20 @@
               (Math.abs(mom) > 0.0005
                 ? '<div class="note">In the diagram, the momentum term is split equally across A–D, so each pattern\'s ΔW there includes ¼ of it.</div>'
                 : ""),
-            plotTitle: "Δ<i>W</i> for all 9 weights",
-            plot: { kind: "bars", vals: dwList(P), hi: 6 },
-            read: "wᵢⱼ: input i → hidden j · v: hidden → output · b: bias",
+            plots: [
+              {
+                title: "Δ<i>W</i> for all 9 weights",
+                plot: { kind: "bars", vals: dwList(P), hi: 6 },
+                read: "wᵢⱼ: input i → hidden j · vⱼ: hidden j → output · w₀₁, w₀₂, v₀: biases",
+              },
+            ],
           };
         }
 
         const A = lastApplied || computePending(net, currentComputed().g);
         const oldV = net.v[0] - A.v[0];
         return {
-          title: "Weight <em>update.</em>",
+          title: "Weight <em>update</em>",
           html:
             '<div class="f"><i>w</i> ← <i>w</i> + Δ<i>W</i></div>' +
             '<div class="sub">Example: <i>v</i>₁ (top hidden → output)</div>' +
@@ -4639,10 +5673,14 @@
             '</span> = <b class="c-fwd">' +
             sgn(net.v[0], 3) +
             "</b></div>" +
-            '<div class="note">All 9 weights change at the same time, and the next epoch starts from these new values. In the loss landscape, the ball moves to the new weights.</div>',
-          plotTitle: "Δ<i>W</i> just applied",
-          plot: { kind: "bars", vals: dwList(A), hi: 6 },
-          read: "wᵢⱼ: input i → hidden j · v: hidden → output · b: bias",
+            '<div class="note">All 9 weights change at the same time, and the next epoch starts from these new values. In the Loss Landscape view, the ball moves to the new weights.</div>',
+          plots: [
+            {
+              title: "Δ<i>W</i> just applied",
+              plot: { kind: "bars", vals: dwList(A), hi: 6 },
+              read: "wᵢⱼ: input i → hidden j · vⱼ: hidden j → output · w₀₁, w₀₂, v₀: biases",
+            },
+          ],
         };
       }
 
@@ -4659,8 +5697,159 @@
         return { ctx, w, h };
       }
 
-      function drawEqPlot(spec) {
-        const cv = document.getElementById("eqCanvas");
+      // Size the text in CSS pixels so a high-DPI display doesn't shrink the labels.
+      function curveFonts(w, h) {
+        const letter = Math.round(Math.max(16, Math.min(24, 12 + w / 66, h / 4.3)));
+        const tick = Math.round(Math.max(13, Math.min(18, 10 + w / 84, h / 5)));
+        return { letter, tick, face: "'Space Grotesk', Arial, sans-serif" };
+      }
+
+      function labelPoints(ctx, dots, box, curveY, marks, fonts) {
+        ctx.save();
+        ctx.font = "700 " + fonts.letter + "px " + fonts.face;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const dim = dots.map(q => ctx.measureText(q.label));
+        const bw = Math.ceil(Math.max(...dim.map(m => m.width))) + 6;
+        const bh = Math.ceil(fonts.letter * .8) + 5;
+        const placed = [];
+        const cross = (a,b) => a.x < b.x+b.w && b.x < a.x+a.w && a.y < b.y+b.h && b.y < a.y+a.h;
+        const points = dots.map(q => ({x:q.px-7, y:q.py-7, w:14, h:14}));
+        const angles = [-90,90,-135,45,-45,135,180,0];
+        // Search outward from each point. Only the text and its leader can move.
+        dots.sort((a,b) => a.px-b.px || a.label.localeCompare(b.label));
+        for (const q of dots) {
+          let best = null;
+          const radius = Math.max(bw,bh) / 2 + 10;
+          for (let ring = 0; ring < 6; ring++) {
+            const dist = radius + ring * radius * .65;
+            for (const [i,angle] of angles.entries()) {
+              const dx = Math.cos(angle*Math.PI/180) * dist;
+              const dy = Math.sin(angle*Math.PI/180) * dist;
+              const x = Math.max(box.left+2, Math.min(box.right-bw-2, q.px+dx-bw/2));
+              const y = Math.max(box.top+1, Math.min(box.bottom-bh-1, q.py+dy-bh/2));
+              const r = {x,y,w:bw,h:bh,cx:x+bw/2,cy:y+bh/2,q};
+              let cost = ring * 4 + i * .12;
+              if (placed.some(p => cross(p,r))) cost += 1000;
+              if (points.some(p => cross(p,r))) cost += 500;
+              if (marks.some(p => cross(p,r))) cost += 3;
+              // tanh increases monotonically, so the two edges bound this whole span.
+              if (curveY(x+bw) < y+bh+1 && curveY(x) > y-1) cost += 11;
+              // Favor the outside of a cluster and avoid running a leader through a dot.
+              const vx=r.cx-q.px, vy=r.cy-q.py;
+              const length=Math.hypot(vx,vy) || 1;
+              for (const other of dots) {
+                if (other === q) continue;
+                const a = other.px-q.px, b = other.py-q.py;
+                const along = (a*vx+b*vy)/length;
+                if (along > 0 && along < length) {
+                  const across = Math.abs(a*vy-b*vx)/length;
+                  if (across < 5) cost += 9;
+                  if (along > length/2 && across < bw) cost += 2;
+                }
+              }
+              if (!best || cost < best.cost) best = {...r,cost};
+            }
+            if (best.cost < (ring+1)*4) break;
+          }
+          placed.push(best);
+        }
+
+        // Draw leaders first, then give the letters a fine, light outline.
+        ctx.lineWidth = 1.3;
+        for (const {cx,cy,q} of placed) {
+          const dx=cx-q.px, dy=cy-q.py;
+          const length=Math.hypot(dx,dy) || 1;
+          const end = 1 - (fonts.letter*.4+3)/length;
+          if (end*length <= 8) continue;
+          ctx.strokeStyle = q.sel ? COLOR.grad : "#93897b";
+          ctx.beginPath();
+          ctx.moveTo(q.px+dx*7/length,q.py+dy*7/length);
+          ctx.lineTo(q.px+dx*end,q.py+dy*end);
+          ctx.stroke();
+        }
+        ctx.lineWidth = 4;
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#fffdf8";
+        for (const {cx,cy,q} of placed) {
+          ctx.fillStyle = q.sel ? COLOR.grad : "#514b42";
+          ctx.strokeText(q.label,cx,cy+1);
+          ctx.fillText(q.label,cx,cy+1);
+        }
+        ctx.restore();
+      }
+
+      function drawDeltaPlot(ctx, w, h, spec) {
+        const left = 42;
+        const right = w - 10;
+        const slot = (right - left) / spec.bars.length;
+        const font = "'Space Grotesk', Arial, 'DejaVu Sans', sans-serif";
+        const valueFont = "700 14px " + font;
+        ctx.font = valueFont;
+        // Reserve room for a negative value so switching patterns keeps the same layout.
+        const compact = spec.bars.some(
+          (b) => ctx.measureText(b.name + " = −0.00").width + 18 > slot / 2,
+        );
+        const top = compact ? 28 : 10;
+        const bottom = h - (compact ? 46 : 26);
+        const Y = (v) => (top + bottom) / 2 - (v / spec.lim) * ((bottom - top) / 2);
+
+        ctx.font = "11px 'Space Grotesk'";
+        ctx.textAlign = "right";
+        [-1, -2 / 3, -1 / 3, 0, 1 / 3, 2 / 3, 1].forEach((k) => {
+          const v = k * spec.lim;
+          ctx.strokeStyle = k === 0 ? "#8a8174" : "#e6dccb";
+          ctx.lineWidth = k === 0 ? 1.4 : 1;
+          ctx.beginPath();
+          ctx.moveTo(left, Y(v));
+          ctx.lineTo(right, Y(v));
+          ctx.stroke();
+          ctx.fillStyle = COLOR.soft;
+          ctx.fillText(sgn(v, 1), left - 6, Y(v) + 4);
+        });
+
+        ctx.strokeStyle = COLOR.ink;
+        ctx.lineWidth = 1.1;
+        ctx.strokeRect(left, top, right - left, bottom - top);
+
+        spec.bars.forEach((b, i) => {
+          const x = left + slot * (i + 0.5);
+          const y = Y(b.v);
+          const color = b.hi ? COLOR.grad : "#8a8174";
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(x, Y(0));
+          ctx.lineTo(x, y);
+          ctx.stroke();
+          ctx.fillStyle = color;
+          ctx.strokeStyle = COLOR.paper;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(x, y, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          const label = b.name + " = " + sgn(b.v);
+          const labelX = compact ? x : x + 12;
+          const labelY = compact ? y + (b.v < 0 ? 22 : -12) : y + 5;
+          const maxWidth = compact ? slot - 6 : slot / 2 - 15;
+          ctx.font = valueFont;
+          ctx.textAlign = compact ? "center" : "left";
+          ctx.strokeStyle = "#fffdf8";
+          ctx.lineWidth = 4;
+          ctx.lineJoin = "round";
+          ctx.strokeText(label, labelX, labelY, maxWidth);
+          ctx.fillStyle = b.hi ? COLOR.grad : COLOR.ink;
+          ctx.fillText(label, labelX, labelY, maxWidth);
+          ctx.fillStyle = COLOR.ink;
+          ctx.font = "500 13px " + font;
+          ctx.textAlign = "center";
+          const caption = slot < 124 ? b.unit : b.unit + " (" + b.name + ")";
+          ctx.fillText(caption, x, h - 8, slot - 6);
+        });
+      }
+
+      function drawEqPlot(cv, spec) {
         const { ctx, w, h } = sizeCanvas(cv);
         ctx.clearRect(0, 0, w, h);
 
@@ -4710,31 +5899,48 @@
           return;
         }
 
-        const slope = spec.kind === "slope";
-        const zMin = -4;
-        const zMax = 4;
-        const yMin = slope ? 0 : -1.15;
-        const yMax = slope ? 1.2 : 1.15;
-        const left = 30;
-        const right = w - 10;
+        if (spec.kind === "delta") {
+          drawDeltaPlot(ctx, w, h, spec);
+          return;
+        }
+
+        const zMin = -spec.lim;
+        const zMax = spec.lim;
+        const yMin = -1.3;
+        const yMax = 1.3;
+        const fonts = curveFonts(w,h);
+        ctx.font = "500 " + fonts.tick + "px " + fonts.face;
+        const left = Math.max(30,Math.ceil(ctx.measureText("−1").width)+9);
+        const right = w - Math.max(10, Math.ceil(ctx.measureText(String(zMax)).width/2)+3);
         const top = 8;
         const bottom = h - 22;
         const X = (z) => left + ((z - zMin) / (zMax - zMin)) * (right - left);
         const Y = (y) => bottom - ((y - yMin) / (yMax - yMin)) * (bottom - top);
-        const clampZ = (z) => Math.max(zMin, Math.min(zMax, z));
-        const f = slope
-          ? (z) => 1 - Math.tanh(z) ** 2 + FLAT_SPOT
-          : (z) => Math.tanh(z);
+        const ticks = [];
+        // Keep zero and both endpoints when trained weights span a wide range.
+        const step = 2 * Math.max(1,Math.ceil(zMax * (fonts.tick*2+7) / (right-left)));
+        for (let g = 0; g <= zMax; g += step) {
+          ticks.push(g);
+          if (g) ticks.unshift(-g);
+        }
+        if (ticks[0] !== zMin) {
+          if (ticks.length > 1 && zMax-ticks[ticks.length-1] < step/2) {
+            ticks.pop();
+            ticks.shift();
+          }
+          ticks.unshift(zMin);
+          ticks.push(zMax);
+        }
 
         ctx.strokeStyle = "#e6dccb";
         ctx.lineWidth = 1;
-        (slope ? [0.5, 1] : [-1, 0, 1]).forEach((g) => {
+        [-1, 0, 1].forEach((g) => {
           ctx.beginPath();
           ctx.moveTo(left, Y(g));
           ctx.lineTo(right, Y(g));
           ctx.stroke();
         });
-        [-2, 0, 2].forEach((g) => {
+        ticks.slice(1, -1).forEach((g) => {
           ctx.beginPath();
           ctx.moveTo(X(g), top);
           ctx.lineTo(X(g), bottom);
@@ -4746,18 +5952,17 @@
         ctx.strokeRect(left, top, right - left, bottom - top);
 
         ctx.fillStyle = COLOR.soft;
-        ctx.font = "11px 'Space Grotesk'";
         ctx.textAlign = "right";
-        (slope ? [0, 0.5, 1] : [-1, 0, 1]).forEach((g) =>
-          ctx.fillText(String(g).replace("-", "−"), left - 5, Y(g) + 4),
+        [-1, 0, 1].forEach((g) =>
+          ctx.fillText(String(g).replace("-", "−"), left - 6, Y(g) + Math.round(fonts.tick*.36)),
         );
         ctx.textAlign = "center";
-        [-4, -2, 0, 2, 4].forEach((g) =>
-          ctx.fillText(String(g).replace("-", "−"), X(g), h - 6),
+        ticks.forEach((g) =>
+          ctx.fillText(String(g).replace("-", "−"), X(g), h - 5),
         );
 
         if (spec.target) {
-          const tz = X(clampZ(spec.target.z));
+          const tz = X(spec.target.z);
           const ty = Y(spec.target.d);
           ctx.setLineDash([5, 4]);
           ctx.strokeStyle = COLOR.struct;
@@ -4768,10 +5973,10 @@
           ctx.stroke();
           ctx.setLineDash([]);
           ctx.fillStyle = COLOR.struct;
-          ctx.font = "500 12px 'Space Grotesk', sans-serif";
+          ctx.font = "600 " + fonts.tick + "px " + fonts.face;
           ctx.textAlign = "left";
-          ctx.fillText("d = " + pm(spec.target.d), left + 6, ty + (spec.target.d > 0 ? 15 : -6));
-          const py = Y(f(spec.target.z));
+          ctx.fillText("d = " + pm(spec.target.d), left + 6, ty + (spec.target.d > 0 ? fonts.tick+3 : -6));
+          const py = Y(tanh(spec.target.z));
           ctx.strokeStyle = COLOR.err;
           ctx.lineWidth = 3;
           ctx.beginPath();
@@ -4785,67 +5990,90 @@
         ctx.beginPath();
         for (let i = 0; i <= 160; i++) {
           const z = zMin + ((zMax - zMin) * i) / 160;
-          if (i === 0) ctx.moveTo(X(z), Y(f(z)));
-          else ctx.lineTo(X(z), Y(f(z)));
+          if (i === 0) ctx.moveTo(X(z), Y(tanh(z)));
+          else ctx.lineTo(X(z), Y(tanh(z)));
         }
         ctx.stroke();
 
-        (spec.faint || []).forEach((q) => {
-          ctx.fillStyle = "rgba(138,129,116,0.75)";
+        const dots = spec.pts
+          .map((q) => ({ ...q, px: X(q.z), py: Y(q.y) }))
+          .sort((a, b) => a.sel - b.sel);
+        // Ignore the orange guides so changing the selected pattern keeps labels in place.
+        const marks = [];
+        if (spec.target) {
+          const y0 = Y(tanh(spec.target.z));
+          const y1 = Y(spec.target.d);
+          marks.push({
+            x: X(spec.target.z) - 2,
+            y: Math.min(y0, y1),
+            w: 4,
+            h: Math.abs(y1 - y0),
+          });
+        }
+
+        dots.forEach((q) => {
+          if (q.sel) {
+            ctx.setLineDash([3, 3]);
+            ctx.strokeStyle = "rgba(210,111,34,0.8)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(q.px, bottom);
+            ctx.lineTo(q.px, q.py);
+            ctx.lineTo(left, q.py);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+          ctx.fillStyle = q.sel ? COLOR.grad : "#8a8174";
+          ctx.strokeStyle = COLOR.paper;
+          ctx.lineWidth = q.sel ? 2 : 1.2;
           ctx.beginPath();
-          ctx.arc(X(clampZ(q.z)), Y(f(clampZ(q.z))), 3.2, 0, Math.PI * 2);
+          ctx.arc(q.px, q.py, q.sel ? 6 : 4.6, 0, Math.PI * 2);
           ctx.fill();
+          ctx.stroke();
         });
 
-        (spec.pts || []).forEach((q, i) => {
-          const px = X(clampZ(q.z));
-          const py = Y(f(clampZ(q.z)));
-          ctx.setLineDash([3, 3]);
-          ctx.strokeStyle = "rgba(210,111,34,0.8)";
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(px, bottom);
-          ctx.lineTo(px, py);
-          ctx.lineTo(left, py);
-          ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.fillStyle = COLOR.grad;
-          ctx.strokeStyle = COLOR.paper;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(px, py, 5.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          if (q.label) {
-            ctx.fillStyle = COLOR.ink;
-            ctx.font = "500 12px 'Space Grotesk', sans-serif";
-            ctx.textAlign = px > (left + right) / 2 ? "right" : "left";
-            const dx = px > (left + right) / 2 ? -9 : 9;
-            ctx.fillText(q.label, px + dx, py + (i % 2 ? 17 : -9));
-          }
-        });
+        labelPoints(
+          ctx,
+          dots,
+          { left, right, top, bottom },
+          (x) => Y(tanh(zMin + ((x - left) / (right - left)) * (zMax - zMin))),
+          marks,
+          fonts,
+        );
       }
 
       function drawEquationCard() {
+        if (viewMode !== "details") return;
         const c = eqContent();
-        document.getElementById("eqTitle").innerHTML = c.title;
+        document.getElementById("eqTitle").innerHTML =
+          "Step " + PHASES[phase].k + ": " + c.title;
         document.getElementById("eqText").innerHTML = c.html;
-        document.getElementById("eqPlotTitle").innerHTML = c.plotTitle;
-        document.getElementById("eqPlotRead").textContent = c.read;
-        drawEqPlot(c.plot);
+        document
+          .getElementById("eqBody")
+          .classList.toggle("no-plot", !c.plots.length);
+        const box = document.getElementById("eqPlots");
+        box.hidden = !c.plots.length;
+        document.getElementById("eqTabs").hidden = !c.plots.length;
+        box.classList.toggle("two", c.plots.length > 1);
+        const figures = box.querySelectorAll(".eq-plot");
+        figures.forEach((fig, i) => {
+          const q = c.plots[i];
+          fig.hidden = !q;
+          if (!q) return;
+          fig.querySelector("figcaption").innerHTML = q.title;
+          fig.querySelector(".eq-plot-read").textContent = q.read;
+        });
+        // Set both captions and visibility before measuring the available plot heights.
+        c.plots.forEach((q, i) => {
+          const cv = figures[i].querySelector("canvas");
+          if (cv.clientWidth && cv.clientHeight) drawEqPlot(cv, q.plot);
+        });
       }
 
       const LAND_PAIRS = {
-        v: {
-          names: ["v₁", "v₂"],
-          get: (N) => [N.v[0], N.v[1]],
-          set: (N, a, b) => {
-            N.v[0] = a;
-            N.v[1] = b;
-          },
-        },
         h1: {
           names: ["w₁₁", "w₂₁"],
+          menu: "w₁₁ & w₂₁ (into top hidden)",
           get: (N) => [N.w[0][0], N.w[1][0]],
           set: (N, a, b) => {
             N.w[0][0] = a;
@@ -4854,19 +6082,37 @@
         },
         h2: {
           names: ["w₁₂", "w₂₂"],
+          menu: "w₁₂ & w₂₂ (into bottom hidden)",
           get: (N) => [N.w[0][1], N.w[1][1]],
           set: (N, a, b) => {
             N.w[0][1] = a;
             N.w[1][1] = b;
           },
         },
+        v: {
+          names: ["v₁", "v₂"],
+          menu: "v₁ & v₂ (hidden → output)",
+          get: (N) => [N.v[0], N.v[1]],
+          set: (N, a, b) => {
+            N.v[0] = a;
+            N.v[1] = b;
+          },
+        },
+        b: {
+          names: ["w₀₁", "w₀₂"],
+          menu: "w₀₁ & w₀₂ (hidden unit biases)",
+          get: (N) => [N.bh[0], N.bh[1]],
+          set: (N, a, b) => {
+            N.bh[0] = a;
+            N.bh[1] = b;
+          },
+        },
       };
 
-      let landPairKey = "v";
-      let landYaw = -0.75;
-      let landPitch = 0.62;
+      const VIEWS = ["landscape", "none", "details"];
+      const landPanels = [];
+      let viewMode = "none";
       let landTrail = [];
-      let landCache = null;
 
       const cloneW = (N) => ({
         w: [N.w[0].slice(), N.w[1].slice()],
@@ -4903,9 +6149,9 @@
       const lerp3 = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 
       function heightColor(t, shade) {
-        const lo = [248, 242, 231];
-        const mid = [234, 168, 112];
-        const hi = [170, 70, 40];
+        const lo = [255, 232, 234];
+        const mid = [236, 128, 128];
+        const hi = [178, 26, 28];
         const c = t < 0.5 ? lerp3(lo, mid, t / 0.5) : lerp3(mid, hi, (t - 0.5) / 0.5);
         return (
           "rgb(" +
@@ -4914,15 +6160,57 @@
         );
       }
 
-      function drawLandscape() {
-        const card = document.getElementById("landCard");
-        if (card.hidden) return;
+      function bandColor(t) {
+        const end = t < 0 ? [210, 111, 34] : [44, 79, 134];
+        const c = lerp3([244, 238, 228], end, Math.pow(Math.abs(t), 0.7));
+        return "rgb(" + c.map(Math.round).join(",") + ")";
+      }
 
-        const cv = document.getElementById("landCanvas");
-        const { ctx, w, h } = sizeCanvas(cv);
-        ctx.clearRect(0, 0, w, h);
+      function landProj(yaw, pitch) {
+        const cy = Math.cos(yaw);
+        const sy = Math.sin(yaw);
+        const cp = Math.cos(pitch);
+        const sp = Math.sin(pitch);
+        return (X, Y, Z) => {
+          const xr = X * cy - Y * sy;
+          const yr = X * sy + Y * cy;
+          const depth = yr * cp - Z * sp;
+          const k = 3.4 / (3.4 + depth);
+          return { x: xr * k, y: -(yr * sp + Z * cp) * k, d: depth, k };
+        };
+      }
 
-        const pair = LAND_PAIRS[landPairKey];
+      const LAND_FLOOR = -0.42;
+
+      function landFit(pitch, w, h) {
+        let mx = 0;
+        let lo = Infinity;
+        let hi = -Infinity;
+        for (let a = 0; a < 16; a++) {
+          const pr = landProj((a * Math.PI) / 8, pitch);
+          [-1, 1].forEach((x) =>
+            [-1, 1].forEach((y) =>
+              [
+                pr(x * 1.2, y * 1.2, LAND_FLOOR),
+                pr(x, y, -LAND_FLOOR),
+              ].forEach((p) => {
+                mx = Math.max(mx, Math.abs(p.x));
+                lo = Math.min(lo, p.y);
+                hi = Math.max(hi, p.y);
+              }),
+            ),
+          );
+        }
+        const S = Math.min((w / 2 - 16) / mx, (h - 34) / (hi - lo));
+        return { S, cx: w / 2, cy: (h - 14 - (hi + lo) * S) / 2 };
+      }
+
+      function drawLandscapes() {
+        if (viewMode === "landscape") landPanels.forEach(drawLandscape);
+      }
+
+      function drawLandscape(panel) {
+        const pair = LAND_PAIRS[panel.key];
         const [a0, b0] = pair.get(net);
         const trailAB = landTrail.map((e) => pair.get(e.W));
         const extent = Math.max(
@@ -4932,9 +6220,9 @@
         );
         const R = Math.max(3, Math.ceil(extent * 1.2 * 2) / 2);
         const G = 30;
-        const cacheKey = weightKey(net) + "|" + landPairKey + "|" + R;
+        const cacheKey = weightKey(net) + "|" + panel.key + "|" + R;
 
-        if (!landCache || landCache.key !== cacheKey) {
+        if (!panel.cache || panel.cache.key !== cacheKey) {
           const base = cloneW(net);
           const L = [];
           let Lmax = 1e-6;
@@ -4954,31 +6242,32 @@
             pair.set(base, a, b);
             return lossOf(base);
           });
-          landCache = { key: cacheKey, L, Lmax, Lmin, trailL, E: lossOf(net) };
+          panel.cache = { key: cacheKey, L, Lmax, Lmin, trailL, E: lossOf(net) };
         }
 
-        const { L, Lmax, Lmin, trailL, E } = landCache;
-        const floorZ = -0.42;
+        const { L, Lmax, Lmin, trailL, E } = panel.cache;
+        panel.read.innerHTML =
+          "<b>E = " +
+          E.toFixed(2) +
+          "</b> with the current weights (" +
+          pair.names[0] +
+          " = " +
+          sgn(a0) +
+          ", " +
+          pair.names[1] +
+          " = " +
+          sgn(b0) +
+          ")";
+        if (!panel.cv.clientWidth || !panel.cv.clientHeight) return;
+        const { ctx, w, h } = sizeCanvas(panel.cv);
+        ctx.clearRect(0, 0, w, h);
+        const floorZ = LAND_FLOOR;
         const toZ = (v) => ((v - Lmin) / (Lmax - Lmin || 1)) * 0.84 + floorZ;
-        const cy = Math.cos(landYaw);
-        const sy = Math.sin(landYaw);
-        const cp = Math.cos(landPitch);
-        const sp = Math.sin(landPitch);
-        const S = Math.min(w * 0.3, h * 0.5);
-        const cx0 = w / 2;
-        const cy0 = h * 0.54;
-
+        const fit = landFit(panel.pitch, w, h);
+        const unit = landProj(panel.yaw, panel.pitch);
         const proj = (X, Y, Z) => {
-          const xr = X * cy - Y * sy;
-          const yr = X * sy + Y * cy;
-          const depth = yr * cp - Z * sp;
-          const k = 3.4 / (3.4 + depth);
-          return {
-            x: cx0 + xr * S * k,
-            y: cy0 - (yr * sp + Z * cp) * S * k,
-            d: depth,
-            k,
-          };
+          const p = unit(X, Y, Z);
+          return { ...p, x: fit.cx + p.x * fit.S, y: fit.cy + p.y * fit.S };
         };
 
         const W = (i) => -1 + (2 * i) / G;
@@ -5039,20 +6328,26 @@
           },
         });
 
-        const corners = [
-          proj(-1, -1, floorZ),
-          proj(1, -1, floorZ),
-          proj(1, 1, floorZ),
-          proj(-1, 1, floorZ),
-        ];
-        ctx.strokeStyle = "#b9ad99";
-        ctx.lineWidth = 1;
-        ctx.setLineDash([3, 3]);
-        ctx.beginPath();
-        corners.forEach((c, k) => (k ? ctx.lineTo(c.x, c.y) : ctx.moveTo(c.x, c.y)));
-        ctx.closePath();
-        ctx.stroke();
-        ctx.setLineDash([]);
+        const BAND = 24;
+        const strip = (at) => {
+          for (let i = 0; i < BAND; i++) {
+            const t0 = -1 + (2 * i) / BAND;
+            const t1 = t0 + 2 / BAND;
+            const q = [at(t0, 1.05), at(t1, 1.05), at(t1, 1.17), at(t0, 1.17)];
+            ctx.beginPath();
+            q.forEach((c, k) => (k ? ctx.lineTo(c.x, c.y) : ctx.moveTo(c.x, c.y)));
+            ctx.closePath();
+            ctx.fillStyle = bandColor((t0 + t1) / 2);
+            ctx.strokeStyle = ctx.fillStyle;
+            ctx.lineWidth = 0.7;
+            ctx.fill();
+            ctx.stroke();
+          }
+        };
+        [-1, 1].forEach((side) => {
+          strip((t, o) => proj(t, side * o, floorZ));
+          strip((t, o) => proj(side * o, t, floorZ));
+        });
 
         items.sort((p, q) => q.d - p.d).forEach((it) => it.draw());
 
@@ -5071,42 +6366,59 @@
           });
         }
 
-        const near = (A, B) => (A.d < B.d ? A : B);
-        const la = near(proj(0, -1.2, floorZ), proj(0, 1.2, floorZ));
-        const lb = near(proj(-1.2, 0, floorZ), proj(1.2, 0, floorZ));
-        ctx.fillStyle = COLOR.ink;
-        ctx.font = "500 14px 'Space Grotesk', sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(pair.names[0], la.x, la.y + 6);
-        ctx.fillText(pair.names[1], lb.x, lb.y + 6);
-
-        ctx.font = "11px 'Space Grotesk'";
-        ctx.fillStyle = COLOR.soft;
-        const sideA = proj(0, -1.08, floorZ).d < proj(0, 1.08, floorZ).d ? -1.08 : 1.08;
-        const sideB = proj(-1.08, 0, floorZ).d < proj(1.08, 0, floorZ).d ? -1.08 : 1.08;
+        const sideA = proj(0, -1, floorZ).d < proj(0, 1, floorZ).d ? -1 : 1;
+        const sideB = proj(-1, 0, floorZ).d < proj(1, 0, floorZ).d ? -1 : 1;
+        const fs = Math.max(1, Math.min(1.7, w / 410));
+        const tag = (p, text, color, weight, size) => {
+          ctx.font =
+            weight + " " + (size * fs).toFixed(1) + "px 'Space Grotesk', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillStyle = color;
+          ctx.fillText(text, p.x, p.y + 6);
+        };
         [
-          [proj(-1, sideA, floorZ), "−" + R],
-          [proj(1, sideA, floorZ), "+" + R],
-          [proj(sideB, -1, floorZ), "−" + R],
-          [proj(sideB, 1, floorZ), "+" + R],
-        ].forEach(([p, s]) => ctx.fillText(s, p.x, p.y + 12));
+          [(t, o) => proj(t, sideA * o, floorZ), pair.names[0]],
+          [(t, o) => proj(sideB * o, t, floorZ), pair.names[1]],
+        ].forEach(([at, name]) => {
+          tag(at(0, 1.36), name, COLOR.ink, 600, 15);
+          tag(at(-0.94, 1.32), "−" + R, COLOR.grad, 700, 13);
+          tag(at(0.94, 1.32), "+" + R, COLOR.fwd, 700, 13);
+        });
 
-        document.getElementById("landRead").innerHTML =
-          "<b>E = " +
-          E.toFixed(2) +
-          "</b> with the current weights (" +
-          pair.names[0] +
-          " = " +
-          sgn(a0) +
-          ", " +
-          pair.names[1] +
-          " = " +
-          sgn(b0) +
-          ").<br>Low = cream, high = brick. The other 7 weights stay fixed. Drag to turn.";
       }
 
-      (() => {
-        const cv = document.getElementById("landCanvas");
+      function buildLandPanel(key) {
+        const card = document.createElement("section");
+        card.className = "land-card";
+        card.innerHTML =
+          '<div class="card-head"><h3 class="card-title">Loss <em>landscape</em></h3>' +
+          '<select aria-label="Weights on the two flat axes">' +
+          Object.keys(LAND_PAIRS)
+            .map(
+              (k) =>
+                '<option value="' +
+                k +
+                '"' +
+                (k === key ? " selected" : "") +
+                ">" +
+                LAND_PAIRS[k].menu.replace("&", "&amp;") +
+                "</option>",
+            )
+            .join("") +
+          '</select></div><canvas></canvas><div class="land-read"></div>';
+        document.getElementById("landRow").appendChild(card);
+
+        const cv = card.querySelector("canvas");
+        const panel = {
+          key,
+          yaw: -0.75,
+          pitch: 0.62,
+          cache: null,
+          cv,
+          read: card.querySelector(".land-read"),
+        };
+        landPanels.push(panel);
+
         let drag = null;
         cv.addEventListener("pointerdown", (e) => {
           drag = { x: e.clientX, y: e.clientY };
@@ -5114,28 +6426,88 @@
         });
         cv.addEventListener("pointermove", (e) => {
           if (!drag) return;
-          landYaw += (e.clientX - drag.x) * 0.01;
-          landPitch = Math.max(
+          panel.yaw += (e.clientX - drag.x) * 0.01;
+          panel.pitch = Math.max(
             0.12,
-            Math.min(1.35, landPitch + (e.clientY - drag.y) * 0.006),
+            Math.min(1.35, panel.pitch + (e.clientY - drag.y) * 0.006),
           );
           drag = { x: e.clientX, y: e.clientY };
-          drawLandscape();
+          drawLandscape(panel);
         });
         const end = () => (drag = null);
         cv.addEventListener("pointerup", end);
         cv.addEventListener("pointercancel", end);
 
-        document.getElementById("landPair").onchange = (e) => {
-          landPairKey = e.target.value;
-          drawLandscape();
+        card.querySelector("select").onchange = (e) => {
+          panel.key = e.target.value;
+          drawLandscape(panel);
         };
+      }
 
-        document.getElementById("landToggle").onchange = (e) => {
-          document.getElementById("landCard").hidden = !e.target.checked;
+      function setView(mode) {
+        viewMode = mode;
+        document.body.dataset.mode = mode;
+        document.getElementById("insightRow").hidden = mode === "none";
+        document.getElementById("eqCard").hidden = mode !== "details";
+        document.getElementById("landWrap").hidden = mode !== "landscape";
+        const slider = document.getElementById("viewSlider");
+        slider.value = VIEWS.indexOf(mode);
+        slider.setAttribute(
+          "aria-valuetext",
+          { landscape: "Loss Landscape", none: "None", details: "Computation Details" }[mode],
+        );
+        document
+          .querySelectorAll(".view-label")
+          .forEach((e) => e.classList.toggle("on", e.dataset.view === mode));
+        drawEquationCard();
+        drawLandscapes();
+        drawResults();
+      }
+
+      // Narrow screens use buttons to switch between views without scrolling.
+      function bindTabs(id, select) {
+        const buttons = document.getElementById(id).querySelectorAll("button");
+        buttons.forEach((button, i) => {
+          button.onclick = () => {
+            buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+            select(i);
+          };
+        });
+      }
+
+      (() => {
+        ["h1", "h2", "v"].forEach(buildLandPanel);
+        const cards = document.querySelectorAll(".land-card");
+        cards[0].classList.add("selected-plot");
+        bindTabs("plotTabs", (i) => {
+          cards.forEach((card, j) => card.classList.toggle("selected-plot", j === i));
+          drawLandscapes();
+        });
+        bindTabs("eqTabs", (i) => {
+          document.getElementById("eqBody").classList.toggle("show-graphs", i === 1);
           drawEquationCard();
-          drawLandscape();
-        };
+        });
+
+        // In portrait view, zoom into either set of connections without panning.
+        const zoom = window.matchMedia("(max-width: 679px) and (min-height: 550px)");
+        const frames = ["164 -14 948 538", "164 -14 572 538", "528 -14 584 538"];
+        let section = 0;
+        function fitNetwork() {
+          netSvg.setAttribute("viewBox", frames[zoom.matches ? section : 0]);
+        }
+        bindTabs("networkTabs", (i) => {
+          section = i;
+          fitNetwork();
+        });
+
+        const slider = document.getElementById("viewSlider");
+        // Wait for a committed choice so dragging past the center doesn't
+        // briefly close the panel and expand the network.
+        slider.addEventListener("change", () => setView(VIEWS[slider.value]));
+        document.getElementById("returnNetwork").onclick = () => setView("none");
+        document.querySelectorAll(".view-label").forEach((label) => {
+          label.onclick = () => setView(label.dataset.view);
+        });
 
         const lossPath = document.getElementById("lossLinkPath");
         lossFlow = {
@@ -5147,8 +6519,9 @@
 
         window.addEventListener("resize", () =>
           requestAnimationFrame(() => {
+            fitNetwork();
             drawEquationCard();
-            drawLandscape();
+            drawLandscapes();
           }),
         );
 
@@ -5164,14 +6537,17 @@
         updateStatus();
         updateTrail();
         drawEquationCard();
-        drawLandscape();
+        drawLandscapes();
 
         document.getElementById("epochCount").textContent = epoch;
+        document.getElementById("compactEpoch").textContent = "Epoch " + epoch;
 
-        document.getElementById("btnPrev").disabled = history.length === 0;
+        ["btnPrev", "btnPrev2"].forEach((id) => {
+          document.getElementById(id).disabled = history.length === 0;
+        });
       }
 
-      function nextStep() {
+      function advanceStep() {
         history.push(snapshot());
 
         if (phase < PHASES.length - 1) {
@@ -5180,9 +6556,11 @@
           if (phase === 6) {
             const c = currentComputed();
 
-            lossHist.push(c.loss);
-
+            // Start the curve at the initial loss, then add each updated loss once.
+            if (!lossHist.length) lossHist.push(c.loss);
             applyUpdate(net, c.g);
+            displayState.loss = lossOf(net);
+            lossHist.push(displayState.loss);
           } else {
             updateDisplayForPhase(phase);
           }
@@ -5194,6 +6572,10 @@
         if (history.length > 400) {
           history.shift();
         }
+      }
+
+      function nextStep() {
+        advanceStep();
 
         renderAll();
       }
@@ -5210,38 +6592,10 @@
 
       function trainEpochs(k) {
         const targetEpoch = epoch + k;
+        const targetPhase = viewMode === "details" ? phase : 0;
 
-        while (epoch < targetEpoch) {
-          if (phase === PHASES.length - 1) {
-            history.push(snapshot());
-
-            phase = 0;
-            epoch++;
-
-            if (history.length > 400) {
-              history.shift();
-            }
-          }
-
-          while (phase < PHASES.length - 1 && epoch < targetEpoch) {
-            history.push(snapshot());
-
-            phase++;
-
-            if (phase === 6) {
-              const c = currentComputed();
-
-              lossHist.push(c.loss);
-
-              applyUpdate(net, c.g);
-            } else {
-              updateDisplayForPhase(phase);
-            }
-
-            if (history.length > 400) {
-              history.shift();
-            }
-          }
+        while (epoch < targetEpoch || phase < targetPhase) {
+          advanceStep();
         }
 
         if (lossHist.length > 4000) {
@@ -5268,13 +6622,19 @@
         renderAll();
       }
 
+      function setRunLabel(text) {
+        document.getElementById("btnRun").innerHTML = text;
+        document.getElementById("btnRun2").innerHTML = text;
+      }
+
       function stopRun() {
         if (running) {
           clearInterval(running);
 
           running = null;
 
-          document.getElementById("btnRun").innerHTML = "▶ Auto-train";
+          setRunLabel("▶ Auto-train");
+          drawNet();
         }
       }
 
@@ -5284,7 +6644,7 @@
           return;
         }
 
-        document.getElementById("btnRun").innerHTML = "⏸ Stop";
+        setRunLabel("⏸ Stop");
 
         const spd = 60;
 
@@ -5300,35 +6660,44 @@
         );
       }
 
-      document.getElementById("btnNext").onclick = () => {
+      const stopNextPulse = () => {
         document.getElementById("btnNext").style.animation = "none";
+      };
+
+      const onClick = (ids, fn) =>
+        ids.forEach((id) => {
+          document.getElementById(id).onclick = fn;
+        });
+
+      onClick(["btnNext", "btnNext2"], () => {
+        stopNextPulse();
         stopRun();
         nextStep();
-      };
+      });
 
-      document.getElementById("btnPrev").onclick = () => {
+      onClick(["btnPrev", "btnPrev2"], () => {
         stopRun();
         prevStep();
-      };
+      });
 
-      document.getElementById("btnEpoch1").onclick = () => {
-        document.getElementById("btnNext").style.animation = "none";
+      onClick(["btnEpoch1", "btnEpoch1b"], () => {
+        stopNextPulse();
         stopRun();
         trainEpochs(1);
-      };
+      });
 
-      document.getElementById("btnEpoch10").onclick = () => {
-        document.getElementById("btnNext").style.animation = "none";
+      onClick(["btnEpoch10", "btnEpoch10b"], () => {
+        stopNextPulse();
         stopRun();
         trainEpochs(10);
-      };
+      });
 
-      document.getElementById("btnRun").onclick = () => {
-        document.getElementById("btnNext").style.animation = "none";
+      onClick(["btnRun", "btnRun2"], () => {
+        stopNextPulse();
         toggleRun();
-      };
+      });
 
-      document.getElementById("btnReset").onclick = reset;
+      onClick(["btnReset", "btnReset2"], reset);
 
       document.getElementById("outputMapsToggle").onchange = (e) => {
         outputMaps = e.target.checked;
@@ -5340,6 +6709,8 @@
 
       document.addEventListener("keydown", (e) => {
         const typing = /^(INPUT|TEXTAREA)$/.test(e.target.tagName);
+
+        if (e.target.closest && e.target.closest(".view-slider, select")) return;
 
         if (e.key === "ArrowRight") {
           stopRun();
@@ -5353,6 +6724,7 @@
       });
 
       reset();
+      setView("none");
 
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => renderAll());
@@ -5415,6 +6787,186 @@
     .nx-foot { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cdbfa9; font-size: 14px; color: ${C.soft}; }
     .nx-foot b { color: ${C.ink}; }
     @media (max-width: 760px) { .nx-steps { grid-template-columns: 1fr; } }
+    /* Keep both examples and their shared controls together when the window changes size. */
+    .nx-overlay { top: 0; left: 0; right: 0; bottom: 0; padding: clamp(4px, 1.6vh, 18px); }
+    .nx-card { display:flex; flex-direction:column; width: min(1160px,100%); padding: clamp(12px,2vh,22px) clamp(14px,2vw,26px);
+      overscroll-behavior: contain; }
+    .nx-head, .nx-controls, #nxDetail { flex-shrink:0; }
+    .nx-head { display:grid; grid-template-columns: minmax(0,1fr) auto auto; align-items:center; gap: 16px; }
+    .nx-switch { display: grid; grid-template-columns: auto auto; border:1px solid #d8cebe;
+      border-radius: 24px; background: #f5f0e7; padding:3px; }
+    .nx-switch button { padding: 7px 14px; font-size: 14px; border: 0; color: #554c42; }
+    .nx-switch button[aria-pressed="true"] { color: white; background: #25211d; }
+    .nx-switch button[aria-pressed="false"]:hover { background: #fffdf8; }
+    .nx-controls { display: grid; grid-template-columns:auto auto 1fr auto; gap: 12px; margin:10px 0; }
+    .nx-card .nx-group, .nx-card #nxPats, .nx-card #nxUnits { display:inline-grid; grid-auto-flow:column; gap:5px; }
+    .nx-sub { text-align:center; font-size:14px; }
+    .nx-btn, .nx-chip { min-height: 32px; }
+    .nx-chip.on,.nx-btn.primary { background:#b95410; border-color:#b95410; }
+    #nxPause { min-width:94px; }
+    .nx-card button:focus-visible { outline: 2px solid #2c4f86; outline-offset: 2px; }
+    #nxPair {
+      height: clamp(438px, calc(var(--screen-height) - 188px), 620px);
+      display: grid; grid-template-rows: minmax(0,1.135fr) minmax(0,1fr) auto auto;
+    }
+    .nx-row { --accent: #af4a0d; display:grid; align-items:center; min-height:0;
+      grid-template-columns: 22% minmax(0,1fr); border-top:1px dashed #d6c9b8; }
+    .nx-model { --accent:#2c4f86; }
+    .nx-story { padding: 0 10px 0 2px; }
+    .nx-story h3 { font:500 clamp(20px,2vw,27px)/1.22 ${SERIF}; margin:0 0 10px; }
+    .nx-story em { font-style:italic; color:var(--accent); }
+    .nx-story p { margin:0; font-size:clamp(15px,1.45vw,17px); line-height:1.4; color:#453e37; }
+    .nx-story b { color:var(--accent); font-weight:600; }
+    .nx-art { align-self:stretch; position:relative; min-height:0; }
+    .nx-row svg { position:absolute; left:0; top:0; display:block; width:100%; height:100%; min-width:0; min-height:0; color:#494035;
+      overflow:visible; font:500 17px ${SANS}; text-anchor:middle; fill:currentColor; }
+    .nx-row .nx-hot { fill:var(--accent); font-weight:700; }
+    .nx-callout { fill:none; stroke:#756654; stroke-width:1.2; }
+    .nx-small { font-size:14px; }
+    .nx-narrow { display:none; }
+    #nxStages { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-top:5px; }
+    #nxStages button { border:0; border-top:3px solid #ded6c8; border-radius:0 0 9px 9px;
+      padding: 11px 0; color:#594f43; font-size:clamp(14px,1.45vw,17px); font-weight:600; }
+    #nxStages .done { border-color:#e4b082; }
+    #nxStages button:hover { background:#fbf4e8; }
+    #nxStages [aria-pressed="true"] { color:#93400d; border-color:#c7621a; background:#fcf0e0; }
+    .nx-note { margin-top:10px; text-align:center; font-size:14px; color:${C.soft}; }
+    #nxDetail { text-align:center; }
+    #nxDetail #nxStages, #nxReading { display:none; }
+    .nx-canvas { margin:auto; max-width: calc((var(--screen-height) - 344px) * 2.4); min-width:min(580px,100%); }
+    .nx-steps,.nx-foot { text-align:left; }
+    @media(max-width:1060px) {
+      .nx-sub { display:none; }
+      .nx-controls { grid-template-columns:auto 1fr auto; }
+      .nx-controls .nx-group:nth-child(2) { justify-self:start; }
+      .nx-row { grid-template-columns:24% minmax(0,1fr); }
+      .nx-story p { font-size:15px; }
+      .nx-story h3 { font-size:20px; }
+      .nx-steps li b { font-size:15px; }
+      .nx-steps li { font-size:13px; }
+    }
+    @media (max-width:860px), (max-height:655px) {
+      .nx-overlay { padding: 5px; }
+      .nx-card { padding:9px 12px; border-radius:16px; }
+      .nx-head { padding-bottom:6px; gap:6px; }
+      .nx-head h2 { font-size:23px; }
+      .nx-controls { margin:6px 0; gap:6px; }
+      .nx-chip,.nx-btn,.nx-x,.nx-switch button { padding:5px 9px; font-size:13px; min-height:28px; }
+      #nxPause { min-width:80px; }
+      .nx-group { font-size:13px; }
+      .nx-story p { font-size:14px; line-height:1.3; }
+      .nx-story h3 { margin-bottom:6px; font-size:19px; }
+      #nxPair { height: clamp(322px,calc(var(--screen-height) - 120px), 525px); }
+      .nx-note { margin-top:6px; font-size:12px; }
+      #nxStages { gap:4px; margin-top:2px; }
+      #nxStages button { padding:6px 0; font-size:14px; }
+      .nx-row svg { font-size:19px; }
+      .nx-small { font-size:16px; }
+    }
+    @media (max-width:760px) and (min-height:540px) {
+      .nx-head { grid-template-columns: 1fr auto; }
+      .nx-switch { grid-area:2/1/3/3; grid-template-columns: 1fr 1fr; }
+      .nx-head h2 { font-size:clamp(19px,5vw,24px); }
+      .nx-controls { grid-template-columns:auto auto; justify-content:space-between; }
+      .nx-controls .nx-group:last-child { grid-area:2/1/3/3; justify-self:end; }
+      .nx-sub { display:block; grid-area:2/1/3/3; justify-self:start; font-size:13px; }
+      .nx-row { grid-template-columns: 100%; grid-template-rows: auto minmax(0,1fr); padding-top:7px; }
+      .nx-story { padding:0; }
+      .nx-story h3 { display:inline; font-size:18px; margin-right:6px; }
+      .nx-story p { display:inline; font-size:14px; line-height:1.25; }
+      .nx-story { min-height:42px; }
+      #nxPair { height:clamp(350px,calc(var(--screen-height) - 195px),min(88vw + 190px,680px)); }
+      .nx-chip, .nx-btn { padding:5px 8px; }
+      #nxStages button { font-size:13px; }
+      .nx-steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .nx-steps li { padding-top:3px; line-height:1.25; }
+      .nx-foot { font-size:13px; }
+    }
+    @media(max-width:600px) and (min-height:540px) {
+      .nx-card { padding:9px; }
+      .nx-head { border-bottom:0; padding:0; }
+      .nx-x { padding:5px 8px; }
+      .nx-story { min-height:86px; }
+      .nx-story h3 { display:block; margin-bottom:4px; font-size:19px; }
+      .nx-story p { display:block; font-size:14px; }
+      .nx-row svg { font-size:25px; }
+      .nx-wide { display:none; }
+      .nx-narrow { display:inline; }
+      .nx-sub { font-size:12px; }
+      .nx-sub .nx-extra { display:none; }
+      .nx-chip { padding:4px 7px; min-width:28px; }
+      .nx-card .nx-group,.nx-card #nxPats,.nx-card #nxUnits { gap:3px; }
+      .nx-group { font-size:12px; }
+      #nxStages button { font-size:12px; line-height:1.1; }
+      #nxStages button span { display:block; margin-bottom:4px; }
+      #nxPair { height:clamp(342px,calc(var(--screen-height) - 185px), calc(61vw + 320px)); }
+      .nx-note { line-height:1.25; }
+    }
+    @media (max-width:375px) {
+      .nx-group { font-size:11px; }
+      .nx-chip,.nx-btn { font-size:12px; min-width:24px; padding:4px 5px; }
+      #nxPause { min-width:68px; }
+      .nx-switch button { padding:4px; }
+    }
+    @media (max-height:539px) {
+      .nx-card { padding:5px 9px; }
+      .nx-head { padding-bottom:3px; }
+      .nx-head h2 { font-size:18px; }
+      .nx-sub { display:none; }
+      .nx-controls { margin:3px 0; grid-template-columns:auto 1fr auto; }
+      .nx-controls .nx-group:nth-child(2) { justify-self:start; }
+      .nx-row { grid-template-columns: 35% minmax(0,1fr); }
+      .nx-story p { font-size:13px; line-height:1.2; }
+      .nx-story h3 { font-size:16px; margin-bottom:3px; }
+      .nx-note { display:none; }
+      #nxPair { height: max(210px, calc(var(--screen-height) - 99px)); }
+      #nxStages button { font-size:12px; padding:4px 0; }
+      .nx-chip,.nx-btn,.nx-x,.nx-switch button { font-size:12px; padding:3px 6px; min-height:24px; }
+      #nxPause { min-width:68px; }
+      .nx-wide { display:none; }
+      .nx-narrow { display:inline; }
+      .nx-row svg { font-size:24px; }
+    }
+    @media (max-width:760px), (max-height:620px) {
+      #nxDetail #nxStages { display:grid; }
+      #nxDetail .nx-steps { display:none; }
+      #nxReading { display:block; text-align:left; padding:9px 2px 0; min-height:80px; font-size:14px; line-height:1.3; }
+      #nxReading b { display:block; margin-bottom:3px; color:#964408; }
+      .nx-canvas { min-width:0; max-width: min(100%, calc((var(--screen-height) - 376px) * 2.4)); }
+    }
+    @media(max-width:375px) and (min-height:540px) {
+      .nx-controls .nx-group:first-child,.nx-controls .nx-group:nth-child(2) { font-size:0; }
+      .nx-controls .nx-group:first-child { margin-left:-3px; }
+      .nx-chip { padding:4px 7px; min-width:27px; }
+    }
+    @media(max-height:655px) and (max-width:600px) and (min-height:540px) {
+      .nx-story { min-height:68px; }
+      .nx-story h3 { font-size:16px; margin:0 4px 0 0; display:inline; }
+      .nx-story p { font-size:13px; display:inline; }
+      .nx-row { padding-top:3px; }
+      #nxStages button { padding:4px 0; }
+      #nxReading, .nx-foot { font-size:12px; }
+      .nx-note { display:none; }
+      #nxPair { height:calc(var(--screen-height) - 182px); }
+    }
+    @media (max-height:539px) {
+      #nxDetail { display:grid; grid-template-columns:minmax(0,1fr) 34%; align-items:center; }
+      #nxDetail #nxStages { grid-column:1/-1; grid-row:2; }
+      #nxReading { padding:0 0 0 8px; min-height:auto; font-size:13px; }
+      .nx-canvas { min-width:0; max-width: min(100%,calc((var(--screen-height) - 140px) * 2.4)); }
+      .nx-foot { display:none; }
+    }
+    @media (max-height:539px) and (max-width:735px) {
+      .nx-story p { font-size:12px; }
+      .nx-story h3 { font-size:15px; }
+      .nx-controls .nx-group:first-child,.nx-controls .nx-group:nth-child(2) { font-size:0; }
+      .nx-head h2 { font-size:16px; }
+      .nx-row { grid-template-columns: 37% minmax(0,1fr); }
+    }
+    @media (max-width:375px) and (min-height:540px) {
+      .nx-sub { font-size:11px; }
+      .nx-card { padding:7px; }
+    }
   `;
   document.head.appendChild(style);
 
@@ -5425,21 +6977,46 @@
     <div class="nx-card" role="dialog" aria-modal="true" aria-labelledby="nxTitle">
       <div class="nx-head">
         <h2 id="nxTitle">How one neuron <em>works.</em></h2>
-        <span class="nx-sub" id="nxSub"></span>
+        <div class="nx-switch" role="group" aria-label="Neuron view">
+          <button id="nxCompare" aria-pressed="true" aria-controls="nxPair">Compare neurons</button>
+          <button id="nxMath" aria-pressed="false" aria-controls="nxDetail">Calculation</button>
+        </div>
         <button class="nx-x" id="nxClose">Close ✕</button>
       </div>
       <div class="nx-controls">
-        <span class="nx-group">neuron <span id="nxUnits"></span></span>
-        <span class="nx-group">pattern <span id="nxPats"></span></span>
+        <span class="nx-group">XOR unit <span id="nxUnits" role="group" aria-label="XOR unit"></span></span>
+        <span class="nx-group">pattern <span id="nxPats" role="group" aria-label="Pattern"></span></span>
+        <span class="nx-sub" id="nxSub"></span>
         <span class="nx-group">
           <button class="nx-btn primary" id="nxReplay">↺ Replay</button>
           <button class="nx-btn" id="nxPause">❚❚ Pause</button>
         </span>
       </div>
-      <canvas class="nx-canvas" id="nxCanvas"></canvas>
+      <div id="nxPair">
+        <div class="nx-row nx-cell">
+          <div class="nx-story">
+            <h3>Biological <em>neuron</em></h3>
+            <p id="nxLifeText"></p>
+          </div>
+          <div class="nx-art"><svg id="nxLife" viewBox="0 0 850 252" role="img" aria-label="A neuron receives signals on its branching dendrites. In this example, a spike travels from the start of the axon to its terminals." aria-describedby="nxLifeText"></svg></div>
+        </div>
+        <div class="nx-row nx-model">
+          <div class="nx-story">
+            <h3>Artificial <em>neuron</em></h3>
+            <p id="nxModelText"></p>
+          </div>
+          <div class="nx-art"><svg id="nxModel" viewBox="0 0 850 222" role="img" aria-label="The unit multiplies two inputs by their weights, adds the bias that comes in from a +1 input below it, and applies tanh." aria-describedby="nxModelText"></svg></div>
+        </div>
+        <div id="nxStages" role="group" aria-label="Jump to a stage"></div>
+        <div class="nx-note">The animations play together for comparison. Changing the XOR unit or pattern affects only the artificial neuron.</div>
+      </div>
+      <div id="nxDetail" hidden>
+      <canvas class="nx-canvas" id="nxCanvas" role="img" aria-label="Two weighted inputs, and a bias that comes in from a +1 input below, are added in the black circle before applying tanh." aria-describedby="nxSteps"></canvas>
       <ol class="nx-steps" id="nxSteps"></ol>
+      <div id="nxReading"></div>
       <div class="nx-foot">Every neuron in the network does exactly these five steps.
         <b>Learning (steps d–g) does not change these steps. It only changes the weights.</b></div>
+      </div>
     </div>`;
   document.body.appendChild(root);
 
@@ -5483,37 +7060,54 @@
     const p = patterns[pat];
     const hz = [0, 1].map((j) => net.bh[j] + net.w[0][j] * p.x[0] + net.w[1][j] * p.x[1]);
     const h = hz.map(Math.tanh);
-    let inputs, weights, wnames, title;
+    let inputs, weights, wnames, bias, biasName, title;
     if (unit === "o") {
       inputs = [
         { name: "h₁", v: h[0], kind: "hid", fmt: sgn(h[0]) },
         { name: "h₂", v: h[1], kind: "hid", fmt: sgn(h[1]) },
-        { name: "bias", v: 1, kind: "bias", fmt: "+1" },
       ];
-      weights = [net.v[0], net.v[1], net.bo];
-      wnames = ["v₁", "v₂", "b"];
+      weights = net.v;
+      wnames = ["v₁", "v₂"];
+      bias = net.bo;
+      biasName = "v₀";
       title = "Output unit y";
     } else {
       const j = unit === "h1" ? 0 : 1;
       inputs = [
         { name: "x₁", v: p.x[0], kind: "data", fmt: pm(p.x[0]) },
         { name: "x₂", v: p.x[1], kind: "data", fmt: pm(p.x[1]) },
-        { name: "bias", v: 1, kind: "bias", fmt: "+1" },
       ];
-      weights = [net.w[0][j], net.w[1][j], net.bh[j]];
-      wnames = ["w₁" + SUBS[j], "w₂" + SUBS[j], "b" + SUBS[j]];
+      weights = [net.w[0][j], net.w[1][j]];
+      wnames = ["w₁" + SUBS[j], "w₂" + SUBS[j]];
+      bias = net.bh[j];
+      biasName = "w₀" + SUBS[j];
       title = "Hidden unit h" + SUBS[j];
     }
     const prods = inputs.map((x, i) => x.v * weights[i]);
-    const z = prods.reduce((s, v) => s + v, 0);
+    // The main diagram represents this same bias as a weight times a constant +1.
+    const z = prods[0] + prods[1] + bias;
     const y = Math.tanh(z);
-    state.m = { p, inputs, weights, wnames, prods, z, y, title };
+    state.m = { p, inputs, weights, wnames, prods, bias, biasName, z, y, title };
+  }
+
+  // Both views add the bias after the two products have arrived.
+  const productStart = i => T.s3 + 0.1 + i * 0.7;
+  const biasStart = productStart(1) + 0.7;
+  const biasAdded = biasStart + 0.6;
+  function sumAt(m, t) {
+    const arrived = m.prods.filter((_, i) => t >= productStart(i) + 0.6).length;
+    const complete = t >= biasAdded;
+    const terms = m.prods.slice(0, arrived);
+    if (complete) terms.push(m.bias);
+    const sum = terms.reduce((s, v) => s + v, 0);
+    const label = complete ? "z = " + sgn(m.z) : arrived ? sgn(sum) : "…";
+    const pulse = Math.sin(Math.PI * clamp((t - biasStart) / 0.9));
+    return { terms, label, complete, pulse };
   }
 
   const IN = [
-    { x: 92, y: 92 },
-    { x: 92, y: 200 },
-    { x: 92, y: 308 },
+    { x: 92, y: 112 },
+    { x: 92, y: 288 },
   ];
   const RIN = 33;
   const SX = 500;
@@ -5529,6 +7123,17 @@
     const L = Math.hypot(dx, dy);
     const b = { x: SX + (dx / L) * (SR + 8), y: SY + (dy / L) * (SR + 8) };
     return { a, b };
+  }
+
+  const BIAS = [{ x: 418, y: 322 }, { x: 418, y: 298 }, { x: 448, y: 261 }];
+  function alongBias(u) {
+    const [a, b, c] = BIAS;
+    const stem = a.y - b.y;
+    const slope = Math.hypot(c.x - b.x, c.y - b.y);
+    const d = u * (stem + slope);
+    if (d <= stem) return { x: a.x, y: a.y - d };
+    const v = (d - stem) / slope;
+    return { x: b.x + (c.x - b.x) * v, y: b.y + (c.y - b.y) * v };
   }
 
   const along = (i, u) => {
@@ -5584,7 +7189,7 @@
   }
 
   function valueColor(kind) {
-    return kind === "data" || kind === "bias" ? C.struct : C.ink;
+    return kind === "data" ? C.struct : C.ink;
   }
 
   function draw(t) {
@@ -5605,7 +7210,7 @@
     label(BOX.x + BOX.w / 2, 32, "squash with tanh", 18, C.soft);
     label(OUT.x, 32, "output", 18, C.soft);
 
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < m.inputs.length; i++) {
       const { a, b } = lineEnds(i);
       const dx = b.x - a.x;
       const dy = b.y - a.y;
@@ -5651,25 +7256,33 @@
       ctx.fill();
     }
 
-    for (let i = 0; i < 3; i++) {
+    ctx.strokeStyle = C.ink;
+    ctx.lineWidth = 1.5;
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    BIAS.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
+    ctx.stroke();
+    ctx.fillStyle = C.ink;
+    ctx.beginPath();
+    ctx.moveTo(BIAS[2].x + 1, BIAS[2].y - 1);
+    ctx.lineTo(BIAS[2].x - 11.5, BIAS[2].y + 4.5);
+    ctx.lineTo(BIAS[2].x - 3.5, BIAS[2].y + 11);
+    ctx.closePath();
+    ctx.fill();
+    ctx.font = "700 18px " + SANS;
+    ctx.fillStyle = C.struct;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("+1", BIAS[0].x, BIAS[0].y + 16);
+
+    for (let i = 0; i < m.inputs.length; i++) {
       const inp = m.inputs[i];
       const c = IN[i];
-      const pulse = t < T.s2 ? Math.sin(clamp(t / 0.9) * Math.PI) : 0;
-      if (inp.kind === "bias") {
-        ctx.setLineDash([2, 4]);
-        ctx.strokeStyle = C.grad;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.arc(c.x, c.y, RIN + 8 + pulse * 6, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-      }
       ctx.fillStyle = C.paper;
-      ctx.strokeStyle = inp.kind === "bias" ? C.struct : C.grad;
+      ctx.strokeStyle = C.grad;
       ctx.lineWidth = 3;
       ctx.beginPath();
-      if (inp.kind === "bias") ctx.arc(c.x, c.y, RIN, 0, Math.PI * 2);
-      else ctx.rect(c.x - RIN, c.y - RIN, RIN * 2, RIN * 2);
+      ctx.rect(c.x - RIN, c.y - RIN, RIN * 2, RIN * 2);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = valueColor(inp.kind);
@@ -5677,15 +7290,15 @@
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(inp.fmt, c.x, c.y + 1);
-      label(c.x - RIN - 12, c.y + 6, inp.name, inp.kind === "bias" ? 15 : 20, valueColor(inp.kind), "right");
+      label(c.x - RIN - 12, c.y + 6, inp.name, 20, valueColor(inp.kind), "right");
     }
 
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < m.inputs.length; i++) {
       const q = along(i, 0.14);
       chip(q.x, q.y, m.wnames[i] + " = " + sgn(m.weights[i], 3), C.fwd, C.paper, 1, 1, 14, "#c9d3e6");
     }
 
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < m.inputs.length; i++) {
       for (let k2 = 0; k2 < 3; k2++) {
         const u = prog(t, 0.25 + k2 * 0.18 + i * 0.08, 1.35 + k2 * 0.12 + i * 0.08) * 0.66;
         if (t > 0.25 && t < T.s2 + 0.2 + i * 0.6 && u > 0.01) {
@@ -5696,10 +7309,10 @@
       }
     }
 
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < m.inputs.length; i++) {
       const appear = T.s2 + 0.2 + i * 0.6;
       const a = clamp((t - appear) / 0.35);
-      const leave = T.s3 + 0.1 + i * 0.7;
+      const leave = productStart(i);
       if (a <= 0) continue;
       const q = along(i, 0.66);
       const txt = par(m.inputs[i].v, m.inputs[i].kind === "hid" ? 3 : 0) + " × " + par(m.weights[i], 3) + " = " + sgn(m.prods[i], 3);
@@ -5707,20 +7320,19 @@
       chip(q.x, q.y, txt, t < leave ? C.ink : C.soft, "#f3ece0", a, sc, 13.5, "#e2c9ae");
     }
 
-    let arrived = 0;
-    for (let i = 0; i < 3; i++) {
-      const start = T.s3 + 0.1 + i * 0.7;
+    for (let i = 0; i < m.inputs.length; i++) {
+      const start = productStart(i);
       const u = prog(t, start, start + 0.6);
       if (t >= start && u < 1) {
         const q = along(i, 0.66 + 0.34 * u);
         dot(q.x, q.y, 6, C.ink, "#d26f22");
         chip(q.x, q.y - 20, sgn(m.prods[i], 3), C.ink, "rgba(250,246,239,0.92)", 1, 0.85, 13);
       }
-      if (t >= start + 0.6) arrived++;
     }
 
-    const lastArrive = T.s3 + 0.1 + 2 * 0.7 + 0.6;
-    const flash = arrived > 0 && t < lastArrive + 0.3 ? Math.max(0, 1 - ((t - (T.s3 + 0.1 + (arrived - 1) * 0.7 + 0.6)) / 0.4)) : 0;
+    const sum = sumAt(m, t);
+    const lastArrival = sum.complete ? biasAdded : productStart(sum.terms.length - 1) + 0.6;
+    const flash = sum.terms.length ? Math.max(0, 1 - (t - lastArrival) / 0.4) : 0;
     ctx.setLineDash([2, 4]);
     ctx.strokeStyle = C.grad;
     ctx.lineWidth = 1.3;
@@ -5736,22 +7348,28 @@
     ctx.lineWidth = 4 + flash * 3;
     ctx.stroke();
     ctx.fillStyle = "#f3ead9";
-    ctx.font = "500 46px " + SERIF;
+    ctx.font = "500 48px " + SERIF;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText("Σ", SX, SY - 16);
-    const partial = m.prods.slice(0, arrived).reduce((s, v) => s + v, 0);
-    ctx.font = "600 20px " + SANS;
-    ctx.fillStyle = arrived ? "#f3c79e" : "rgba(243,234,217,0.35)";
-    ctx.fillText(arrived ? (arrived === 3 ? "z = " : "") + sgn(partial) : "0.00", SX, SY + 28);
+    ctx.font = "600 21px " + SANS;
+    ctx.fillStyle = "#ffcf9d";
+    ctx.fillText(sum.label, SX, SY + 32);
+    chip(SX + 14, SY + 118, m.biasName + " = " + sgn(m.bias, 3), C.fwd,
+      sum.pulse > 0.01 ? "#c8ddfa" : C.paper, 1, 1 + 0.07 * sum.pulse, 14, "#c9d3e6");
+    const biasMove = prog(t, biasStart, biasAdded);
+    if (t >= biasStart && biasMove < 1) {
+      const q = alongBias(biasMove);
+      dot(q.x, q.y, 6, C.ink, "#d26f22");
+    }
 
-    if (arrived > 0) {
-      const terms = m.prods.slice(0, arrived).map((v, i) => (i === 0 ? sgn(v, 3) : (v < 0 ? " − " : " + ") + Math.abs(v).toFixed(3)));
-      const eq = "z = " + terms.join("") + (arrived === 3 ? " = " + sgn(m.z) : "");
-      ctx.font = "600 15px " + SANS;
+    if (sum.terms.length) {
+      const terms = sum.terms.map((v, i) => i === 0 ? sgn(v, 3) : (v < 0 ? " − " : " + ") + Math.abs(v).toFixed(3));
+      const eq = terms.join("") + (sum.complete ? " ≈ " + sgn(m.z) : "");
+      ctx.font = "600 16px " + SANS;
       ctx.fillStyle = C.ink;
       ctx.textAlign = "center";
-      ctx.fillText(eq, SX, SY + SR + 40);
+      ctx.fillText(eq, SX, SY + 172);
     }
 
     const zc = clamp(m.z, -4, 4);
@@ -5884,6 +7502,306 @@
     }
   }
 
+  // The biological example illustrates a single spike. It never reads the XOR weights.
+  const dendrites = [
+    "M91 46 C126 45 132 70 169 72 S214 89 248 86 Q286 82 310 108 L338 119",
+    "M62 114 Q108 99 154 119 C188 135 222 100 263 120 Q282 130 334 127",
+    "M116 180 Q141 156 177 164 C216 175 218 147 259 151 S300 128 335 136",
+    "M199 226 Q228 218 243 198 C259 176 288 191 308 157 L338 135",
+    "M248 33 C267 62 290 53 299 75 Q314 102 341 109"
+  ];
+  const axon = "M400 129 C458 124 472 186 563 187 S704 161 746 113";
+  const terminals = [
+    "M746 113 Q742 87 760 62 L763 45", "M746 113 Q773 98 788 73 L811 65",
+    "M746 113 Q787 104 809 109 L833 100", "M746 113 Q778 119 793 140 L823 149",
+    "M746 113 Q755 160 784 185 L792 204", "M746 113 Q745 169 758 193 L752 211"
+  ];
+  const tips = [[763,45],[811,65],[833,100],[823,149],[792,204],[752,211]];
+  const synapses = [[91,46],[62,114],[116,180],[199,226],[248,33]];
+  const sizes = [1,.76,.93,.68,.82];
+
+  // Use fixed branch positions so resizing, replaying or changing a pattern
+  // never changes the drawing or consumes random numbers from the demo.
+  function branches() {
+    const twigs = [
+      [115,50,-.8,28],[144,64,-.9,25],[177,75,-1.3,21],[214,85,-1.4,26],
+      [244,86,-2.1,32],[279,91,-2.4,31],[260,49,-2.7,17],[298,74,-1.35,23],
+      [327,100,-1.5,34],[340,97,-1.2,31],[356,99,-1,37],[378,97,-.6,29],
+      [386,103,-.25,26],[386,152,.55,30],[370,155,.91,34],[344,158,1.86,33],
+      [326,147,1.85,37],[302,165,1.74,36],[278,178,1.7,35],[238,204,1.27,25],
+      [208,222,-1.7,18],[161,163,2.2,28],[196,165,2.25,31],[220,158,1.91,21],
+      [250,151,2.43,21],[156,120,-2.61,27],[126,112,2.45,35],[91,108,-2.5,26],
+      [165,122,2.8,31],[203,120,-2.3,22],[235,114,2.45,23],[274,124,-2.55,23],
+      [298,134,2.63,30],[178,75,2.4,23],[210,84,2.6,25]
+    ];
+    let seed = 87, out = "";
+    const jitter = () => (seed = seed * 16807 % 2147483647) / 2147483647 - 0.5;
+    function twig(x, y, angle, length, depth=3) {
+      const dx = Math.cos(angle)*length, dy = Math.sin(angle)*length;
+      const bend = jitter()*.46;
+      const X = Math.round(x+dx);
+      const proposed = y+dy;
+      const Y = Math.round(proposed<29 ? 29+(29-proposed)*.6 : proposed>237 ? 237-(proposed-237)*.6 : proposed);
+      out += `<path d="M${x} ${y} Q${Math.round(x+dx/2-dy*bend)} ${Math.round(y+dy/2+dx*bend)} ${X} ${Y}" stroke-width="${[1,1.6,2.6,4.7][depth]}"/>`;
+      if (!depth) {
+        if(jitter()>0) out += `<circle cx="${X}" cy="${Y}" r="1.4" stroke="none" fill="#b65417"/>`;
+        return;
+      }
+      twig(X,Y,angle-.55+jitter()*.75,length*.62,depth-1);
+      twig(X,Y,angle+.55+jitter()*.8,length*.6,depth-1);
+    }
+    for(const branch of twigs) twig(...branch);
+    return out;
+  }
+
+  function biologicalDiagram() {
+    const input = synapses.map(([x,y],i) => `
+      <g transform="translate(${x},${y}) rotate(${[18,-12,-32,-23,29][i]})">
+        <path d="M-43 -3 Q-25 0 -18 0" fill="none" stroke="#52749a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M-22 -2 Q-8 -18 -9 0 Q-8 18 -22 2Z" fill="#446a97"/>
+        <circle cy="0" r="5" fill="#da7329" stroke="#963d0c"/>
+        <circle id="nxContact${i}" cx="-6" r="14" stroke="#ba5214" stroke-width="1.6" fill="#f7973240" />
+      </g>`).join("");
+    const paths = dendrites.map((d,i)=>`<path id="nxD${i}" d="${d}"/>`).join("");
+    const ends = terminals.map((d,i)=>`<path id="nxTip${i}" d="${d}"/>`).join("");
+    const sleeves = [[452,143,28],[499,169,23],[551,186,4],[606,184,-7],[659,172,-19],[705,151,-33]];
+    const wraps = sleeves.map(([x,y,a])=>`
+      <g transform="translate(${x} ${y}) rotate(${a})">
+        <rect x="-22" y="-10" width="44" height="20" rx="9" fill="url(#nxSheath)" stroke="#837568" stroke-width="1.4"/>
+        <path d="M-14 -6 Q-19 0 -14 6 M14 -6 Q19 0 14 6" fill="none" stroke="#9e907f"/>
+      </g>`).join("");
+    const spark = (id) => `<g id="${id}" opacity="0"><circle r="24" fill="url(#nxAura)"/><circle r="6.3" fill="#fff8c7" stroke="#ba4909" stroke-width="2.3"/></g>`;
+    return `
+      <defs>
+        <radialGradient id="nxSoma" cx=".44" cy=".4">
+          <stop stop-color="#ffdca0"/><stop offset=".59" stop-color="#f5a54b"/><stop offset="1" stop-color="#d76419"/>
+        </radialGradient>
+        <radialGradient id="nxCore" cx=".38" cy=".33">
+          <stop stop-color="#625043"/><stop offset="1" stop-color="#251c16"/>
+        </radialGradient>
+        <radialGradient id="nxAura">
+          <stop stop-color="#fffcaa"/><stop offset=".31" stop-color="#ffb031" stop-opacity=".92"/><stop offset="1" stop-color="#ff7a13" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="nxSheath" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#c2b3a3"/><stop offset=".32" stop-color="#fffdf8"/><stop offset=".62" stop-color="#eee7db"/><stop offset="1" stop-color="#ad9d90"/>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="#d46a22">${branches()}</g>
+        <g stroke="#ae4510" stroke-width="8">${paths}</g>
+        <g stroke="#ed8a34" stroke-width="5">${dendrites.map(d=>`<path d="${d}"/>`).join("")}</g>
+        <path id="nxAxon" d="${axon}" stroke="#ab4313" stroke-width="10"/>
+        <path d="${axon}" stroke="#f28d3b" stroke-width="6"/>
+        <g stroke="#ba4f14" stroke-width="5.2">${ends}</g>
+        <path stroke="#ce611d" stroke-width="3.3" d="M750 77 Q728 65 735 51 M783 80 L782 56 M794 108 L812 89 M795 141 Q801 129 814 129 M779 180 L809 184 M753 179 L735 194"/>
+        ${wraps}
+      </g>
+      <g fill="#e78532" stroke="#a44210" stroke-width="1.3">
+        ${tips.map(([x,y],i)=>`<circle id="nxEnd${i}" cx="${x}" cy="${y}" r="5"/>`).join("")}
+        ${[[735,51],[782,56],[812,89],[814,129],[809,184],[735,194]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.4"/>`).join("")}
+      </g>
+      <path d="M278 123 Q319 131 312 111 L296 99 Q329 114 311 92 Q332 100 329 80 Q340 95 348 89 Q373 82 387 100 Q395 110 400 117 Q405 125 430 133 L427 139 Q401 130 393 143 Q381 163 363 162 Q352 163 344 176 Q344 155 331 161 L313 179 Q330 147 308 156 Q321 138 295 143 L273 148 Q310 134 278 123Z" fill="url(#nxSoma)"/>
+      <ellipse id="nxBodyGlow" cx="356" cy="125" rx="71" ry="65" fill="url(#nxAura)" opacity="0"/>
+      <g fill="#97390f" opacity=".58">
+        ${Array.from({length:31},(_,i)=>{const a=i*2.4, r=24+9*Math.sin(i*6.5)**2;return `<circle cx="${(355+Math.cos(a)*r).toFixed(1)}" cy="${(125+Math.sin(a)*r).toFixed(1)}" r="${i%3*.6+.5}"/>`}).join("")}
+      </g>
+      <circle cx="355" cy="125" r="20" fill="url(#nxCore)" stroke="#ffe1a1" stroke-width="2"/>
+      <circle cx="350" cy="120" r="7.5" fill="#291f18"/>
+      <circle cx="349" cy="117" r="2.5" fill="#b89879"/>
+      ${input}
+      <g class="nx-wide">
+        <g class="nx-callout">
+          <path d="M89 24 L139 61 M61 204 L110 182 M393 27 L362 86 M399 222 L355 147 M469 213 L476 160 M609 223 L607 195 M763 26 L764 40"/>
+        </g>
+        <text x="67" y="20" data-part="0">Dendrites</text>
+        <text x="55" y="221" data-part="1">Synapses</text>
+        <text x="399" y="21" data-part="2">Cell body</text>
+        <text x="399" y="240">Nucleus</text>
+        <text x="469" y="233" data-part="4">Axon</text>
+        <text x="609" y="240">Myelin sheath</text>
+        <text x="766" y="21" data-part="4">Axon terminals</text>
+      </g>
+      <g class="nx-narrow">
+        <text x="88" y="24" data-part="0">Dendrites</text>
+        <text x="380" y="25" data-part="2">Cell body</text>
+        <text x="477" y="233" data-part="4">Axon</text>
+        <text x="771" y="27" data-part="4">Terminals</text>
+      </g>
+      <g>
+        <text x="572" y="22" data-part="3">Voltage over time</text>
+        <path d="M490 34 V112 H656" stroke="#cfc3b1" stroke-width="1.6" fill="none"/>
+        <path d="M490 67 H656" stroke="#b4530d" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text class="nx-small nx-wide" x="539" y="57" fill="#994609">Threshold</text>
+        <path id="nxVolt" d="" stroke="#a94a0e" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+        <circle id="nxVoltageDot" r="5" stroke="#fffdf8" stroke-width="1.5" fill="#c4560c"/>
+      </g>
+      ${dendrites.map((_,i)=>spark("nxIn"+i)).join("")}
+      ${spark("nxSpike")}
+      ${terminals.map((_,i)=>spark("nxOut"+i)).join("")}`;
+  }
+
+  function artificialDiagram(m) {
+    const rows = [60,148];
+    const names = m.wnames;
+    const curve = Array.from({length:97},(_,i) => (i?"L":"M") + (508+1.5*i) + " " + (104-42*Math.tanh(i/12-4))).join(" ");
+    const output = state.unit === "o" ? "y" : state.unit === "h1" ? "h₁" : "h₂";
+    return `
+      <text x="86" y="22" data-part="0">Inputs</text>
+      <text x="203" y="22" data-part="1">Weights</text>
+      <text x="365" y="22" data-part="2">Weighted sum</text>
+      <text x="580" y="22" data-part="3">Activation (tanh)</text>
+      <text x="772" y="22" data-part="4">Output</text>
+      <g fill="none" stroke="#958b7c" stroke-width="2">
+        <path d="M427 104 H497 M664 104 H722"/>
+        <path d="M486 99 L496 104 L486 109 M711 99 L721 104 L711 109"/>
+      </g>
+      ${m.inputs.map((input,i)=>`
+        <path id="nxLink${i}" d="M119 ${rows[i]} L365 104" fill="none" stroke="#9ca9bb" stroke-width="2"/>
+        <g transform="translate(0 ${rows[i]})">
+          <text x="47" y="6" style="font-size:.87em" fill="#34592d" text-anchor="end">${input.name}</text>
+          <rect id="nxInput${i}" x="51" y="-19" rx="6" width="70" height="38" fill="#f5f6ed" stroke="#607d52" stroke-width="1.8"/>
+          <text x="86" y="7" font-weight="600" fill="#34592d">${input.fmt}</text>
+        </g>
+        <g transform="translate(203 ${rows[i]+(104-rows[i])*84/246})" fill="#274c80">
+          <rect id="nxWeight${i}" x="-54" y="-16" width="108" height="32" rx="16" fill="#edf3fb" stroke="#aebed4"/>
+          <text class="nx-wide" font-size="16" x="0" y="6">${names[i]} = ${sgn(m.weights[i],3)}</text>
+          <text class="nx-narrow" x="0" y="7">${sgn(m.weights[i],2)}</text>
+        </g>
+        <circle id="nxProduct${i}" r="6" fill="#30568e" stroke="#fff" stroke-width="1.5" opacity="0"/>`).join("")}
+      <path id="nxBiasPath" d="M300 197 V178 L322 153" fill="none" stroke="#9ca9bb" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M323 152 L311 158 L318 165 Z" fill="#7f8ea3"/>
+      <text x="300" y="216" font-weight="700" fill="#34592d">+1</text>
+      <g id="nxBias" transform="translate(384 190)" fill="#254e83">
+        <rect id="nxBiasChip" x="-59" y="-15" width="118" height="30" rx="15" fill="#edf3fb" stroke="#aebed4"/>
+        <text class="nx-wide" font-size="16" y="6">${m.biasName} = ${sgn(m.bias,3)}</text>
+        <text class="nx-narrow" font-size="21" y="7">${m.biasName} = ${sgn(m.bias)}</text>
+      </g>
+      <circle id="nxBiasDot" r="6" fill="#30568e" stroke="#fff" stroke-width="1.5" opacity="0"/>
+      <g transform="translate(365 104)">
+        <circle id="nxSumRing" r="62" stroke="#c97029" stroke-width="1.5" fill="none" stroke-dasharray="3 5"/>
+        <circle r="56" fill="#251f1a" stroke="#d27224" stroke-width="3"/>
+        <text x="0" y="0" style="font: 40px ${SERIF}" fill="#faf1df">Σ</text>
+        <text id="nxZ" y="28" font-size="19" font-weight="600" fill="#ffcf9d"></text>
+      </g>
+      <rect x="497" y="44" width="166" height="120" rx="13" fill="#fcf8ef" stroke="#c5b9a8" stroke-width="1.5"/>
+      <path d="M508 104 H652 M580 53 V155" fill="none" stroke="#c5b9a8" stroke-width="1.3"/>
+      <text class="nx-small nx-wide" x="519" y="64">+1</text>
+      <text class="nx-small nx-wide" x="639" y="152">−1</text>
+      <path d="${curve}" fill="none" stroke="#2c4f86" stroke-width="3"/>
+      <g id="nxOnCurve"><path id="nxGuides" stroke="#ad5b1a" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+        <circle id="nxPoint" r="6" fill="#c45f19" stroke="white" stroke-width="1.5"/></g>
+      <circle id="nxAnswer" cx="771" cy="104" r="46" stroke="#294b7e" stroke-width="2.4" fill="#edf3fb"/>
+      <text x="771" y="111" fill="#244573" font-size="24" font-weight="600" id="nxResult"></text>
+      <text x="771" y="177" fill="#244573">${output}</text>
+      <circle id="nxMoving" r="6" fill="#30568e" stroke="#fff" stroke-width="1.5" opacity="0"/>`;
+  }
+
+  const stages = ["Receive", "Weight", "Combine", "Activate", "Send"];
+  function explain(stage) {
+    const {inputs, p, z, y, weights} = state.m;
+    const input = i => inputs[i].name + " = " + inputs[i].fmt;
+    const id = state.unit === "o" ? "y" : state.unit === "h1" ? "h₁" : "h₂";
+    const lessons = [
+      ["A neuron receives signals at <b>synapses</b>. Many are on branches called <b>dendrites</b>.",
+       "For pattern " + p.name + ", <b>" + id + "</b> receives " + input(0) + " and " + input(1) + "."],
+      ["Some synapses have a <b>stronger effect</b> than others. A signal can make a spike more or less likely.",
+       "Each input is multiplied by its <b>weight</b>. For example, " + par(inputs[0].v,inputs[0].kind==="hid"?3:0) + " × " + par(weights[0],3) + " ≈ " + sgn(state.m.prods[0],3) + "."],
+      ["Signals <b>combine</b> in the dendrites and cell body, changing the voltage at the start of the axon.",
+       "The two products add up to about " + sgn(state.m.prods[0] + state.m.prods[1], 3) + ". Adding the unit’s <b>bias</b> gives <b>z ≈ " + sgn(z) + "</b>."],
+      ["Here the voltage reaches the <b>threshold</b> (dashed line), triggering a brief electrical spike.",
+       "The <b>tanh</b> function turns the sum into a number between −1 and +1. Here, tanh(" + sgn(z) + ") ≈ " + sgn(y) + "."],
+      ["The <b>spike</b> travels along the axon. At the terminals, it can trigger a signal to another cell.",
+       "The unit sends a <b>number</b>, " + id + " = " + sgn(y) + ". " + (state.unit === "o" ? "This is the network’s answer for pattern " + p.name + "." : "The output unit uses it as an input.")]
+    ];
+    $("nxLifeText").innerHTML = lessons[stage][0];
+    $("nxModelText").innerHTML = lessons[stage][1];
+    $("nxPair").querySelectorAll("[data-part]").forEach(el => el.classList.toggle("nx-hot", +el.dataset.part === stage));
+  }
+  function markStage(stage) {
+    $("nxStages").querySelectorAll("button").forEach((el,i) => {
+      el.setAttribute("aria-pressed",String(i===stage));
+      el.classList.toggle("done",i<stage);
+    });
+  }
+
+  // Both diagrams use the same five stages. The voltage trace is schematic,
+  // independent of the model's continuous tanh activation.
+  const voltage = [[0,97],[1.6,97],[2,89],[2.6,93],[3.2,84],[3.6,87],[4.4,80],
+    [4.7,82],[5.3,75],[5.7,78],[6.2,73],[6.8,67],[7.05,36],[7.35,85],[7.6,105],[8.3,97],[9.8,97]];
+  const attr = (id, name, val) => $(id).setAttribute(name,val);
+  const show = (id, opacity) => attr(id,"opacity",opacity);
+  const place = (id,x,y) => attr(id,"transform","translate(" + x + " " + y + ")");
+  function travel(id,path,u,size=1) {
+    if (u<=0 || u>=1) return show(id,0);
+    const route = $(path);
+    const pt = route.getPointAtLength(route.getTotalLength()*u);
+    attr(id,"transform",`translate(${pt.x} ${pt.y}) scale(${size})`);
+    show(id,1);
+  }
+
+  function drawBiology(t) {
+    const x = time => 490 + time*166/T.end;
+    let d = "M490 97";
+    for (let i=1; i<voltage.length; i++) {
+      const [a,low]=voltage[i-1], [b,high]=voltage[i];
+      const v = low+(high-low)*clamp((t-a)/(b-a));
+      d += " L"+x(Math.min(t,b))+" "+v;
+      if (t<=b) { place("nxVoltageDot",x(t),v); break; }
+    }
+    attr("nxVolt","d",d);
+    dendrites.forEach((_,i)=>{
+      const start = .08+i*.22;
+      const glow = t<T.s2 ? Math.sin(clamp((t-start)/.9)*Math.PI) : .6+.28*Math.sin(t*6+i);
+      show("nxContact"+i,glow*(1-prog(t,3.5,4.1)));
+      attr("nxContact"+i,"r",8+sizes[i]*glow*13);
+      travel("nxIn"+i,"nxD"+i,prog(t,2.3+i*.34,4.05+i*.38),sizes[i]);
+    });
+    show("nxBodyGlow",prog(t,3.6,5.9)*(1-prog(t,6.3,7.3)));
+    if(t<T.s5) {
+      place("nxSpike",418,130);
+      show("nxSpike",prog(t,6.2,6.8));
+    } else {
+      travel("nxSpike","nxAxon",.05+.95*clamp((t-T.s5)/.69),1.18);
+    }
+    terminals.forEach((_,i)=>{
+      travel("nxOut"+i,"nxTip"+i,prog(t,9.07,9.47+i*.034),.78);
+      attr("nxEnd"+i,"r",5+3*prog(t,9.35+i*.035,9.61+i*.035));
+    });
+  }
+
+  function drawModel(t) {
+    const {z,y,inputs} = state.m;
+    for (let i=0;i<inputs.length;i++) {
+      const start=productStart(i);
+      attr("nxInput"+i,"fill",t<T.s2 && t>=.25*i?"#d7e8cb":"#f5f6ed");
+      attr("nxWeight"+i,"fill",t>=T.s2+.43*i && t<start+.6?"#c8ddfa":"#edf3fb");
+      const u = t<T.s2 ? prog(t,.25*i,.95+.25*i) : prog(t,start,start+.6);
+      if (u<=0 || u>=1) show("nxProduct"+i,0);
+      else travel("nxProduct"+i,"nxLink"+i,t<T.s2 ? u*.12 : .58+.17*u);
+    }
+    const sum = sumAt(state.m, t);
+    if ($("nxZ").textContent !== sum.label) $("nxZ").textContent = sum.label;
+    attr("nxBias","transform","translate(384 190) scale(" + (1 + .07 * sum.pulse) + ")");
+    attr("nxBiasChip","fill",sum.pulse > .01 ? "#c8ddfa" : "#edf3fb");
+    travel("nxBiasDot","nxBiasPath",prog(t,biasStart,biasAdded));
+    attr("nxSumRing","stroke-width",t>=T.s3 && t<T.s4 ? 2.6 : 1.2);
+    const u=prog(t,T.s4,T.s4+.5), v=prog(t,T.s5,T.s5+.55);
+    show("nxMoving",u>0 && u<1 || v>0 && v<1 ? 1 : 0);
+    place("nxMoving",t<T.s5?428+68*u:664+58*v,104);
+    const zView=clamp(z,-4,4)*prog(t,6.7,7.7);
+    const px=580+18*zView, py=104-42*Math.tanh(zView);
+    show("nxOnCurve",u);
+    place("nxPoint",px,py);
+    attr("nxGuides","d",`M${px} 104 V${py} H652`);
+    attr("nxAnswer","fill",v===1 ? (y>=0?"#d5e3fa":"#ffe1bf"):"#f9f6ef");
+    const value = v===1 ? sgn(y) : "?";
+    if ($("nxResult").textContent!==value) $("nxResult").textContent=value;
+  }
+
+  $("nxLife").innerHTML = biologicalDiagram();
+  $("nxStages").innerHTML = stages.map((s,i)=>`<button data-s="${i}"><span>${i+1}.</span> ${s}</button>`).join("");
+
+
   function stageOf(t) {
     let s = 0;
     STEP_AT.forEach((a, i) => {
@@ -5900,12 +7818,13 @@
         ? "This is the network's answer for pattern " + m.p.name + ". The target is d = " + pm(m.p.d) + "."
         : "It becomes an input to the output unit.";
     const items = [
-      ["1. Inputs arrive", ins[0].name + " = " + ins[0].fmt + ", " + ins[1].name + " = " + ins[1].fmt + ", and the bias input, always +1."],
+      ["1. Inputs arrive", ins[0].name + " = " + ins[0].fmt + " and " + ins[1].name + " = " + ins[1].fmt + "."],
       ["2. Multiply by weights", "Each input is multiplied by the weight on its line. A big weight makes that input matter more."],
-      ["3. Add them up", "The neuron adds the three products: z = " + sgn(m.z) + "."],
+      ["3. Combine", "Add the two products, then add the unit’s bias (" + m.biasName + " = " + sgn(m.bias,3) + ") to get z = " + sgn(m.z) + "."],
       ["4. Squash with tanh", "tanh turns any z into a number between −1 and +1: tanh(" + sgn(m.z) + ") = " + sgn(m.y) + "."],
       ["5. Output", "The neuron sends out " + sgn(m.y) + ". " + nextLayer],
     ];
+    $("nxReading").innerHTML = "<b>"+items[stage][0]+"</b> "+items[stage][1];
     $("nxSteps").innerHTML = items
       .map(
         ([h, b], i) =>
@@ -5926,46 +7845,103 @@
     $("nxPats").innerHTML = state.patterns
       .map((p, i) => '<button class="nx-chip' + (state.pat === i ? " on" : "") + '" data-p="' + i + '">' + p.name + "</button>")
       .join("");
-    $("nxSub").textContent =
-      state.m.title + " · pattern " + state.m.p.name + " (x₁ = " + pm(state.m.p.x[0]) + ", x₂ = " + pm(state.m.p.x[1]) + ")";
+    root.querySelectorAll(".nx-chip").forEach(chip => {
+      chip.setAttribute("aria-pressed", String(chip.classList.contains("on")));
+    });
+    $("nxSub").textContent = state.m.title + " · pattern " + state.m.p.name;
+    const xy = document.createElement("span");
+    xy.className = "nx-extra";
+    xy.textContent = " (x₁ = " + pm(state.m.p.x[0]) + ", x₂ = " + pm(state.m.p.x[1]) + ")";
+    $("nxSub").appendChild(xy);
   }
 
   const now = () => performance.now() / 1000;
-  const elapsed = () => (pausedAt !== null ? pausedAt : now() - t0);
-
-  function tick() {
-    if (root.hidden) return;
-    let t = elapsed();
-    if (t > T.end) t = T.end;
-    draw(t);
+  let comparing = true;
+  const bounds = STEP_AT.concat(T.end);
+  // Allow time to read a pair of captions while keeping the original calculation timing.
+  const secondsPerStage = 4.5;
+  function clockTime(t) {
+    if (!comparing) return t;
     const s = stageOf(t);
-    if (s !== lastStage) {
-      lastStage = s;
-      renderSteps(s);
-    }
-    raf = requestAnimationFrame(tick);
+    return (s + (t - bounds[s]) / (bounds[s+1] - bounds[s])) * secondsPerStage;
+  }
+  function elapsed() {
+    if (pausedAt !== null) return pausedAt;
+    const seconds = Math.max(0,now()-t0);
+    if (!comparing) return Math.min(T.end,seconds);
+    const position = seconds/secondsPerStage, s = Math.floor(position);
+    return s>=5 ? T.end : bounds[s]+(position-s)*(bounds[s+1]-bounds[s]);
   }
 
-  function replay(from = 0) {
-    t0 = now() - from;
-    if (pausedAt !== null) pausedAt = from;
-    lastStage = -1;
+  function tick() {
+    cancelAnimationFrame(raf);
+    if (root.hidden) return;
+    const t = elapsed(), stage = stageOf(t);
+    if (stage!==lastStage) {
+      lastStage = stage;
+      markStage(stage);
+      if (comparing) explain(stage);
+      else renderSteps(stage);
+    }
+    if (comparing) { drawBiology(t); drawModel(t); }
+    else draw(t);
+    if (t>=T.end) pausedAt=T.end;
+    const buttonText = pausedAt!==null ? "▶︎ Play" : "❚❚ Pause";
+    if ($("nxPause").textContent!==buttonText) $("nxPause").textContent=buttonText;
+    if (pausedAt===null) raf = requestAnimationFrame(tick);
+  }
+
+  function replay(from=0) {
+    lastStage=-1;
+    t0=now()-clockTime(from);
+    if (pausedAt!==null) pausedAt=from;
+    tick();
   }
 
   function setPaused(p) {
-    if (p && pausedAt === null) pausedAt = Math.min(elapsed(), T.end);
-    if (!p && pausedAt !== null) {
-      t0 = now() - pausedAt;
-      pausedAt = null;
+    if (p) pausedAt=elapsed();
+    else {
+      const t=elapsed();
+      t0=now()-clockTime(t>=T.end ? 0 : t);
+      pausedAt=null;
     }
-    $("nxPause").textContent = pausedAt !== null ? "▶ Play" : "❚❚ Pause";
+    tick();
+  }
+
+  function selectView(compare) {
+    if (compare===comparing) return;
+    const t=elapsed();
+    comparing=compare;
+    $("nxCompare").setAttribute("aria-pressed",String(compare));
+    $("nxMath").setAttribute("aria-pressed",String(!compare));
+    $("nxPair").hidden=!compare;
+    $("nxDetail").hidden=compare;
+    const next = compare ? root.querySelector(".nx-note") : $("nxReading");
+    next.parentNode.insertBefore($("nxStages"),next);
+    root.querySelector(".nx-card").scrollTop=0;
+    replay(t);
   }
 
   function rebuild() {
+    const focusGroup = document.activeElement && document.activeElement.closest("#nxPats, #nxUnits");
     compute();
     renderControls();
+    if (focusGroup) focusGroup.querySelector(".on").focus({preventScroll:true});
+    $("nxModel").innerHTML=artificialDiagram(state.m);
+    if (pausedAt===T.end) pausedAt=null;
     replay(0);
   }
+
+  function jump(s) {
+    if (pausedAt===T.end) pausedAt=null;
+    // A paused selection shows the action in that stage, even with reduced motion.
+    const sample=[.75,2.98,5.91,7.81,9.74];
+    replay(pausedAt===null ? STEP_AT[s]+.001 : sample[s]);
+  }
+
+  $("nxCompare").onclick = () => selectView(true);
+  $("nxMath").onclick = () => selectView(false);
+  window.addEventListener("resize",()=>{ if(!root.hidden && pausedAt!==null) tick(); });
 
   root.addEventListener("click", (e) => {
     if (e.target === root) return close();
@@ -5981,12 +7957,12 @@
     }
     const s = e.target.closest("[data-s]");
     if (s) {
-      replay(STEP_AT[+s.dataset.s] + 0.001);
+      jump(+s.dataset.s);
     }
   });
   $("nxClose").onclick = () => close();
   $("nxReplay").onclick = () => {
-    setPaused(false);
+    pausedAt=null;
     replay(0);
   };
   $("nxPause").onclick = () => setPaused(pausedAt === null);
@@ -5995,7 +7971,17 @@
     (e) => {
       if (root.hidden) return;
       if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft" || e.key === "ArrowRight") e.stopImmediatePropagation();
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        jump(clamp(stageOf(elapsed()) + (e.key==="ArrowLeft"?-1:1),0,4));
+      }
+      if (e.key==="Tab") {
+        const buttons=[...root.querySelectorAll("button")].filter(b=>b.offsetWidth);
+        const first=buttons[0], last=buttons[buttons.length-1];
+        if(e.shiftKey && document.activeElement===first) { e.preventDefault(); last.focus(); }
+        if(!e.shiftKey && document.activeElement===last) { e.preventDefault(); first.focus(); }
+      }
     },
     true,
   );
@@ -6011,18 +7997,15 @@
     };
     lastFocus = document.activeElement;
     root.hidden = false;
-    pausedAt = null;
-    $("nxPause").textContent = "❚❚ Pause";
+    pausedAt = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : null;
     rebuild();
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(tick);
-    $("nxReplay").focus();
+    $("nxReplay").focus({preventScroll:true});
   }
 
   function close() {
     root.hidden = true;
     cancelAnimationFrame(raf);
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
   }
 
   window.NeuronExplainer = { open, close };
@@ -6037,6 +8020,302 @@
           unit: "h1",
         });
       };
+    </script>
+    <div id="teacherGuide" hidden>
+      <div class="tg-card" role="dialog" aria-modal="true" aria-labelledby="tgTitle">
+        <div class="tg-head">
+          <h2 id="tgTitle">Teacher’s <em>Guide</em><span class="tg-paper"> · XOR and backpropagation</span></h2>
+          <button id="tgPrint" type="button" aria-label="Print the complete teacher’s guide">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 8V3h12v5M6 18H3V8h18v10h-3M6 14h12v7H6zM16 11h2"/>
+            </svg><span>Print<span class="tg-long"> guide</span></span>
+          </button>
+          <button id="tgClose" type="button" aria-label="Close teacher’s guide">Close ×</button>
+        </div>
+        <div id="tgTabs" role="tablist" aria-label="Guide sections">
+          <button type="button" id="tgTab0" role="tab" aria-controls="tgIntro" aria-selected="true">Start here</button>
+          <button type="button" id="tgTab1" role="tab" aria-controls="tgSteps" aria-selected="false">Steps a–g</button>
+          <button type="button" id="tgTab2" role="tab" aria-controls="tgActivity" aria-selected="false">Activity</button>
+          <button type="button" id="tgTab3" role="tab" aria-controls="tgTalk" aria-selected="false">Discuss</button>
+        </div>
+        <div class="tg-pages">
+          <section id="tgIntro" role="tabpanel" aria-labelledby="tgTab0" tabindex="0">
+            <div class="tg-label">Suggested lesson · 15 minutes</div>
+            <h3>Can a network learn to tell when two inputs differ?</h3>
+            <div class="tg-cols">
+              <div>
+                <p><strong>Goal</strong> &nbsp; Students explain how errors guide weight changes and use the loss to check whether predictions improved overall.</p>
+                <p>Show cases A, B and C. The <strong>target</strong> is the answer we want the network to learn.</p>
+                <blockquote>What target would you give D? What rule fits all four cases?</blockquote>
+                <div class="tg-key" id="tgKey" hidden><strong>Exclusive OR (XOR)</strong> gives +1 when the inputs differ and −1 when they match. In D, both inputs are +1.<span class="tg-more-key"> On the input map, one straight line cannot separate B and C from A and D. The hidden units can transform the inputs so the output unit can separate them.</span></div>
+              </div>
+              <div class="tg-group">
+                <table aria-label="The four XOR training examples">
+                  <thead><tr><th>Case</th><th>Input 1</th><th>Input 2</th><th>Target</th></tr></thead>
+                  <tbody id="tgExamples"></tbody>
+                </table>
+                <button type="button" id="tgReveal" aria-controls="tgKey tgTarget" aria-expanded="false">Reveal the rule</button>
+              </div>
+            </div>
+            <p class="tg-hint">Center the slider. Use <b>Next Step</b> and <b>Prev Step</b> to walk through a–g. <b>Train 1 Epoch</b> finishes the round. <b>Auto-train</b> repeats until you press Stop or loss falls to 0.01 or less.</p>
+          </section>
+
+          <section id="tgActivity" role="tabpanel" aria-labelledby="tgTab2" tabindex="0" hidden>
+            <div class="tg-label">Partner activity · 5 minutes</div>
+            <h3>What changes after 10 epochs?</h3>
+            <div class="tg-cols">
+              <ol class="tg-list">
+                <li>Choose <b>Computation Details</b>. Go to step d and select B. Its target is +1.</li>
+                <li><span class="tg-screen">Return here and press <b>Record start</b>.</span><span class="tg-paper">Write down B’s output, the loss and the number correct.</span> Predict what will change.</li>
+                <li><span class="tg-screen">Close the guide. </span>Press <b>Train 10 Epochs</b> once. You’ll stay on step d. <span class="tg-screen">Reopen the guide to compare.</span><span class="tg-paper">Fill in the second row.</span></li>
+              </ol>
+              <div class="tg-group">
+                <table aria-label="Training comparison using current weights">
+                  <thead><tr><th>Reading</th><th>B output</th><th>Loss E</th><th>Correct<sup>*</sup></th></tr></thead>
+                  <tbody>
+                    <tr id="tgBefore"><th scope="row">Start</th><td>—</td><td>—</td><td>—</td></tr>
+                    <tr id="tgCurrent"><th scope="row">Now</th><td></td><td></td><td></td></tr>
+                  </tbody>
+                </table>
+                <p class="tg-small">*Count matching signs across all four cases. Zero matches neither sign.</p>
+                <div class="tg-capture">
+                  <button type="button" id="tgRecord">Record start</button>
+                  <span id="tgStatus" role="status"></span>
+                </div>
+              </div>
+            </div>
+            <blockquote>Did B move closer to +1? Did the loss for all four cases fall? Cite both readings.</blockquote>
+            <p class="tg-hint">Loss adds the four squared errors. It can fall even if one prediction gets worse.</p>
+          </section>
+
+          <section id="tgTalk" role="tabpanel" aria-labelledby="tgTab3" tabindex="0" hidden>
+            <div class="tg-label">Class discussion · Check understanding</div>
+            <h3>What counts as learning?</h3>
+            <div class="tg-questions">
+              <div>
+                <h4>Can loss fall with no new correct answers?</h4>
+                <p>Yes. For a target of +1, moving from +0.2 to +0.8 brings the prediction closer. Both have the correct sign.</p>
+              </div>
+              <div>
+                <h4>Do both kinds of neuron fire?</h4>
+                <p>In <b>How one neuron works</b>, both combine inputs. The biological example sends a spike at a threshold. The XOR unit sends a number between −1 and +1.</p>
+              </div>
+              <div>
+                <h4>Why do results vary between groups?</h4>
+                <p><b>Reset</b> starts a new run with random weights. Groups can start in different places and learn at different rates.</p>
+              </div>
+              <div>
+                <h4>What do the hills represent?</h4>
+                <p>Drag a <b>Loss Landscape</b> plot. It varies two weights and holds the other seven fixed. Higher points mean more loss.</p>
+              </div>
+            </div>
+            <blockquote><b>Exit ticket</b> &nbsp; What stayed the same during training? What changed? Give one number as evidence.</blockquote>
+            <p class="tg-hint">Listen for fixed inputs and targets, updated weights, and a change in an output or the loss.</p>
+          </section>
+          <section id="tgSteps" role="tabpanel" aria-labelledby="tgTab1" tabindex="0" hidden>
+            <div class="tg-label">One epoch · One pass through all four cases</div>
+            <h3>Walk through the network</h3>
+            <div id="tgLetters" role="group" aria-label="Choose a step to read about"></div>
+            <div id="tgNotes" aria-live="polite"></div>
+            <p class="tg-hint">Blue numbers are weights. Red marks errors and the path back through the network. Orange shows proposed weight changes. <span class="tg-screen">The letters here only change the guide.</span></p>
+          </section>
+
+        </div>
+        <div class="tg-foot">
+          <span id="tgPosition"></span>
+          <button id="tgMore" type="button" hidden>More ↓</button>
+          <span class="tg-actions">
+            <a id="tgManual" href="teachers-manual.pdf" target="_blank" rel="noopener"><span class="tg-long">Teacher’s </span>Manual (PDF) ↗</a>
+            <a id="tgVideo" href="xordemo-video.mp4" target="_blank" rel="noopener">Video ↗</a>
+            <a id="tgFull" href="teacher-materials.html" target="_blank" rel="noopener">Lesson plan ↗</a>
+            <button id="tgReturn" type="button">Back to demo</button>
+          </span>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Guide navigation is separate from training. Only the activity reads the network.
+      (() => {
+        const byId = id => document.getElementById(id);
+        const guide = byId("teacherGuide");
+        const opener = byId("btnGuide");
+        const tabs = Array.from(byId("tgTabs").children);
+        const panels = tabs.map(tab => byId(tab.getAttribute("aria-controls")));
+        const notes = [
+          ["Start of epoch",
+           "Find the four input pairs A–D and the desired outputs. An epoch is one pass through these four examples.",
+           "Which examples have a target of +1? What do they have in common?",
+           "B and C have different inputs. A and D have matching inputs and a target of −1."],
+          ["Calculate hidden unit values",
+           "Trace the two inputs to each hidden unit. A weight controls how an input contributes. A bias shifts the sum before the unit produces its value.",
+           "Why can two hidden units give different answers for the same inputs?",
+           "Each unit has its own weights and bias. They can pick up different patterns."],
+          ["Calculate the output",
+           "Follow the two hidden values to the output unit. Read its prediction y and the target d for the same row.",
+           "If B has a target of +1 and the network gives +0.3, what did it get right?",
+           "It got the sign right. The number is still 0.7 away from the target."],
+          ["Calculate output error",
+           "The signed error is prediction minus target (y − d). Loss E adds the squared errors for all four cases.",
+           "If one error is +0.5 and another is −0.5, do they cancel in the loss?",
+           "No. Squaring gives 0.25 for each. Together they add 0.5 to the loss."],
+          ["Send error information backward",
+           "Follow the red arrows from the output to the hidden units. Backpropagation estimates how changes inside the network could affect the error.",
+           "Do the hidden units have their own target answers?",
+           "Only the output has a target. Each hidden unit gets feedback through its connection to the output."],
+          ["Calculate weight changes",
+           "Watch the orange dots move toward the weight markers. The network uses feedback from all four examples to propose adjustments (ΔW).",
+           "Has the blue weight changed yet? What does a negative adjustment mean?",
+           "The weight is still unchanged. A negative adjustment will make its numerical value smaller."],
+          ["Update the weights",
+           "Watch the weights pulse as the network applies the adjustments. Use Prev Step and Next Step to compare one blue number before and after.",
+           "Which numbers changed? How can we check whether the update helped?",
+           "The weights and biases can change. The targets stay fixed. Compare the loss, then return to step c for fresh predictions."]
+        ];
+        const letters = byId("tgLetters");
+        const articles = byId("tgNotes");
+        notes.forEach(([title, action, question, answer], i) => {
+          const key = PHASES[i].k;
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = key;
+          button.setAttribute("aria-label", "Step " + key + ". " + title);
+          button.onclick = () => showStep(i);
+          letters.appendChild(button);
+          const article = document.createElement("article");
+          article.innerHTML = "<h4>Step " + key + " · " + title + "</h4><p>" + action +
+            "</p><blockquote>" + question + "</blockquote><p><b>Listen for</b> &nbsp; " + answer + "</p>";
+          articles.appendChild(article);
+        });
+        function showStep(index) {
+          notes.forEach((_, i) => {
+            letters.children[i].setAttribute("aria-pressed", String(i === index));
+            articles.children[i].hidden = i !== index;
+          });
+          if (!guide.hidden) {
+            pages.scrollTop = 0;
+            checkPage();
+          }
+        }
+
+        const sign = n => n > 0 ? "+1" : "−1";
+        byId("tgExamples").innerHTML = PATTERNS.map(p =>
+          '<tr><th scope="row">' + p.name + "</th><td>" + sign(p.x[0]) + "</td><td>" +
+          sign(p.x[1]) + "</td>" + (p.name === "D" ? '<td id="tgTarget">?</td>' : "<td>" + sign(p.d) + "</td>") + "</tr>"
+        ).join("");
+        byId("tgReveal").onclick = () => {
+          const reveal = byId("tgKey").hidden;
+          byId("tgKey").hidden = !reveal;
+          byId("tgTarget").textContent = reveal ? sign(PATTERNS[3].d) : "?";
+          byId("tgReveal").textContent = reveal ? "Hide the rule" : "Reveal the rule";
+          byId("tgReveal").setAttribute("aria-expanded", String(reveal));
+        };
+
+        // A reset creates a new history array. Never compare values across resets.
+        let start = null;
+        function reading() {
+          const {res, loss} = currentComputed();
+          return {run: history, epoch, phase, b:res[1].o, loss,
+            correct:res.filter(r => Math.sign(r.o) === r.d).length};
+        }
+        function fillRow(id, record) {
+          const cells = byId(id).cells;
+          cells[1].textContent = record ? record.b.toFixed(3).replace("-", "−") : "—";
+          cells[2].textContent = record ? record.loss.toFixed(3) : "—";
+          cells[3].textContent = record ? record.correct + "/4" : "—";
+        }
+        function showReadings() {
+          if (start && start.run !== history) start = null;
+          fillRow("tgBefore",start);
+          fillRow("tgCurrent",reading());
+          byId("tgRecord").textContent = start ? "Clear start" : "Record start";
+          byId("tgStatus").textContent = start ? "Start saved at epoch " + start.epoch + ", step " + PHASES[start.phase].k + "." : "Use the current weights.";
+        }
+        byId("tgRecord").onclick = () => {
+          start = start ? null : reading();
+          showReadings();
+        };
+
+        // Give short screens a button for reaching content below the fold.
+        const pages = guide.querySelector(".tg-pages");
+        const more = byId("tgMore");
+        function checkPage() {
+          if (guide.hidden) return;
+          const remaining = pages.scrollHeight - pages.clientHeight;
+          more.hidden = remaining <= 1;
+          more.textContent = pages.scrollTop >= remaining - 1 ? "Top ↑" : "More ↓";
+        }
+        more.onclick = () => {
+          const end = pages.scrollHeight - pages.clientHeight;
+          pages.scrollTop = pages.scrollTop >= end-1 ? 0 : pages.scrollTop + Math.max(1,pages.clientHeight-28);
+        };
+        pages.addEventListener("scroll", checkPage);
+        const observer = new ResizeObserver(checkPage);
+        observer.observe(pages);
+        panels.forEach(panel => observer.observe(panel));
+
+        let tabIndex = 0;
+        function selectTab(index) {
+          tabIndex = index;
+          tabs.forEach((tab,i) => {
+            tab.tabIndex = i === index ? 0 : -1;
+            tab.setAttribute("aria-selected",String(i === index));
+            panels[i].hidden = i !== index;
+          });
+          pages.scrollTop = 0;
+          checkPage();
+        }
+        tabs.forEach((tab,i) => tab.onclick = () => selectTab(i));
+
+        function openGuide() {
+          const wasRunning = !!running;
+          stopRun();
+          byId("tgPosition").textContent = "Demo · Epoch " + epoch + " · Step " + PHASES[phase].k +
+            (wasRunning ? " · Auto-train stopped" : "");
+          showStep(phase);
+          showReadings();
+          guide.hidden = false;
+          selectTab(tabIndex);
+          opener.setAttribute("aria-expanded","true");
+          document.body.classList.add("tg-open");
+          document.querySelectorAll(".top-links, .main-flex").forEach(el => el.setAttribute("inert",""));
+          tabs[tabIndex].focus({preventScroll:true});
+        }
+        function closeGuide() {
+          guide.hidden = true;
+          document.body.classList.remove("tg-open");
+          document.querySelectorAll(".top-links, .main-flex").forEach(el => el.removeAttribute("inert"));
+          opener.setAttribute("aria-expanded","false");
+          opener.focus({preventScroll:true});
+        }
+        opener.onclick = openGuide;
+        byId("tgClose").onclick = byId("tgReturn").onclick = closeGuide;
+        byId("tgPrint").onclick = () => window.print();
+        guide.addEventListener("click", e => { if (e.target === guide) closeGuide(); });
+        document.addEventListener("keydown", e => {
+          if (guide.hidden) return;
+          if (e.key === "Escape") { e.preventDefault(); closeGuide(); return; }
+          if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            const dir = e.key === "ArrowRight" ? 1 : -1;
+            if (letters.contains(e.target)) {
+              const i = Array.from(letters.children).indexOf(e.target);
+              const next = (i + dir + notes.length) % notes.length;
+              showStep(next);
+              letters.children[next].focus();
+            } else {
+              selectTab((tabIndex + dir + tabs.length) % tabs.length);
+              tabs[tabIndex].focus();
+            }
+          }
+          if (e.key === "Tab") {
+            const el = Array.from(guide.querySelectorAll("a,button,[tabindex]")).filter(b => b.tabIndex >= 0 && b.offsetWidth);
+            const first = el[0], last = el[el.length-1];
+            if (e.shiftKey && e.target === first) { e.preventDefault(); last.focus(); }
+            if (!e.shiftKey && e.target === last) { e.preventDefault(); first.focus(); }
+          }
+        }, true);
+      })();
     </script>
   </body>
 </html>
