@@ -6804,6 +6804,10 @@
     .nx-btn, .nx-chip { min-height: 32px; }
     .nx-chip.on,.nx-btn.primary { background:#b95410; border-color:#b95410; }
     #nxPause { min-width:94px; }
+    .nx-video { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; text-decoration:none; }
+    .nx-vlabel { margin-left:8px; white-space:nowrap; }
+    .nx-video:hover { background:#f6ebdc; }
+    .nx-video:focus-visible { outline: 2px solid #2c4f86; outline-offset: 2px; }
     .nx-card button:focus-visible { outline: 2px solid #2c4f86; outline-offset: 2px; }
     #nxPair {
       height: clamp(438px, calc(var(--screen-height) - 188px), 620px);
@@ -6927,6 +6931,8 @@
       .nx-narrow { display:inline; }
       .nx-row svg { font-size:24px; }
     }
+    @media (max-width:760px), (max-height:539px) { .nx-video,.nx-vlabel { display:none; } }
+    @media (min-width:861px) and (max-width:980px) and (min-height:656px) { .nx-group { font-size:13px; white-space:nowrap; } .nx-chip,.nx-btn { padding:5px 9px; font-size:13px; white-space:nowrap; } }
     @media (max-width:760px), (max-height:620px) {
       #nxDetail #nxStages { display:grid; }
       #nxDetail .nx-steps { display:none; }
@@ -6990,6 +6996,10 @@
         <span class="nx-group">
           <button class="nx-btn primary" id="nxReplay">↺ Replay</button>
           <button class="nx-btn" id="nxPause">❚❚ Pause</button>
+          <span class="nx-vlabel">videos</span>
+          <a class="nx-chip nx-video" href="xordemo-part1-one-neuron.mp4" target="_blank" rel="noopener" title="Part 1: How one neuron learns" aria-label="Video, part 1: How one neuron learns">1</a>
+          <a class="nx-chip nx-video" href="xordemo-part2-two-inputs.mp4" target="_blank" rel="noopener" title="Part 2: Learning with two inputs" aria-label="Video, part 2: Learning with two inputs">2</a>
+          <a class="nx-chip nx-video" href="xordemo-part3-bias.mp4" target="_blank" rel="noopener" title="Part 3: What is a bias?" aria-label="Video, part 3: What is a bias?">3</a>
         </span>
       </div>
       <div id="nxPair">
@@ -8126,7 +8136,7 @@
           <button id="tgMore" type="button" hidden>More ↓</button>
           <span class="tg-actions">
             <a id="tgManual" href="teachers-manual.pdf" target="_blank" rel="noopener"><span class="tg-long">Teacher’s </span>Manual (PDF) ↗</a>
-            <a id="tgVideo" href="xordemo-video.mp4" target="_blank" rel="noopener">Video ↗</a>
+            <a id="tgVideo" href="teacher-materials.html?section=guide#videos" target="_blank" rel="noopener">Videos ↗</a>
             <a id="tgFull" href="teacher-materials.html" target="_blank" rel="noopener">Lesson plan ↗</a>
             <button id="tgReturn" type="button">Back to demo</button>
           </span>

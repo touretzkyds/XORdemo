@@ -329,6 +329,9 @@
       .two figure {
         margin: 6px 0;
       }
+      #videos {
+        scroll-margin-top: 96px;
+      }
       .video-row {
         display: grid;
         grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
@@ -1079,11 +1082,21 @@
             the teacher
           </li>
           <li>
-            Video:
-            <a href="xordemo-video.mp4" target="_blank" rel="noopener"
-              >How a neural network learns</a
+            Videos:
+            <a href="xordemo-part1-one-neuron.mp4" target="_blank" rel="noopener"
+              >Part 1: How one neuron learns</a
+            >,
+            <a href="xordemo-part2-two-inputs.mp4" target="_blank" rel="noopener"
+              >Part 2: Learning with two inputs</a
+            >,
+            <a href="xordemo-part3-bias.mp4" target="_blank" rel="noopener"
+              >Part 3: What is a bias?</a
             >
-            (1 minute 47 seconds)
+            and
+            <a href="xordemo-video.mp4" target="_blank" rel="noopener"
+              >Part 4: How a neural network learns</a
+            >
+            (under 2 minutes each)
           </li>
           <li>Student Worksheet: coming soon</li>
           <li>
@@ -1180,7 +1193,146 @@
           has the full walkthrough of steps a–g, classroom activities,
           discussion questions and common misconceptions.
         </p>
-        <h2>Video: what is backpropagation?</h2>
+        <h2 id="videos">Video, Part 1: how one neuron learns</h2>
+        <div class="video-row">
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster="images/teacher/video-part1-poster.jpg"
+            aria-label="How one neuron learns, a video with voice and captions"
+          >
+            <source src="xordemo-part1-one-neuron.mp4" type="video/mp4" />
+          </video>
+          <div>
+            <p>
+              In this video (1 minute 51 seconds), one neuron with one weight
+              learns the price of a movie ticket. It introduces the error, the
+              loss, the gradient and small steps.
+            </p>
+            <p>
+              Show it before the demo. It does not give away the XOR rule.
+              Students need multiplication, negative numbers and slope (rise
+              over run).
+            </p>
+            <h3>Pause and ask</h3>
+            <ul>
+              <li>
+                <strong>0:42</strong> The video waits 3 seconds here. Should the
+                weight go up or down?
+              </li>
+              <li>
+                <strong>1:22</strong> The weight went from 5 to 6.35. Why didn’t
+                it go straight to 8?
+              </li>
+              <li>
+                <strong>1:32</strong> After 10 steps the weight is 7.99. What
+                would happen after 10 more?
+              </li>
+            </ul>
+            <p>
+              <a
+                class="btn btn-small"
+                href="xordemo-part1-one-neuron.mp4"
+                target="_blank"
+                rel="noopener"
+                >Open the video ↗</a
+              >
+            </p>
+          </div>
+        </div>
+        <h2>Video, Part 2: learning with two inputs</h2>
+        <div class="video-row">
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster="images/teacher/video-part2-poster.jpg"
+            aria-label="Learning with two inputs, a video with voice and captions"
+          >
+            <source src="xordemo-part2-two-inputs.mp4" type="video/mp4" />
+          </video>
+          <div>
+            <p>
+              This video (1 minute 48 seconds) uses one neuron with two inputs, tickets
+              and popcorn. It shows why we square the errors, what the lowest loss
+              means, and how two weights learn at the same time.
+            </p>
+            <p>
+              Show it after Part 1. It does not give away the XOR rule. The bowl in
+              this video is a simple version of the loss landscape in the demo.
+            </p>
+            <h3>Pause and ask</h3>
+            <ul>
+              <li>
+                <strong>0:40</strong> The errors −6 and +6 add up to 0. Are the answers right?
+              </li>
+              <li>
+                <strong>1:04</strong> The video waits 3 seconds here. Which weight should go up, and
+                which should go down?
+              </li>
+              <li>
+                <strong>1:40</strong> If the ball started on the other side of the bowl, where would it
+                end?
+              </li>
+            </ul>
+            <p>
+              <a
+                class="btn btn-small"
+                href="xordemo-part2-two-inputs.mp4"
+                target="_blank"
+                rel="noopener"
+                >Open the video ↗</a
+              >
+            </p>
+          </div>
+        </div>
+        <h2>Video, Part 3: what is a bias?</h2>
+        <div class="video-row">
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster="images/teacher/video-part3-poster.jpg"
+            aria-label="What is a bias?, a video with voice and captions"
+          >
+            <source src="xordemo-part3-bias.mp4" type="video/mp4" />
+          </video>
+          <div>
+            <p>
+              This video (1 minute 44 seconds) uses one neuron from the demo, with two
+              inputs, a bias and tanh. The neuron learns the rule “go to the movie only
+              if your homework is done and you have a ride”. Then it tries without a
+              bias, and it tries XOR.
+            </p>
+            <p>
+              Show it after Activity 1, because the end gives away the XOR rule.
+            </p>
+            <h3>Pause and ask</h3>
+            <ul>
+              <li>
+                <strong>0:17</strong> Which cases should be +1?
+              </li>
+              <li>
+                <strong>1:15</strong> The video waits 3 seconds here. What happens if we take the bias
+                away?
+              </li>
+              <li>
+                <strong>1:35</strong> One line is not enough for XOR. How many lines do you need?
+              </li>
+            </ul>
+            <p>
+              <a
+                class="btn btn-small"
+                href="xordemo-part3-bias.mp4"
+                target="_blank"
+                rel="noopener"
+                >Open the video ↗</a
+              >
+            </p>
+          </div>
+        </div>
+        <h2>Video, Part 4: what is backpropagation?</h2>
         <div class="video-row">
           <video
             controls
@@ -1198,7 +1350,8 @@
               change. The numbers come from a real run of the demo.
             </p>
             <p>
-              Show it after Activity 1, because it gives away the XOR rule.
+              Show it after Part 3 and Activity 1. It uses the whole network,
+              with nine weights.
             </p>
             <h3>Pause and ask</h3>
             <ul>
