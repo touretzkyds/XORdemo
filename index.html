@@ -2571,214 +2571,17 @@
         .network-tabs { display: none; }
       }
 
-      /* The guide shares the header with the one-neuron explainer. */
       .top-links { gap:0; }
       .top-links > * + * { margin-left:8px; }
-      #btnGuide svg, #tgPrint svg { margin-right:6px; }
       @media (min-width:1161px) and (max-width:1850px) {
         .page-step-title,.kicker { text-align:left; }
       }
       @media (max-width:880px), (max-height:510px) {
         .top-links > * + * { margin-left:4px; }
         .top-links .about-btn { padding-inline:7px; }
-        #btnGuide svg { display:none; }
       }
       @media (max-width:395px), (max-height:510px) and (max-width:620px) {
-        .tg-long { display:none; }
         .top-links .about-btn { padding-inline:6px; }
-      }
-      #teacherGuide {
-        position:fixed; top:0; right:0; bottom:0; left:0; z-index:2200;
-        display:flex; align-items:center; justify-content:center; padding:clamp(5px,2vh,22px);
-        background:rgba(28,26,23,.43); color:var(--ink); text-align:left;
-        font:400 16px/1.43 "Space Grotesk",system-ui,sans-serif;
-        --tg-border:#dbcfbc; --tg-orange:#a3480d;
-      }
-      .tg-card {
-        width:min(952px,100%); min-width:0; height:min(624px,100%);
-        background:#fffdf8; border:1px solid var(--tg-border); border-radius:20px;
-        box-shadow:0 28px 72px -26px rgba(29,21,10,.5);
-        padding:20px 28px 16px; display:grid;
-        grid-template-rows:auto auto minmax(0,1fr) auto;
-      }
-      .tg-head,.tg-foot { display:grid; align-items:center; gap:9px; grid-template-columns:1fr auto auto; }
-      .tg-head h2,.tg-card h3 { margin:0; font:500 32px/1.2 "Playfair Display",Georgia,serif; }
-      .tg-head em { font-weight:400; color:#b95812; }
-      .tg-card button { font:600 14px/1.3 "Space Grotesk",system-ui,sans-serif; padding:8px 14px; }
-      .tg-card button:focus-visible,.tg-card section:focus-visible { outline:2px solid #315186; outline-offset:-2px; }
-      #tgPrint { display:flex; align-items:center; white-space:nowrap; }
-      #tgTabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:18px 0 0; }
-      #tgTabs button { border-radius:8px 8px 0 0; border:none; border-bottom:2px solid #dfd6c8; color:#605749; font-size:16px; }
-      #tgTabs button:hover { background:#f8f2e8; }
-      #tgTabs [aria-selected="true"] { color:var(--tg-orange); border-color:#ca6119; background:#fcf0df; }
-      .tg-pages { min-height:0; overflow:auto; overscroll-behavior:contain; }
-      .tg-pages section { padding:20px 3px 14px; }
-      .tg-label { font-size:12px; line-height:1.3; font-weight:700; letter-spacing:.09em; color:#45653d; text-transform:uppercase; }
-      .tg-card h3 { font-size:26px; margin:6px 0 17px; }
-      .tg-card h4 { font:600 17px/1.28 "Space Grotesk",system-ui,sans-serif; margin:0; color:#2b4670; }
-      .tg-card p { margin:7px 0 0; }
-      .tg-card p:first-child { margin-top:0; }
-      .tg-card strong,.tg-card b { font-weight:700; }
-      .tg-cols,.tg-questions { display:grid; grid-template-columns:1.13fr 1fr; gap:16px 30px; }
-      .tg-questions { grid-template-columns:1fr 1fr; font-size:15px; }
-      .tg-card blockquote { margin:14px 0 0; padding:10px 14px; border-left:3px solid #cb681e; background:#fcf3e6; color:#69310b; font-weight:500; line-height:1.37; }
-      .tg-key { margin-top:10px; color:#355b2e; }
-      .tg-card .tg-hint { margin-top:16px; color:#5d5448; font-size:14px; line-height:1.45; }
-      .tg-card table { border-collapse:collapse; table-layout:fixed; width:100%; text-align:center; font-size:15px; }
-      .tg-card th,.tg-card td { padding:6px 2px; border-bottom:1px solid #e6ddcc; font-variant-numeric:tabular-nums; }
-      .tg-card th { font-weight:600; }
-      .tg-card thead { background:#f3ede2; color:#504635; font-size:14px; }
-      .tg-card td:last-child { font-weight:700; color:#345783; }
-      #tgTarget { background:#fff1d9; color:#93450e; }
-      #tgReveal,#tgRecord { margin-top:12px; color:#87400e; border-color:#c2793e; }
-      #tgReveal { display:block; margin-left:auto; margin-right:auto; }
-      #tgReveal:hover,#tgRecord:hover { background:#f6ebdc; }
-      #tgLetters { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; margin:0 0 16px; }
-      #tgLetters button { font-size:17px; padding:5px; }
-      #tgLetters button[aria-pressed="true"] { background:#aa4a0f; border-color:#aa4a0f; color:white; }
-      #tgNotes h4 { font-size:20px; }
-      #tgNotes blockquote { font-size:18px; margin:14px 0; }
-      .tg-list { padding-left:22px; margin:0; }
-      .tg-list li { padding-left:4px; }
-      .tg-list li + li { margin-top:10px; }
-      .tg-list li::marker { font-weight:700; color:var(--tg-orange); }
-      .tg-small,#tgStatus { font-size:13px; color:#584d41; line-height:1.35; }
-      .tg-capture { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:12px; margin-top:12px; }
-      .tg-capture #tgRecord { margin:0; }
-      .tg-foot { border-top:1px dashed #cdbfa9; padding-top:12px; grid-template-columns:1fr auto; color:#595045; font-size:14px; }
-      #tgReturn { background:#27231e; color:white; border-color:#27231e; }
-      #tgReturn:hover { background:#4e4135; }
-      .tg-paper { display:none; }
-      @media (max-width:929px), (max-height:665px) {
-        #teacherGuide { padding:5px; font-size:15px; line-height:1.34; }
-        .tg-card { padding:10px 16px; border-radius:14px; }
-        .tg-head h2 { font-size:25px; }
-        .tg-card h3 { font-size:22px; margin:4px 0 12px; }
-        .tg-card h4 { font-size:16px; }
-        .tg-card button { padding:6px 10px; font-size:13px; }
-        #tgTabs { margin-top:9px; }
-        #tgTabs button { font-size:14px; padding-inline:2px; }
-        .tg-pages section { padding:12px 2px; }
-        .tg-questions { font-size:14px; gap:12px 15px; }
-        .tg-cols { gap:12px 18px; }
-        .tg-card th,.tg-card td { padding:4px 0; }
-        .tg-card blockquote { margin-top:9px; padding:7px 10px; }
-        .tg-card .tg-hint { font-size:13px; margin-top:10px; }
-        .tg-foot { padding-top:7px; font-size:13px; }
-      }
-      @media (max-width:670px) and (min-height:520px) {
-        .tg-card { height:100%; padding:12px; }
-        .tg-cols,.tg-questions { grid-template-columns:minmax(0,1fr); }
-        .tg-head { gap:5px; }
-        .tg-card button { font-size:12px; padding:7px 9px; }
-        .tg-head h2 { font-size:clamp(17px,5.3vw,24px); }
-        #tgTabs button { font-size:clamp(11px,3.4vw,14px); padding:9px 0; }
-        .tg-card h3 { font-size:21px; }
-        .tg-card .tg-label { font-size:11px; }
-        #tgLetters { gap:4px; }
-        #tgLetters button { font-size:16px; }
-        #tgNotes h4 { font-size:18px; }
-        #tgNotes blockquote { font-size:16px; }
-        .tg-foot { font-size:12px; }
-        #tgPrint svg,#tgPrint .tg-long { display:none; }
-      }
-      @media (max-height:519px) {
-        #teacherGuide { font-size:13px; }
-        .tg-card { padding:5px 10px; }
-        .tg-head h2 { font-size:19px; }
-        .tg-card button,#tgTabs button,#tgLetters button { padding:4px 6px; font-size:12px; }
-        .tg-card h3 { font-size:18px; margin-bottom:6px; }
-        .tg-card h4,#tgNotes h4,#tgNotes blockquote { font-size:14px; }
-        .tg-pages section { padding:6px 2px; }
-        .tg-card .tg-label,.tg-card .tg-hint,.tg-foot,.tg-small,#tgStatus { font-size:11px; }
-        .tg-card .tg-questions,.tg-card table,.tg-card thead { font-size:12px; }
-        #tgLetters,#tgNotes blockquote,#tgTabs { margin:4px 0; }
-        .tg-foot { padding-top:4px; }
-        .tg-card th,.tg-card td { padding:2px 0; }
-        #tgPrint svg { display:none; }
-      }
-      .tg-foot { grid-template-columns:1fr auto auto; }
-      .tg-foot .tg-actions { grid-column:3; display:flex; gap:9px; align-items:center; }
-      #tgFull,#tgManual,#tgVideo { font:600 14px/1.3 "Space Grotesk",system-ui,sans-serif; padding:8px 14px; border:1px solid #c2793e; border-radius:999px; color:#87400e; text-decoration:none; white-space:nowrap; }
-      #tgManual { background:#fcf0df; }
-      #tgFull:hover,#tgManual:hover,#tgVideo:hover { background:#f6ebdc; }
-      #tgFull:focus-visible,#tgManual:focus-visible,#tgVideo:focus-visible { outline:2px solid #315186; outline-offset:2px; }
-      #tgMore { color:#8b430c; padding-inline:10px; }
-      @media screen and (max-width:560px) {
-        #tgPosition { display:none; }
-        .tg-foot { grid-template-columns:auto 1fr; }
-        .tg-foot .tg-actions { grid-column:2; gap:5px; justify-content:flex-end; }
-        #tgFull,#tgManual,#tgReturn { font-size:12px; padding:7px 8px; white-space:nowrap; }
-        #tgMore { padding-inline:4px; }
-      }
-      @media screen and (max-width:670px) { #tgVideo { display:none; } }
-      @media screen and (max-height:735px) and (max-width:670px) {
-        #teacherGuide { font-size:13px; line-height:1.28; }
-        .tg-card { padding:8px; }
-        .tg-head h2 { font-size:18px; }
-        .tg-head button,.tg-foot button { padding:5px 7px; }
-        #tgTabs { margin-top:5px; }
-        #tgTabs button { padding:6px 1px; }
-        .tg-pages section { padding:7px 2px; }
-        .tg-label,.tg-foot,.tg-small,#tgStatus { font-size:11px; }
-        .tg-foot { gap:4px; }
-        .tg-card .tg-hint { font-size:12px; }
-        .tg-card h3 { font-size:18px; margin-bottom:6px; }
-        .tg-card h4,#tgNotes h4,#tgNotes blockquote { font-size:14px; }
-        .tg-card .tg-questions { font-size:13px; gap:8px; }
-        .tg-cols,.tg-capture { gap:6px; }
-        .tg-card table,.tg-card thead { font-size:12px; }
-        .tg-card th,.tg-card td { padding:3px 0; }
-        .tg-card p,.tg-list li + li,.tg-key,.tg-capture,#tgReveal { margin-top:6px; }
-        #tgLetters,#tgNotes blockquote { margin-bottom:8px; }
-      }
-      @media screen and (max-height:710px), screen and (max-width:930px) {
-        .tg-more-key { display:none; }
-      }
-      @media screen and (min-width:931px) and (min-height:711px) {
-        .tg-key { font-size:14px; }
-      }
-      .tg-pages { scrollbar-width:none; }
-      .tg-pages::-webkit-scrollbar { display:none; }
-      @media print {
-        @page { margin:12mm; }
-        html,body.tg-open { display:block; height:auto; min-height:0; background:white; padding:0; margin:0; overflow:visible; }
-        body.tg-open > :not(#teacherGuide) { display:none !important; }
-        body.tg-open #teacherGuide, .tg-open .tg-card,.tg-open .tg-pages,.tg-open .tg-head {
-          position:static; display:block; height:auto; max-height:none; width:100%; overflow:visible;
-          margin:0; padding:0; border:none; box-shadow:none; background:white; color:#201f1c;
-        }
-        body.tg-open #teacherGuide { font-size:10pt; line-height:1.25; }
-        #teacherGuide button,#tgTabs,#tgLetters,.tg-foot,.tg-screen,.tg-capture { display:none !important; }
-        .tg-paper { display:inline; }
-        .tg-pages section[hidden],#tgNotes article[hidden],#tgKey[hidden] { display:block !important; }
-        .tg-head h2 { font-size:19pt; border-bottom:1px solid #b69a74; padding-bottom:6pt; }
-        .tg-pages section { padding:10pt 0 0; }
-        .tg-label { font-size:8pt; }
-        .tg-card h3 { font-size:15pt; margin:2pt 0 6pt; }
-        .tg-card h4 { font-size:10.5pt; }
-        .tg-card p,.tg-card .tg-hint,.tg-key { font-size:10pt; margin:4pt 0 0; }
-        .tg-card .tg-hint { font-size:9.5pt; border-bottom:1px solid #d3c4ad; padding:3pt 0 6pt; }
-        .tg-cols,.tg-questions { display:grid; grid-template-columns:1.15fr 1fr; gap:8pt 15pt; }
-        .tg-questions { grid-template-columns:1fr 1fr; }
-        .tg-card blockquote,#tgNotes blockquote { margin:5pt 0 0; padding:1pt 0 1pt 6pt; font-size:10pt; }
-        .tg-card table,.tg-card thead { font-size:9pt; }
-        .tg-card th,.tg-card td { padding:3pt 0; }
-        #tgTarget { font-size:0; }
-        #tgTarget::after { content:"−1"; font-size:9pt; }
-        .tg-list li+li { margin-top:4pt; }
-        #tgActivity td { font-size:0; height:23pt; }
-        #tgCurrent th { font-size:0; }
-        #tgCurrent th::after { content:"After 10"; font-size:9pt; }
-        .tg-card .tg-small { font-size:9pt; }
-        #teacherGuide .tg-questions { line-height:1.25; }
-        #teacherGuide * { font-variant-numeric: normal; font-variant-ligatures:none; }
-        .tg-list { padding-left:15pt; }
-        .tg-card .tg-label { font-size:8.3pt; }
-        #tgSteps { break-before:page; page-break-before:always; padding:0; }
-        #tgNotes article { break-inside:avoid; padding:5pt 0; border-top:1px solid #d2c7b7; }
-        #tgNotes h4 { font-size:11pt; }
-        #tgNotes p { margin-top:3pt; }
       }
     </style>
   </head>
@@ -2789,14 +2592,6 @@
     <div class="top-links">
       <button class="about-btn nx-open" id="btnNeuron" type="button">
         How one neuron works
-      </button>
-      <button class="about-btn" id="btnGuide" type="button" aria-haspopup="dialog"
-              aria-label="Teacher’s Guide" aria-controls="teacherGuide" aria-expanded="false">
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
-          <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1ZM12 6v14"/>
-        </svg>
-        <span><span class="tg-long">Teacher’s </span>Guide</span>
       </button>
       <a class="about-btn" href="about.html?from=index.html">About</a>
     </div>
@@ -3023,7 +2818,7 @@
                 Surface: pale pink = low error, <b style="color: var(--err)">red</b> = high error.
                 Axis bands: <b style="color: var(--grad)">orange</b> = negative,
                 <b style="color: var(--fwd)">blue</b> = positive.<br />
-                In each plot the other 7 weights stay fixed at their current values. Drag a plot to turn it.
+                In each plot the other 7 weights stay fixed at their current values. Drag a plot to turn it. Scroll to zoom.
               </p>
             </div>
           </div>
@@ -6264,6 +6059,9 @@
         const floorZ = LAND_FLOOR;
         const toZ = (v) => ((v - Lmin) / (Lmax - Lmin || 1)) * 0.84 + floorZ;
         const fit = landFit(panel.pitch, w, h);
+        fit.S *= panel.zoom;
+        fit.cx = w / 2 + (fit.cx - w / 2) * panel.zoom + panel.ox * w;
+        fit.cy = h / 2 + (fit.cy - h / 2) * panel.zoom + panel.oy * h;
         const unit = landProj(panel.yaw, panel.pitch);
         const proj = (X, Y, Z) => {
           const p = unit(X, Y, Z);
@@ -6313,7 +6111,7 @@
         items.push({
           d: ball.d - 0.02,
           draw: () => {
-            const r = 7.5 * ball.k;
+            const r = 7.5 * ball.k * Math.sqrt(panel.zoom);
             ctx.fillStyle = COLOR.ink;
             ctx.strokeStyle = COLOR.grad;
             ctx.lineWidth = 2.6;
@@ -6413,6 +6211,9 @@
           key,
           yaw: -0.75,
           pitch: 0.62,
+          zoom: 1,
+          ox: 0,
+          oy: 0,
           cache: null,
           cv,
           read: card.querySelector(".land-read"),
@@ -6437,6 +6238,28 @@
         const end = () => (drag = null);
         cv.addEventListener("pointerup", end);
         cv.addEventListener("pointercancel", end);
+
+        cv.addEventListener(
+          "wheel",
+          (e) => {
+            const px = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1);
+            const rate = e.ctrlKey ? 0.01 : 0.0015;
+            const zoom = Math.max(1, Math.min(5, panel.zoom * Math.exp(-px * rate)));
+            if (e.ctrlKey || zoom > 1 || panel.zoom > 1) e.preventDefault();
+            if (zoom === panel.zoom) return;
+            const box = cv.getBoundingClientRect();
+            const mx = (e.clientX - box.left) / box.width - 0.5;
+            const my = (e.clientY - box.top) / box.height - 0.5;
+            const ratio = zoom / panel.zoom;
+            const limit = (zoom - 1) / 2;
+            const clamp = (v) => Math.max(-limit, Math.min(limit, v));
+            panel.ox = clamp(mx - (mx - panel.ox) * ratio);
+            panel.oy = clamp(my - (my - panel.oy) * ratio);
+            panel.zoom = zoom;
+            drawLandscape(panel);
+          },
+          { passive: false },
+        );
 
         card.querySelector("select").onchange = (e) => {
           panel.key = e.target.value;
@@ -6608,6 +6431,8 @@
       function reset() {
         stopRun();
 
+        const targetPhase = viewMode === "details" ? phase : 0;
+
         net = newNet();
         epoch = 0;
         phase = 0;
@@ -6618,6 +6443,11 @@
         lastApplied = null;
         lastAppliedCases = null;
         landTrail = [];
+
+        updateTrail();
+        while (phase < targetPhase) {
+          advanceStep();
+        }
 
         renderAll();
       }
@@ -6804,10 +6634,6 @@
     .nx-btn, .nx-chip { min-height: 32px; }
     .nx-chip.on,.nx-btn.primary { background:#b95410; border-color:#b95410; }
     #nxPause { min-width:94px; }
-    .nx-video { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; text-decoration:none; }
-    .nx-vlabel { margin-left:8px; white-space:nowrap; }
-    .nx-video:hover { background:#f6ebdc; }
-    .nx-video:focus-visible { outline: 2px solid #2c4f86; outline-offset: 2px; }
     .nx-card button:focus-visible { outline: 2px solid #2c4f86; outline-offset: 2px; }
     #nxPair {
       height: clamp(438px, calc(var(--screen-height) - 188px), 620px);
@@ -6931,8 +6757,6 @@
       .nx-narrow { display:inline; }
       .nx-row svg { font-size:24px; }
     }
-    @media (max-width:760px), (max-height:539px) { .nx-video,.nx-vlabel { display:none; } }
-    @media (min-width:761px) and (max-width:819px) { .nx-vlabel { display:none; } }
     @media (min-width:861px) and (max-width:1180px) and (min-height:656px) { .nx-group { font-size:13px; white-space:nowrap; } .nx-chip,.nx-btn { padding:5px 9px; font-size:13px; white-space:nowrap; } }
     @media (max-width:760px), (max-height:620px) {
       #nxDetail #nxStages { display:grid; }
@@ -6997,12 +6821,6 @@
         <span class="nx-group">
           <button class="nx-btn primary" id="nxReplay">↺ Replay</button>
           <button class="nx-btn" id="nxPause">❚❚ Pause</button>
-          <span class="nx-vlabel">videos</span>
-          <a class="nx-chip nx-video" href="xordemo-start-what-is-a-neuron.mp4" target="_blank" rel="noopener" title="Start here: What is a neuron?" aria-label="Video, start here: What is a neuron?">Start</a>
-          <a class="nx-chip nx-video" href="xordemo-part1-one-neuron.mp4" target="_blank" rel="noopener" title="Part 1: How one neuron learns" aria-label="Video, part 1: How one neuron learns">1</a>
-          <a class="nx-chip nx-video" href="xordemo-part2-two-inputs.mp4" target="_blank" rel="noopener" title="Part 2: Learning with two inputs" aria-label="Video, part 2: Learning with two inputs">2</a>
-          <a class="nx-chip nx-video" href="xordemo-part3-bias.mp4" target="_blank" rel="noopener" title="Part 3: What is a bias?" aria-label="Video, part 3: What is a bias?">3</a>
-          <a class="nx-chip nx-video" href="xordemo-part4-hidden-neurons.mp4" target="_blank" rel="noopener" title="Part 4: Why hidden neurons?" aria-label="Video, part 4: Why hidden neurons?">4</a>
         </span>
       </div>
       <div id="nxPair">
@@ -8033,302 +7851,6 @@
           unit: "h1",
         });
       };
-    </script>
-    <div id="teacherGuide" hidden>
-      <div class="tg-card" role="dialog" aria-modal="true" aria-labelledby="tgTitle">
-        <div class="tg-head">
-          <h2 id="tgTitle">Teacher’s <em>Guide</em><span class="tg-paper"> · XOR and backpropagation</span></h2>
-          <button id="tgPrint" type="button" aria-label="Print the complete teacher’s guide">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M6 8V3h12v5M6 18H3V8h18v10h-3M6 14h12v7H6zM16 11h2"/>
-            </svg><span>Print<span class="tg-long"> guide</span></span>
-          </button>
-          <button id="tgClose" type="button" aria-label="Close teacher’s guide">Close ×</button>
-        </div>
-        <div id="tgTabs" role="tablist" aria-label="Guide sections">
-          <button type="button" id="tgTab0" role="tab" aria-controls="tgIntro" aria-selected="true">Start here</button>
-          <button type="button" id="tgTab1" role="tab" aria-controls="tgSteps" aria-selected="false">Steps a–g</button>
-          <button type="button" id="tgTab2" role="tab" aria-controls="tgActivity" aria-selected="false">Activity</button>
-          <button type="button" id="tgTab3" role="tab" aria-controls="tgTalk" aria-selected="false">Discuss</button>
-        </div>
-        <div class="tg-pages">
-          <section id="tgIntro" role="tabpanel" aria-labelledby="tgTab0" tabindex="0">
-            <div class="tg-label">Suggested lesson · 15 minutes</div>
-            <h3>Can a network learn to tell when two inputs differ?</h3>
-            <div class="tg-cols">
-              <div>
-                <p><strong>Goal</strong> &nbsp; Students explain how errors guide weight changes and use the loss to check whether predictions improved overall.</p>
-                <p>Show cases A, B and C. The <strong>target</strong> is the answer we want the network to learn.</p>
-                <blockquote>What target would you give D? What rule fits all four cases?</blockquote>
-                <div class="tg-key" id="tgKey" hidden><strong>Exclusive OR (XOR)</strong> gives +1 when the inputs differ and −1 when they match. In D, both inputs are +1.<span class="tg-more-key"> On the input map, one straight line cannot separate B and C from A and D. The hidden units can transform the inputs so the output unit can separate them.</span></div>
-              </div>
-              <div class="tg-group">
-                <table aria-label="The four XOR training examples">
-                  <thead><tr><th>Case</th><th>Input 1</th><th>Input 2</th><th>Target</th></tr></thead>
-                  <tbody id="tgExamples"></tbody>
-                </table>
-                <button type="button" id="tgReveal" aria-controls="tgKey tgTarget" aria-expanded="false">Reveal the rule</button>
-              </div>
-            </div>
-            <p class="tg-hint">Center the slider. Use <b>Next Step</b> and <b>Prev Step</b> to walk through a–g. <b>Train 1 Epoch</b> finishes the round. <b>Auto-train</b> repeats until you press Stop or loss falls to 0.01 or less.</p>
-          </section>
-
-          <section id="tgActivity" role="tabpanel" aria-labelledby="tgTab2" tabindex="0" hidden>
-            <div class="tg-label">Partner activity · 5 minutes</div>
-            <h3>What changes after 10 epochs?</h3>
-            <div class="tg-cols">
-              <ol class="tg-list">
-                <li>Choose <b>Computation Details</b>. Go to step d and select B. Its target is +1.</li>
-                <li><span class="tg-screen">Return here and press <b>Record start</b>.</span><span class="tg-paper">Write down B’s output, the loss and the number correct.</span> Predict what will change.</li>
-                <li><span class="tg-screen">Close the guide. </span>Press <b>Train 10 Epochs</b> once. You’ll stay on step d. <span class="tg-screen">Reopen the guide to compare.</span><span class="tg-paper">Fill in the second row.</span></li>
-              </ol>
-              <div class="tg-group">
-                <table aria-label="Training comparison using current weights">
-                  <thead><tr><th>Reading</th><th>B output</th><th>Loss E</th><th>Correct<sup>*</sup></th></tr></thead>
-                  <tbody>
-                    <tr id="tgBefore"><th scope="row">Start</th><td>—</td><td>—</td><td>—</td></tr>
-                    <tr id="tgCurrent"><th scope="row">Now</th><td></td><td></td><td></td></tr>
-                  </tbody>
-                </table>
-                <p class="tg-small">*Count matching signs across all four cases. Zero matches neither sign.</p>
-                <div class="tg-capture">
-                  <button type="button" id="tgRecord">Record start</button>
-                  <span id="tgStatus" role="status"></span>
-                </div>
-              </div>
-            </div>
-            <blockquote>Did B move closer to +1? Did the loss for all four cases fall? Cite both readings.</blockquote>
-            <p class="tg-hint">Loss adds the four squared errors. It can fall even if one prediction gets worse.</p>
-          </section>
-
-          <section id="tgTalk" role="tabpanel" aria-labelledby="tgTab3" tabindex="0" hidden>
-            <div class="tg-label">Class discussion · Check understanding</div>
-            <h3>What counts as learning?</h3>
-            <div class="tg-questions">
-              <div>
-                <h4>Can loss fall with no new correct answers?</h4>
-                <p>Yes. For a target of +1, moving from +0.2 to +0.8 brings the prediction closer. Both have the correct sign.</p>
-              </div>
-              <div>
-                <h4>Do both kinds of neuron fire?</h4>
-                <p>In <b>How one neuron works</b>, both combine inputs. The biological example sends a spike at a threshold. The XOR unit sends a number between −1 and +1.</p>
-              </div>
-              <div>
-                <h4>Why do results vary between groups?</h4>
-                <p><b>Reset</b> starts a new run with random weights. Groups can start in different places and learn at different rates.</p>
-              </div>
-              <div>
-                <h4>What do the hills represent?</h4>
-                <p>Drag a <b>Loss Landscape</b> plot. It varies two weights and holds the other seven fixed. Higher points mean more loss.</p>
-              </div>
-            </div>
-            <blockquote><b>Exit ticket</b> &nbsp; What stayed the same during training? What changed? Give one number as evidence.</blockquote>
-            <p class="tg-hint">Listen for fixed inputs and targets, updated weights, and a change in an output or the loss.</p>
-          </section>
-          <section id="tgSteps" role="tabpanel" aria-labelledby="tgTab1" tabindex="0" hidden>
-            <div class="tg-label">One epoch · One pass through all four cases</div>
-            <h3>Walk through the network</h3>
-            <div id="tgLetters" role="group" aria-label="Choose a step to read about"></div>
-            <div id="tgNotes" aria-live="polite"></div>
-            <p class="tg-hint">Blue numbers are weights. Red marks errors and the path back through the network. Orange shows proposed weight changes. <span class="tg-screen">The letters here only change the guide.</span></p>
-          </section>
-
-        </div>
-        <div class="tg-foot">
-          <span id="tgPosition"></span>
-          <button id="tgMore" type="button" hidden>More ↓</button>
-          <span class="tg-actions">
-            <a id="tgManual" href="teachers-manual.pdf" target="_blank" rel="noopener"><span class="tg-long">Teacher’s </span>Manual (PDF) ↗</a>
-            <a id="tgVideo" href="teacher-materials.html?section=guide#videos" target="_blank" rel="noopener">Videos ↗</a>
-            <a id="tgFull" href="teacher-materials.html" target="_blank" rel="noopener">Lesson plan ↗</a>
-            <button id="tgReturn" type="button">Back to demo</button>
-          </span>
-        </div>
-      </div>
-    </div>
-    <script>
-      // Guide navigation is separate from training. Only the activity reads the network.
-      (() => {
-        const byId = id => document.getElementById(id);
-        const guide = byId("teacherGuide");
-        const opener = byId("btnGuide");
-        const tabs = Array.from(byId("tgTabs").children);
-        const panels = tabs.map(tab => byId(tab.getAttribute("aria-controls")));
-        const notes = [
-          ["Start of epoch",
-           "Find the four input pairs A–D and the desired outputs. An epoch is one pass through these four examples.",
-           "Which examples have a target of +1? What do they have in common?",
-           "B and C have different inputs. A and D have matching inputs and a target of −1."],
-          ["Calculate hidden unit values",
-           "Trace the two inputs to each hidden unit. A weight controls how an input contributes. A bias shifts the sum before the unit produces its value.",
-           "Why can two hidden units give different answers for the same inputs?",
-           "Each unit has its own weights and bias. They can pick up different patterns."],
-          ["Calculate the output",
-           "Follow the two hidden values to the output unit. Read its prediction y and the target d for the same row.",
-           "If B has a target of +1 and the network gives +0.3, what did it get right?",
-           "It got the sign right. The number is still 0.7 away from the target."],
-          ["Calculate output error",
-           "The signed error is prediction minus target (y − d). Loss E adds the squared errors for all four cases.",
-           "If one error is +0.5 and another is −0.5, do they cancel in the loss?",
-           "No. Squaring gives 0.25 for each. Together they add 0.5 to the loss."],
-          ["Send error information backward",
-           "Follow the red arrows from the output to the hidden units. Backpropagation estimates how changes inside the network could affect the error.",
-           "Do the hidden units have their own target answers?",
-           "Only the output has a target. Each hidden unit gets feedback through its connection to the output."],
-          ["Calculate weight changes",
-           "Watch the orange dots move toward the weight markers. The network uses feedback from all four examples to propose adjustments (ΔW).",
-           "Has the blue weight changed yet? What does a negative adjustment mean?",
-           "The weight is still unchanged. A negative adjustment will make its numerical value smaller."],
-          ["Update the weights",
-           "Watch the weights pulse as the network applies the adjustments. Use Prev Step and Next Step to compare one blue number before and after.",
-           "Which numbers changed? How can we check whether the update helped?",
-           "The weights and biases can change. The targets stay fixed. Compare the loss, then return to step c for fresh predictions."]
-        ];
-        const letters = byId("tgLetters");
-        const articles = byId("tgNotes");
-        notes.forEach(([title, action, question, answer], i) => {
-          const key = PHASES[i].k;
-          const button = document.createElement("button");
-          button.type = "button";
-          button.textContent = key;
-          button.setAttribute("aria-label", "Step " + key + ". " + title);
-          button.onclick = () => showStep(i);
-          letters.appendChild(button);
-          const article = document.createElement("article");
-          article.innerHTML = "<h4>Step " + key + " · " + title + "</h4><p>" + action +
-            "</p><blockquote>" + question + "</blockquote><p><b>Listen for</b> &nbsp; " + answer + "</p>";
-          articles.appendChild(article);
-        });
-        function showStep(index) {
-          notes.forEach((_, i) => {
-            letters.children[i].setAttribute("aria-pressed", String(i === index));
-            articles.children[i].hidden = i !== index;
-          });
-          if (!guide.hidden) {
-            pages.scrollTop = 0;
-            checkPage();
-          }
-        }
-
-        const sign = n => n > 0 ? "+1" : "−1";
-        byId("tgExamples").innerHTML = PATTERNS.map(p =>
-          '<tr><th scope="row">' + p.name + "</th><td>" + sign(p.x[0]) + "</td><td>" +
-          sign(p.x[1]) + "</td>" + (p.name === "D" ? '<td id="tgTarget">?</td>' : "<td>" + sign(p.d) + "</td>") + "</tr>"
-        ).join("");
-        byId("tgReveal").onclick = () => {
-          const reveal = byId("tgKey").hidden;
-          byId("tgKey").hidden = !reveal;
-          byId("tgTarget").textContent = reveal ? sign(PATTERNS[3].d) : "?";
-          byId("tgReveal").textContent = reveal ? "Hide the rule" : "Reveal the rule";
-          byId("tgReveal").setAttribute("aria-expanded", String(reveal));
-        };
-
-        // A reset creates a new history array. Never compare values across resets.
-        let start = null;
-        function reading() {
-          const {res, loss} = currentComputed();
-          return {run: history, epoch, phase, b:res[1].o, loss,
-            correct:res.filter(r => Math.sign(r.o) === r.d).length};
-        }
-        function fillRow(id, record) {
-          const cells = byId(id).cells;
-          cells[1].textContent = record ? record.b.toFixed(3).replace("-", "−") : "—";
-          cells[2].textContent = record ? record.loss.toFixed(3) : "—";
-          cells[3].textContent = record ? record.correct + "/4" : "—";
-        }
-        function showReadings() {
-          if (start && start.run !== history) start = null;
-          fillRow("tgBefore",start);
-          fillRow("tgCurrent",reading());
-          byId("tgRecord").textContent = start ? "Clear start" : "Record start";
-          byId("tgStatus").textContent = start ? "Start saved at epoch " + start.epoch + ", step " + PHASES[start.phase].k + "." : "Use the current weights.";
-        }
-        byId("tgRecord").onclick = () => {
-          start = start ? null : reading();
-          showReadings();
-        };
-
-        // Give short screens a button for reaching content below the fold.
-        const pages = guide.querySelector(".tg-pages");
-        const more = byId("tgMore");
-        function checkPage() {
-          if (guide.hidden) return;
-          const remaining = pages.scrollHeight - pages.clientHeight;
-          more.hidden = remaining <= 1;
-          more.textContent = pages.scrollTop >= remaining - 1 ? "Top ↑" : "More ↓";
-        }
-        more.onclick = () => {
-          const end = pages.scrollHeight - pages.clientHeight;
-          pages.scrollTop = pages.scrollTop >= end-1 ? 0 : pages.scrollTop + Math.max(1,pages.clientHeight-28);
-        };
-        pages.addEventListener("scroll", checkPage);
-        const observer = new ResizeObserver(checkPage);
-        observer.observe(pages);
-        panels.forEach(panel => observer.observe(panel));
-
-        let tabIndex = 0;
-        function selectTab(index) {
-          tabIndex = index;
-          tabs.forEach((tab,i) => {
-            tab.tabIndex = i === index ? 0 : -1;
-            tab.setAttribute("aria-selected",String(i === index));
-            panels[i].hidden = i !== index;
-          });
-          pages.scrollTop = 0;
-          checkPage();
-        }
-        tabs.forEach((tab,i) => tab.onclick = () => selectTab(i));
-
-        function openGuide() {
-          const wasRunning = !!running;
-          stopRun();
-          byId("tgPosition").textContent = "Demo · Epoch " + epoch + " · Step " + PHASES[phase].k +
-            (wasRunning ? " · Auto-train stopped" : "");
-          showStep(phase);
-          showReadings();
-          guide.hidden = false;
-          selectTab(tabIndex);
-          opener.setAttribute("aria-expanded","true");
-          document.body.classList.add("tg-open");
-          document.querySelectorAll(".top-links, .main-flex").forEach(el => el.setAttribute("inert",""));
-          tabs[tabIndex].focus({preventScroll:true});
-        }
-        function closeGuide() {
-          guide.hidden = true;
-          document.body.classList.remove("tg-open");
-          document.querySelectorAll(".top-links, .main-flex").forEach(el => el.removeAttribute("inert"));
-          opener.setAttribute("aria-expanded","false");
-          opener.focus({preventScroll:true});
-        }
-        opener.onclick = openGuide;
-        byId("tgClose").onclick = byId("tgReturn").onclick = closeGuide;
-        byId("tgPrint").onclick = () => window.print();
-        guide.addEventListener("click", e => { if (e.target === guide) closeGuide(); });
-        document.addEventListener("keydown", e => {
-          if (guide.hidden) return;
-          if (e.key === "Escape") { e.preventDefault(); closeGuide(); return; }
-          if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-            e.stopImmediatePropagation();
-            e.preventDefault();
-            const dir = e.key === "ArrowRight" ? 1 : -1;
-            if (letters.contains(e.target)) {
-              const i = Array.from(letters.children).indexOf(e.target);
-              const next = (i + dir + notes.length) % notes.length;
-              showStep(next);
-              letters.children[next].focus();
-            } else {
-              selectTab((tabIndex + dir + tabs.length) % tabs.length);
-              tabs[tabIndex].focus();
-            }
-          }
-          if (e.key === "Tab") {
-            const el = Array.from(guide.querySelectorAll("a,button,[tabindex]")).filter(b => b.tabIndex >= 0 && b.offsetWidth);
-            const first = el[0], last = el[el.length-1];
-            if (e.shiftKey && e.target === first) { e.preventDefault(); last.focus(); }
-            if (!e.shiftKey && e.target === last) { e.preventDefault(); first.focus(); }
-          }
-        }, true);
-      })();
     </script>
   </body>
 </html>
